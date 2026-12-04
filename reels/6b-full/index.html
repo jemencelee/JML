@@ -16,6 +16,8 @@
   #cam { position: absolute; inset: 0; overflow: hidden; transform-origin: 50% 0; transform: translateY(704px) scale(0.62);
     clip-path: inset(0px 0px 180px 0px round 58px); }
   #push { position: absolute; inset: 0; }
+  #cover { position: absolute; inset: 0; z-index: 9; }
+  #cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   #push video, #push img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   #card-shadow { position: absolute; left: 205px; top: 704px; width: 670px; height: 1079px; border-radius: 36px;
     box-shadow: 0 34px 80px rgba(140, 70, 85, .28), 0 6px 18px rgba(140, 70, 85, .12); background: #fff; }
@@ -54,7 +56,7 @@
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="27.75" data-fps="30">
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="29.55" data-fps="30">
   <div id="bk0" class="bk" style="left:-160px;top:980px;width:620px;height:620px;background:radial-gradient(circle, rgba(242,184,200,.55) 0%, rgba(255,255,255,0) 70%)"></div><div id="bk1" class="bk" style="left:640px;top:1300px;width:560px;height:560px;background:radial-gradient(circle, rgba(241,221,180,.55) 0%, rgba(255,255,255,0) 70%)"></div><div id="bk2" class="bk" style="left:300px;top:1650px;width:520px;height:520px;background:radial-gradient(circle, rgba(242,184,200,.4) 0%, rgba(255,255,255,0) 70%)"></div><div id="bk3" class="bk" style="left:760px;top:-120px;width:420px;height:420px;background:radial-gradient(circle, rgba(241,221,180,.35) 0%, rgba(255,255,255,0) 70%)"></div>
     <svg id="deco" viewBox="0 0 1080 280" style="position:absolute;left:0;top:0;width:1080px;height:280px;z-index:0;overflow:visible">
     <path d="M760 150 C800 70 930 40 1010 90 C1060 122 1040 190 980 200 C920 210 900 160 850 175 C810 188 740 205 760 150 Z" fill="#F6C9D6" opacity=".55"/>
@@ -67,7 +69,7 @@
   <div id="cardwrap"><div id="card-shadow"></div>
     <div id="cam"><div id="push">
       <video id="talk" class="clip" src="assets/talk.mp4" data-start="0" data-duration="24.55" data-media-start="0" data-track-index="0" muted playsinline></video>
-      <img id="hold" class="clip" src="assets/outro.jpg" data-start="24.55" data-duration="3.2" data-track-index="1" />
+      <img id="hold" class="clip" src="assets/outro.jpg" data-start="24.55" data-duration="5.0" data-track-index="1" />
     </div></div>
     <div id="flash" class="clip" data-start="13.8" data-duration="0.8" data-track-index="2"><div id="flash-in"></div></div>
     <div id="bar">青春逆龄<i></i>6B 厚敷</div>
@@ -195,12 +197,13 @@
     <text x="188" y="270" text-anchor="middle" font-size="34" font-weight="800" fill="#D2457A" font-family="Noto Sans SC">后</text><path id="q3-s0" transform="translate(190 104) scale(0.9)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#B8894D"/><path id="q3-s1" transform="translate(206 170) scale(0.6)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#B8894D"/><path id="q3-s2" transform="translate(170 74) scale(0.5)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#D2457A"/></svg>
       <div class="txt"><div id="q3-tag" class="tag"><b></b>效果</div><div class="big" style="font-size:118px"><div class="ln"><span id="q3-ch0" class="ch" style="color:#D2457A">很</span><span id="q3-ch1" class="ch" style="color:#D2457A">不</span><span id="q3-ch2" class="ch" style="color:#D2457A">一</span><span id="q3-ch3" class="ch" style="color:#D2457A">样</span></div></div></div>
     </div></div>
-  <div id="end" class="clip pt" data-start="24.55" data-duration="3.2" data-track-index="3">
+  <div id="end" class="clip pt" data-start="24.55" data-duration="5.0" data-track-index="3">
     <div id="end-in" class="end-in"><div class="chips"><div id="ec-a" class="chip"><svg viewBox="0 0 120 120" class="chip-ic"><rect x="28" y="62" width="64" height="34" rx="10" fill="#B8894D"/><path d="M32 64 C34 46 48 40 56 46 C60 34 76 36 78 46 C86 42 92 52 90 64 Z" fill="#fff" stroke="#F2B8C8" stroke-width="3"/></svg><div class="chip-n">01</div><div class="chip-l">6B 厚敷</div></div><div id="ec-c" class="chip"><svg viewBox="0 0 120 120" class="chip-ic"><circle cx="60" cy="60" r="30" fill="#fff" stroke="#B8894D" stroke-width="4"/><path d="M60 60 V38 M60 60 L74 68" stroke="#2B1E1A" stroke-width="4.5" stroke-linecap="round"/><path d="M96 26 l3 -9 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 z" fill="#B8894D"/></svg><div class="chip-n">02</div><div class="chip-l">等 2 小时</div></div><div id="ec-d" class="chip"><svg viewBox="0 0 120 120" class="chip-ic"><circle cx="60" cy="62" r="30" fill="#FBE3D6" stroke="#F2B8C8" stroke-width="3"/><path d="M48 58 q5 -5 10 0 M62 58 q5 -5 10 0" fill="none" stroke="#2B1E1A" stroke-width="3.5" stroke-linecap="round"/><path d="M50 74 q10 8 20 0" fill="none" stroke="#D2457A" stroke-width="3.5" stroke-linecap="round"/><path d="M94 28 l3 -9 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 z" fill="#B8894D"/><path d="M22 92 l2 -6 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 z" fill="#B8894D"/></svg><div class="chip-n">03</div><div class="chip-l">细致透亮</div></div></div>
     <div id="end-line" class="end-line">厚敷<span class="r">6B</span><span class="dot"></span>两小时后<span class="r">细致透亮</span></div></div></div>
   <div id="cp0" class="clip cap-b-host" data-start="0.0" data-duration="1.95" data-track-index="6"><div id="cp0-in" class="cap-b">保养品上了之后</div></div><div id="cp1" class="clip cap-b-host" data-start="2.0" data-duration="2.05" data-track-index="6"><div id="cp1-in" class="cap-b">涂上 6B 厚敷</div></div><div id="cp2" class="clip cap-b-host" data-start="4.1" data-duration="1.8" data-track-index="6"><div id="cp2-in" class="cap-b">我再给它散开</div></div><div id="cp3" class="clip cap-b-host" data-start="5.95" data-duration="1.57" data-track-index="6"><div id="cp3-in" class="cap-b">待会 2 个小时之后呢</div></div><div id="cp4" class="clip cap-b-host" data-start="7.55" data-duration="2.63" data-track-index="6"><div id="cp4-in" class="cap-b">你就会发现我的皮肤</div></div><div id="cp5" class="clip cap-b-host" data-start="10.2" data-duration="2.1" data-track-index="6"><div id="cp5-in" class="cap-b">哇，好透亮</div></div><div id="cp6" class="clip cap-b-host" data-start="12.35" data-duration="1.65" data-track-index="6"><div id="cp6-in" class="cap-b">白透亮</div></div><div id="cp7" class="clip cap-b-host" data-start="14.0" data-duration="1.05" data-track-index="6"><div id="cp7-in" class="cap-b">大家看看</div></div><div id="cp8" class="clip cap-b-host" data-start="15.1" data-duration="3.5" data-track-index="6"><div id="cp8-in" class="cap-b">刚刚我两个小时前涂抹的</div></div><div id="cp9" class="clip cap-b-host" data-start="18.69" data-duration="2.16" data-track-index="6"><div id="cp9-in" class="cap-b">现在我把它推开</div></div><div id="cp10" class="clip cap-b-host" data-start="21.0" data-duration="1.8" data-track-index="6"><div id="cp10-in" class="cap-b">你看皮肤是不是很细致</div></div><div id="cp11" class="clip cap-b-host" data-start="22.9" data-duration="1.02" data-track-index="6"><div id="cp11-in" class="cap-b">很不一样！</div></div><div id="cp12" class="clip cap-b-host" data-start="23.95" data-duration="0.6" data-track-index="6"><div id="cp12-in" class="cap-b">叮！</div></div>
   <audio id="voice" src="assets/talk.mp4" data-start="0" data-duration="24.55" data-media-start="0" data-track-index="10" data-automation='{"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0, "v": 0}, {"t": 0.04, "v": 1}, {"t": 24.45, "v": 1}, {"t": 24.55, "v": 0}]}]}'></audio>
-  <audio id="bed" src="assets/music.mp3" data-start="0" data-duration="27.75" data-media-start="0" data-track-index="11" data-automation='{"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0, "v": 0.2}, {"t": 24.400000000000002, "v": 0.2}, {"t": 24.95, "v": 0.85}, {"t": 27.05, "v": 0.85}, {"t": 27.75, "v": 0}]}]}'></audio>
+  <div id="cover" class="clip" data-start="27.75" data-duration="1.8" data-track-index="8"><img id="cover-img" src="assets/cover.jpg" /></div>
+  <audio id="bed" src="assets/music.mp3" data-start="0" data-duration="29.55" data-media-start="0" data-track-index="11" data-automation='{"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0, "v": 0.2}, {"t": 24.400000000000002, "v": 0.2}, {"t": 24.95, "v": 0.85}, {"t": 28.85, "v": 0.85}, {"t": 29.55, "v": 0}]}]}'></audio>
   <audio id="sfx0" src="assets/sfx/pop-1.wav" data-start="2.98" data-duration="0.219" data-track-index="14" data-volume="0.16"></audio>
   <audio id="sfx1" src="assets/sfx/whoosh-1.wav" data-start="5.0" data-duration="0.9" data-track-index="15" data-volume="0.12"></audio>
   <audio id="sfx2" src="assets/sfx/pop-1.wav" data-start="10.86" data-duration="0.219" data-track-index="16" data-volume="0.16"></audio>
@@ -211,6 +214,7 @@
   <audio id="sfx7" src="assets/sfx/pop-1.wav" data-start="22.33" data-duration="0.219" data-track-index="15" data-volume="0.14"></audio>
   <audio id="sfx8" src="assets/sfx/ding-1.wav" data-start="23.97" data-duration="0.885" data-track-index="16" data-volume="0.1"></audio>
   <audio id="sfx9" src="assets/sfx/ding-1.wav" data-start="24.65" data-duration="0.885" data-track-index="14" data-volume="0.12"></audio>
+  <audio id="sfx10" src="assets/sfx/whoosh-1.wav" data-start="27.67" data-duration="0.9" data-track-index="15" data-volume="0.18"></audio>
 </div>
 <script>
   const tl = gsap.timeline({ paused: true });
@@ -349,11 +353,13 @@
   tl.fromTo("#cp11-in", {"opacity": 1}, {"opacity": 0, "duration": 0.15, "immediateRender": false}, 23.75);
   gsap.set("#cp12-in", {"opacity": 0}); tl.fromTo("#cp12-in", {"opacity": 0}, {"opacity": 1, "duration": 0.2, "ease": "power1.out", "immediateRender": false}, 23.95);
   tl.fromTo("#cp12-in", {"opacity": 1}, {"opacity": 0, "duration": 0.15, "immediateRender": false}, 24.38);
-  gsap.set("#push", {"scale": 1.0, "transformOrigin": "50% 32%"}); tl.fromTo("#push", {"scale": 1.0, "transformOrigin": "50% 32%"}, {"scale": 1.02, "duration": 27.75, "ease": "none", "immediateRender": false}, 0);
-  gsap.set("#bk0", {"x": 0, "y": 0}); tl.fromTo("#bk0", {"x": 0, "y": 0}, {"x": 60, "y": -40, "duration": 27.75, "ease": "sine.inOut", "immediateRender": false}, 0);
-  gsap.set("#bk1", {"x": 0, "y": 0}); tl.fromTo("#bk1", {"x": 0, "y": 0}, {"x": -50, "y": 30, "duration": 27.75, "ease": "sine.inOut", "immediateRender": false}, 0);
-  gsap.set("#bk2", {"x": 0, "y": 0}); tl.fromTo("#bk2", {"x": 0, "y": 0}, {"x": 40, "y": 50, "duration": 27.75, "ease": "sine.inOut", "immediateRender": false}, 0);
-  gsap.set("#bk3", {"x": 0, "y": 0}); tl.fromTo("#bk3", {"x": 0, "y": 0}, {"x": -30, "y": -60, "duration": 27.75, "ease": "sine.inOut", "immediateRender": false}, 0);
+  gsap.set("#push", {"scale": 1.0, "transformOrigin": "50% 32%"}); tl.fromTo("#push", {"scale": 1.0, "transformOrigin": "50% 32%"}, {"scale": 1.02, "duration": 29.55, "ease": "none", "immediateRender": false}, 0);
+  gsap.set("#cover-img", {"scale": 1.1, "opacity": 0, "filter": "blur(8px)", "transformOrigin": "50% 45%"}); tl.fromTo("#cover-img", {"scale": 1.1, "opacity": 0, "filter": "blur(8px)", "transformOrigin": "50% 45%"}, {"scale": 1.0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 27.75);
+  tl.fromTo("#cover-img", {"scale": 1.0, "opacity": 1, "filter": "blur(0px)"}, {"scale": 1.035, "duration": 1.28, "ease": "none", "immediateRender": false}, 28.27);
+  gsap.set("#bk0", {"x": 0, "y": 0}); tl.fromTo("#bk0", {"x": 0, "y": 0}, {"x": 60, "y": -40, "duration": 29.55, "ease": "sine.inOut", "immediateRender": false}, 0);
+  gsap.set("#bk1", {"x": 0, "y": 0}); tl.fromTo("#bk1", {"x": 0, "y": 0}, {"x": -50, "y": 30, "duration": 29.55, "ease": "sine.inOut", "immediateRender": false}, 0);
+  gsap.set("#bk2", {"x": 0, "y": 0}); tl.fromTo("#bk2", {"x": 0, "y": 0}, {"x": 40, "y": 50, "duration": 29.55, "ease": "sine.inOut", "immediateRender": false}, 0);
+  gsap.set("#bk3", {"x": 0, "y": 0}); tl.fromTo("#bk3", {"x": 0, "y": 0}, {"x": -30, "y": -60, "duration": 29.55, "ease": "sine.inOut", "immediateRender": false}, 0);
   gsap.set("#sp0", {"scale": 0.4, "rotation": 0, "opacity": 0.3, "transformOrigin": "50% 50%"}); tl.fromTo("#sp0", {"scale": 0.4, "rotation": 0, "opacity": 0.3, "transformOrigin": "50% 50%"}, {"scale": 1, "rotation": 90, "opacity": 1, "duration": 2.2, "ease": "sine.inOut", "yoyo": true, "repeat": 2, "immediateRender": false}, 0.6);
   gsap.set("#sp1", {"scale": 0.4, "rotation": 0, "opacity": 0.3, "transformOrigin": "50% 50%"}); tl.fromTo("#sp1", {"scale": 0.4, "rotation": 0, "opacity": 0.3, "transformOrigin": "50% 50%"}, {"scale": 1, "rotation": 90, "opacity": 1, "duration": 2.2, "ease": "sine.inOut", "yoyo": true, "repeat": 2, "immediateRender": false}, 1.3);
   gsap.set("#sp2", {"scale": 0.4, "rotation": 0, "opacity": 0.3, "transformOrigin": "50% 50%"}); tl.fromTo("#sp2", {"scale": 0.4, "rotation": 0, "opacity": 0.3, "transformOrigin": "50% 50%"}, {"scale": 1, "rotation": 90, "opacity": 1, "duration": 2.2, "ease": "sine.inOut", "yoyo": true, "repeat": 2, "immediateRender": false}, 2.0);

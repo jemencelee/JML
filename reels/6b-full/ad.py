@@ -9,7 +9,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 VID = 24.55          # talk.mp4: clip 1 (0-14.0) + clip 2 "2 小时后" (pause at 1.05-1.58 cut)
 B = 14.0             # clip 2 starts here
 EC = VID             # end card
-TOTAL = round(VID + 3.2, 3)
+COV = 1.8            # the cover closes the film (pick it as the Reel cover)
+TOTAL = round(VID + 3.2 + COV, 3)
 
 INK, ROSE, GOLD, MUTED = "#2B1E1A", "#D2457A", "#B8894D", "#7A625B"
 CUT_TOP, CUT_BOT = 0, 180            # source rows hidden above / below (1920 scale)
@@ -220,6 +221,9 @@ for i, (s, e, text) in enumerate(CAPS):
 
 # ---------------- camera ----------------
 ft("#push", {"scale": 1.0, "transformOrigin": "50% 32%"}, {"scale": 1.02, "duration": TOTAL, "ease": "none"}, 0)
+CS = round(TOTAL - COV, 3)   # the cover comes in here
+ft("#cover-img", {"scale": 1.1, "opacity": 0, "filter": "blur(8px)", "transformOrigin": "50% 45%"}, {"scale": 1.0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out"}, CS)
+ft("#cover-img", {"scale": 1.0, "opacity": 1, "filter": "blur(0px)"}, {"scale": 1.035, "duration": COV - 0.52, "ease": "none"}, CS + 0.52)
 for i, (dx, dy) in enumerate([(60, -40), (-50, 30), (40, 50), (-30, -60)]):
     ft(f"#bk{i}", {"x": 0, "y": 0}, {"x": dx, "y": dy, "duration": TOTAL, "ease": "sine.inOut"}, 0)
 for i in range(3):
@@ -245,7 +249,7 @@ ft("#end-line", {"y": 20, "opacity": 0}, {"y": 0, "opacity": 1, "duration": 0.5,
 # ---------------- audio ----------------
 sfx = [("pop-1", 2.98, 0.16), ("whoosh-1", 5.0, 0.12), ("pop-1", 10.86, 0.16), ("pop-1", 12.5, 0.14),
        ("whoosh-cine", B - 0.15, 0.2), ("pop-1", 15.9, 0.16), ("whoosh-1", 19.4, 0.1), ("pop-1", 22.33, 0.14),
-       ("ding-1", 23.97, 0.1), ("ding-1", EC + 0.1, 0.12)]
+       ("ding-1", 23.97, 0.1), ("ding-1", EC + 0.1, 0.12), ("whoosh-1", CS - 0.08, 0.18)]
 dur = {"whoosh-1": 0.9, "pop-1": 0.219, "ding-1": 0.885, "whoosh-cine": 0.313}
 sfx_html = "\n  ".join(f'<audio id="sfx{i}" src="assets/sfx/{n}.wav" data-start="{round(t, 3)}" data-duration="{dur[n]}" data-track-index="{14 + i % 3}" data-volume="{v}"></audio>' for i, (n, t, v) in enumerate(sfx))
 bed_auto = {"version": 1, "lanes": [{"target": "volume", "points": [
@@ -263,6 +267,8 @@ css = f'''
   #cam {{ position: absolute; inset: 0; overflow: hidden; transform-origin: 50% 0; transform: translateY({TY}px) scale({SC});
     clip-path: inset({CUT_TOP}px 0px {CUT_BOT}px 0px round {round(36 / SC)}px); }}
   #push {{ position: absolute; inset: 0; }}
+  #cover {{ position: absolute; inset: 0; z-index: 9; }}
+  #cover-img {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }}
   #push video, #push img {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }}
   #card-shadow {{ position: absolute; left: {CARD_L}px; top: {CARD_TOP}px; width: {CARD_W}px; height: {CARD_H}px; border-radius: 36px;
     box-shadow: 0 34px 80px rgba(140, 70, 85, .28), 0 6px 18px rgba(140, 70, 85, .12); background: #fff; }}
@@ -335,6 +341,7 @@ html = f'''<!doctype html>
   {end_html}
   {"".join(caps)}
   <audio id="voice" src="assets/talk.mp4" data-start="0" data-duration="{VID}" data-media-start="0" data-track-index="10" data-automation='{json.dumps(voice_auto)}'></audio>
+  <div id="cover" class="clip" data-start="{CS}" data-duration="{COV}" data-track-index="8"><img id="cover-img" src="assets/cover.jpg" /></div>
   <audio id="bed" src="assets/music.mp3" data-start="0" data-duration="{TOTAL}" data-media-start="0" data-track-index="11" data-automation='{json.dumps(bed_auto)}'></audio>
   {sfx_html}
 </div>
