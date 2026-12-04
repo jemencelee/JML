@@ -10,7 +10,7 @@ FONTS = HERE.parent.parent / "reels/eye-cream-ad/assets/fonts"
 
 # photo, object-position, zoom, theme, title lines (<b> = highlight), steps, CTA, tomorrow
 DAYS = [
-    dict(n=1, name="好好提升自己", photo="白西装.jpg", pos="50% 0%", zoom=1.0, theme="light",
+    dict(n=1, name="好好提升自己", photo="坐姿-低头.jpg", pos="50% 0%", zoom=1.0, theme="dark",
          title=["女人，", "要好好<b>提升</b>自己"],
          steps=["独立生活，有自己的底气", "从容富足，每天优雅绽放"],
          cta="你最想先提升哪一个？留言 A 气色 / B 底气 / C 经济独立",
