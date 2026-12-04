@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>6B 厚敷 · 2 小时实测</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Noto Sans SC"; src: url(assets/fonts/NotoSansSC-VF.ttf) format("truetype"); font-weight: 100 900; }
+  @font-face { font-family: "Noto Serif SC"; src: url(assets/fonts/NotoSerifSC-VF.ttf) format("truetype"); font-weight: 200 900; }
+  body { margin: 0; background: #FBF6F1; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Noto Sans SC", sans-serif;
+    background: linear-gradient(180deg, #FBF5F0 0%, #FBEFEF 55%, #F7E4E6 100%); }
+  .bk { position: absolute; border-radius: 50%; pointer-events: none; }
+  #cardwrap { position: absolute; inset: 0; z-index: 1; }
+  #cam { position: absolute; inset: 0; overflow: hidden; transform-origin: 50% 0; transform: translateY(704px) scale(0.62);
+    clip-path: inset(0px 0px 180px 0px round 58px); }
+  #push { position: absolute; inset: 0; }
+  #push video, #push img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #card-shadow { position: absolute; left: 205px; top: 704px; width: 670px; height: 1079px; border-radius: 36px;
+    box-shadow: 0 34px 80px rgba(140, 70, 85, .28), 0 6px 18px rgba(140, 70, 85, .12); background: #fff; }
+  #card-rim { position: absolute; left: 205px; top: 704px; width: 670px; height: 1079px; border-radius: 36px; box-sizing: border-box;
+    border: 2px solid rgba(201, 163, 106, .75); pointer-events: none; }
+  #bar { position: absolute; left: 205px; width: 670px; top: 1570px; height: 64px;
+    background: linear-gradient(90deg, #7E5C30, #9C7440 50%, #7E5C30); display: flex; align-items: center; justify-content: center;
+    gap: 18px; color: #fff; font-family: "Noto Serif SC", serif; font-weight: 800; font-size: 30px; letter-spacing: 4px;
+    text-shadow: 0 1px 2px rgba(120, 80, 30, .35); }
+  #bar i { width: 8px; height: 8px; border-radius: 50%; background: #fff; display: inline-block; }
+  #flash { position: absolute; inset: 0; pointer-events: none; }
+  #flash-in { position: absolute; left: 205px; top: 704px; width: 670px; height: 1079px; border-radius: 36px; background: #FFF8F4; opacity: 0; }
+  #rule { position: absolute; left: 120px; top: 276px; width: 768px; height: 2px; z-index: 1;
+    background: linear-gradient(90deg, rgba(201,163,106,0), rgba(201,163,106,.9) 20%, rgba(201,163,106,.9) 80%, rgba(201,163,106,0)); }
+  .pt { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  .pt-in { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  .ill { position: absolute; left: 112px; top: 334px; width: 260px; height: 260px; overflow: visible; }
+  .txt { position: absolute; left: 400px; top: 296px; width: 488px; height: 336px; display: flex; flex-direction: column; justify-content: center; }
+  .tag { color: #94672E; font-weight: 700; font-size: 30px; letter-spacing: 6px; margin-bottom: 6px; display: flex; align-items: center; gap: 14px; }
+  .tag b { display: inline-block; width: 44px; height: 3px; background: #B8894D; }
+  .big { font-family: "Noto Serif SC", serif; font-weight: 900; line-height: 1.06; letter-spacing: 2px; }
+  .ln { white-space: nowrap; position: relative; display: inline-block; }
+  .ch { display: inline-block; }
+  .cap-b-host { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+  .cap-b { position: absolute; left: 120px; width: 768px; top: 638px; text-align: center; font-size: 42px; font-weight: 600; color: #5A4640;
+    letter-spacing: 3px; white-space: nowrap; }
+  .end-in { position: absolute; left: 120px; top: 318px; width: 768px; }
+  .chips { display: flex; justify-content: space-between; }
+  .chip { width: 250px; display: flex; flex-direction: column; align-items: center; }
+  .chip-ic { width: 132px; height: 132px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #FFF5F7, #F5D3DC); box-shadow: 0 0 0 2px rgba(201,163,106,.6); }
+  .chip-n { color: #94672E; font-weight: 700; font-size: 28px; letter-spacing: 4px; margin-top: 12px; }
+  .chip-l { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 42px; color: #2B1E1A; white-space: nowrap; }
+  .end-line { text-align: center; margin-top: 30px; font-family: "Noto Serif SC", serif; font-weight: 700; font-size: 46px; color: #2B1E1A; letter-spacing: 3px; white-space: nowrap; }
+  .end-line .r { color: #D2457A; font-weight: 900; margin-left: 8px; }
+  .end-line .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #B8894D; margin: 0 18px; vertical-align: middle; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="27.75" data-fps="30">
+  <div id="bk0" class="bk" style="left:-160px;top:980px;width:620px;height:620px;background:radial-gradient(circle, rgba(242,184,200,.55) 0%, rgba(255,255,255,0) 70%)"></div><div id="bk1" class="bk" style="left:640px;top:1300px;width:560px;height:560px;background:radial-gradient(circle, rgba(241,221,180,.55) 0%, rgba(255,255,255,0) 70%)"></div><div id="bk2" class="bk" style="left:300px;top:1650px;width:520px;height:520px;background:radial-gradient(circle, rgba(242,184,200,.4) 0%, rgba(255,255,255,0) 70%)"></div><div id="bk3" class="bk" style="left:760px;top:-120px;width:420px;height:420px;background:radial-gradient(circle, rgba(241,221,180,.35) 0%, rgba(255,255,255,0) 70%)"></div>
+    <svg id="deco" viewBox="0 0 1080 280" style="position:absolute;left:0;top:0;width:1080px;height:280px;z-index:0;overflow:visible">
+    <path d="M760 150 C800 70 930 40 1010 90 C1060 122 1040 190 980 200 C920 210 900 160 850 175 C810 188 740 205 760 150 Z" fill="#F6C9D6" opacity=".55"/>
+    <path d="M790 140 C830 95 920 80 975 110" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+    <circle cx="120" cy="170" r="46" fill="#F6C9D6" opacity=".45"/><circle cx="190" cy="120" r="20" fill="#F1DDB4" opacity=".7"/>
+    <path id="sp0" d="M300 150 l6 -18 l6 18 l18 6 l-18 6 l-6 18 l-6 -18 l-18 -6 z" fill="#C9A36A"/><path id="sp1" d="M700 90 l6 -18 l6 18 l18 6 l-18 6 l-6 18 l-6 -18 l-18 -6 z" fill="#C9A36A"/><path id="sp2" d="M560 200 l6 -18 l6 18 l18 6 l-18 6 l-6 18 l-6 -18 l-18 -6 z" fill="#C9A36A"/>
+  </svg>
+
+  <div id="rule"></div>
+  <div id="cardwrap"><div id="card-shadow"></div>
+    <div id="cam"><div id="push">
+      <video id="talk" class="clip" src="assets/talk.mp4" data-start="0" data-duration="24.55" data-media-start="0" data-track-index="0" muted playsinline></video>
+      <img id="hold" class="clip" src="assets/outro.jpg" data-start="24.55" data-duration="3.2" data-track-index="1" />
+    </div></div>
+    <div id="flash" class="clip" data-start="13.8" data-duration="0.8" data-track-index="2"><div id="flash-in"></div></div>
+    <div id="bar">青春逆龄<i></i>6B 厚敷</div>
+    <div id="card-rim"></div></div>
+  <div id="p0" class="clip pt" data-start="0.0" data-duration="2.0" data-track-index="3">
+    <div id="p0-in" class="pt-in">
+      <svg id="p0-ill" class="ill" viewBox="0 0 280 280"><defs><radialGradient id="p0-bg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#FFF5F7"/><stop offset="1" stop-color="#F5D3DC"/></radialGradient>
+    <linearGradient id="p0-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1DDB4"/><stop offset=".55" stop-color="#C9A36A"/><stop offset="1" stop-color="#9C7440"/></linearGradient></defs>
+    <circle cx="140" cy="140" r="128" fill="url(#p0-bg)"/>
+    <circle cx="140" cy="140" r="134" fill="none" stroke="#B8894D" stroke-width="1.6" opacity=".55"/>
+    <g id="p0-bottle"><ellipse cx="140" cy="62" rx="20" ry="22" fill="#E58FA8"/>
+      <rect x="124" y="78" width="32" height="30" rx="6" fill="#8C6A3C"/>
+      <rect x="92" y="106" width="96" height="132" rx="24" fill="url(#p0-gold)"/>
+      <rect x="110" y="146" width="60" height="52" rx="8" fill="#fff" opacity=".9"/>
+      <path d="M124 164 h32 M124 178 h22" stroke="#B8894D" stroke-width="5" stroke-linecap="round"/></g>
+    <path id="p0-drop" d="M214 120 C214 120 200 140 200 150 A14 14 0 0 0 228 150 C228 140 214 120 214 120 Z" fill="#fff" stroke="#F2B8C8" stroke-width="3"/><path id="p0-s0" transform="translate(64 96) scale(0.9)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#B8894D"/><path id="p0-s1" transform="translate(222 214) scale(0.7)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#B8894D"/></svg>
+      <div class="txt"><div id="p0-tag" class="tag"><b></b>01 打底</div><div class="big" style="font-size:140px"><div class="ln"><span id="p0-ch0" class="ch" style="color:#2B1E1A">保</span><span id="p0-ch1" class="ch" style="color:#2B1E1A">养</span><span id="p0-ch2" class="ch" style="color:#2B1E1A">品</span></div></div></div>
+    </div></div><div id="p1" class="clip pt" data-start="2.0" data-duration="2.1" data-track-index="3">
+    <div id="p1-in" class="pt-in">
+      <svg id="p1-ill" class="ill" viewBox="0 0 280 280"><defs><radialGradient id="p1-bg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#FFF5F7"/><stop offset="1" stop-color="#F5D3DC"/></radialGradient>
+    <linearGradient id="p1-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1DDB4"/><stop offset=".55" stop-color="#C9A36A"/><stop offset="1" stop-color="#9C7440"/></linearGradient></defs>
+    <circle cx="140" cy="140" r="128" fill="url(#p1-bg)"/>
+    <circle cx="140" cy="140" r="134" fill="none" stroke="#B8894D" stroke-width="1.6" opacity=".55"/>
+    <rect x="66" y="150" width="148" height="92" rx="22" fill="url(#p1-gold)"/>
+    <text x="140" y="214" text-anchor="middle" font-size="46" font-weight="900" fill="#fff" font-family="Noto Sans SC">6B</text>
+    <path id="p1-cream" d="M78 152 C82 112 110 98 128 112 C134 84 170 86 172 112 C190 100 204 124 202 152 Z" fill="#fff" stroke="#F2B8C8" stroke-width="4"/>
+    <g id="p1-lid"><rect x="58" y="128" width="164" height="30" rx="12" fill="#8C6A3C"/><rect x="74" y="134" width="132" height="6" rx="3" fill="#F1DDB4" opacity=".6"/></g></svg>
+      <div class="txt"><div id="p1-tag" class="tag"><b></b>02 厚敷</div><div class="big" style="font-size:128px"><div class="ln"><span id="p1-ch0" class="ch" style="color:#D2457A">6</span><span id="p1-ch1" class="ch" style="color:#D2457A">B</span></div><div class="ln"><span id="p1-ch2" class="ch" style="color:#2B1E1A">厚</span><span id="p1-ch3" class="ch" style="color:#2B1E1A">敷</span></div></div></div>
+    </div></div><div id="p2" class="clip pt" data-start="4.1" data-duration="1.85" data-track-index="3">
+    <div id="p2-in" class="pt-in">
+      <svg id="p2-ill" class="ill" viewBox="0 0 280 280"><defs><radialGradient id="p2-bg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#FFF5F7"/><stop offset="1" stop-color="#F5D3DC"/></radialGradient>
+    <linearGradient id="p2-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1DDB4"/><stop offset=".55" stop-color="#C9A36A"/><stop offset="1" stop-color="#9C7440"/></linearGradient></defs>
+    <circle cx="140" cy="140" r="128" fill="url(#p2-bg)"/>
+    <circle cx="140" cy="140" r="134" fill="none" stroke="#B8894D" stroke-width="1.6" opacity=".55"/>
+    <circle id="p2-ring" cx="140" cy="140" r="92" fill="none" stroke="#F2B8C8" stroke-width="5" stroke-dasharray="10 12"/>
+    <circle id="p2-film" cx="140" cy="140" r="70" fill="#fff" opacity=".85"/>
+    <circle id="p2-dab" cx="140" cy="140" r="30" fill="#fff" stroke="#F2B8C8" stroke-width="4"/><path id="p2-a0" pathLength="1" transform="rotate(45 140 140)" d="M140 98 L140 44 M126 58 L140 44 L154 58" fill="none" stroke="#D2457A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path id="p2-a1" pathLength="1" transform="rotate(135 140 140)" d="M140 98 L140 44 M126 58 L140 44 L154 58" fill="none" stroke="#D2457A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path id="p2-a2" pathLength="1" transform="rotate(225 140 140)" d="M140 98 L140 44 M126 58 L140 44 L154 58" fill="none" stroke="#D2457A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path id="p2-a3" pathLength="1" transform="rotate(315 140 140)" d="M140 98 L140 44 M126 58 L140 44 L154 58" fill="none" stroke="#D2457A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="txt"><div id="p2-tag" class="tag"><b></b>03 散开</div><div class="big" style="font-size:128px"><div class="ln"><span id="p2-ch0" class="ch" style="color:#2B1E1A">轻</span><span id="p2-ch1" class="ch" style="color:#2B1E1A">轻</span></div><div class="ln"><span id="p2-ch2" class="ch" style="color:#D2457A">散</span><span id="p2-ch3" class="ch" style="color:#D2457A">开</span></div></div></div>
+    </div></div><div id="p3" class="clip pt" data-start="5.95" data-duration="3.05" data-track-index="3">
+    <div id="p3-in" class="pt-in">
+      <svg id="p3-ill" class="ill" viewBox="0 0 280 280"><defs><radialGradient id="p3-bg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#FFF5F7"/><stop offset="1" stop-color="#F5D3DC"/></radialGradient>
+    <linearGradient id="p3-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1DDB4"/><stop offset=".55" stop-color="#C9A36A"/><stop offset="1" stop-color="#9C7440"/></linearGradient></defs>
+    <circle cx="140" cy="140" r="128" fill="url(#p3-bg)"/>
+    <circle cx="140" cy="140" r="134" fill="none" stroke="#B8894D" stroke-width="1.6" opacity=".55"/>
+    <circle cx="140" cy="140" r="92" fill="#fff" stroke="#B8894D" stroke-width="5"/>
+    <path d="M140 58 v12" transform="rotate(0 140 140)" stroke="#2B1E1A" stroke-width="5" stroke-linecap="round"/><path d="M140 58 v12" transform="rotate(30 140 140)" stroke="#2B1E1A" stroke-width="5" stroke-linecap="round"/><path d="M140 58 v12" transform="rotate(60 140 140)" stroke="#2B1E1A" stroke-width="5" stroke-linecap="round"/><path d="M140 58 v12" transform="rotate(90 140 140)" stroke="#2B1E1A" stroke-width="5" stroke-linecap="round"/><path d="M140 58 v12" transform="rotate(120 140 140)" stroke="#2B1E1A" stroke-width="5" stroke-linecap="round"/><path d="M140 58 v12" transform="rotate(150 140 140)" stroke="#2B1E1A" stroke-width="5" stroke-linecap="round"/><path d="M140 58 v12" transform="rotate(180 140 140)" stroke="#2B1E1A" stroke-width="5" stroke-linecap="round"/><path d="M140 58 v12" transform="rotate(210 140 140)" stroke="#2B1E1A" stroke-width="5" stroke-linecap="round"/><path d="M140 58 v12" transform="rotate(240 140 140)" stroke="#2B1E1A" stroke-width="5" stroke-linecap="round"/><path d="M140 58 v12" transform="rotate(270 140 140)" stroke="#2B1E1A" stroke-width="5" stroke-linecap="round"/><path d="M140 58 v12" transform="rotate(300 140 140)" stroke="#2B1E1A" stroke-width="5" stroke-linecap="round"/><path d="M140 58 v12" transform="rotate(330 140 140)" stroke="#2B1E1A" stroke-width="5" stroke-linecap="round"/>
+    <path id="p3-arc" pathLength="1" d="M140 66 A74 74 0 0 1 204 103" fill="none" stroke="#D2457A" stroke-width="14" stroke-linecap="round" opacity=".85"/>
+    <path id="p3-hr" d="M140 140 L140 96" stroke="#2B1E1A" stroke-width="9" stroke-linecap="round"/>
+    <path id="p3-mn" d="M140 140 L140 74" stroke="#B8894D" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="140" cy="140" r="9" fill="#2B1E1A"/></svg>
+      <div class="txt"><div id="p3-tag" class="tag"><b></b>等待</div><div class="big" style="font-size:146px"><div class="ln"><span id="p3-ch0" class="ch" style="color:#D2457A">2</span><span id="p3-ch1" class="ch" style="color:#D2457A">&nbsp;</span><span id="p3-ch2" class="ch" style="color:#D2457A">小</span><span id="p3-ch3" class="ch" style="color:#D2457A">时</span></div></div></div>
+    </div></div><div id="p4" class="clip pt" data-start="9.0" data-duration="3.25" data-track-index="3">
+    <div id="p4-in" class="pt-in">
+      <svg id="p4-ill" class="ill" viewBox="0 0 280 280"><defs><radialGradient id="p4-bg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#FFF5F7"/><stop offset="1" stop-color="#F5D3DC"/></radialGradient>
+    <linearGradient id="p4-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1DDB4"/><stop offset=".55" stop-color="#C9A36A"/><stop offset="1" stop-color="#9C7440"/></linearGradient></defs>
+    <circle cx="140" cy="140" r="128" fill="url(#p4-bg)"/>
+    <circle cx="140" cy="140" r="134" fill="none" stroke="#B8894D" stroke-width="1.6" opacity=".55"/>
+    <g id="p4-rays"><path d="M140 28 v24" transform="rotate(0 140 140)" stroke="#B8894D" stroke-width="6" stroke-linecap="round"/><path d="M140 28 v24" transform="rotate(30 140 140)" stroke="#B8894D" stroke-width="6" stroke-linecap="round"/><path d="M140 28 v24" transform="rotate(60 140 140)" stroke="#B8894D" stroke-width="6" stroke-linecap="round"/><path d="M140 28 v24" transform="rotate(90 140 140)" stroke="#B8894D" stroke-width="6" stroke-linecap="round"/><path d="M140 28 v24" transform="rotate(120 140 140)" stroke="#B8894D" stroke-width="6" stroke-linecap="round"/><path d="M140 28 v24" transform="rotate(150 140 140)" stroke="#B8894D" stroke-width="6" stroke-linecap="round"/><path d="M140 28 v24" transform="rotate(180 140 140)" stroke="#B8894D" stroke-width="6" stroke-linecap="round"/><path d="M140 28 v24" transform="rotate(210 140 140)" stroke="#B8894D" stroke-width="6" stroke-linecap="round"/><path d="M140 28 v24" transform="rotate(240 140 140)" stroke="#B8894D" stroke-width="6" stroke-linecap="round"/><path d="M140 28 v24" transform="rotate(270 140 140)" stroke="#B8894D" stroke-width="6" stroke-linecap="round"/><path d="M140 28 v24" transform="rotate(300 140 140)" stroke="#B8894D" stroke-width="6" stroke-linecap="round"/><path d="M140 28 v24" transform="rotate(330 140 140)" stroke="#B8894D" stroke-width="6" stroke-linecap="round"/></g>
+    <circle id="p4-glow" cx="140" cy="140" r="78" fill="#fff" opacity=".9"/>
+    <circle cx="140" cy="140" r="64" fill="#FBE3D6" stroke="#F2B8C8" stroke-width="3"/>
+    <path d="M112 132 q8 -8 16 0 M152 132 q8 -8 16 0" fill="none" stroke="#2B1E1A" stroke-width="5" stroke-linecap="round"/>
+    <path d="M118 158 q22 20 44 0" fill="none" stroke="#D2457A" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="112" cy="152" rx="10" ry="6" fill="#F5B5C4" opacity=".7"/><ellipse cx="168" cy="152" rx="10" ry="6" fill="#F5B5C4" opacity=".7"/><path id="p4-s0" transform="translate(196 92) scale(1.0)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#B8894D"/><path id="p4-s1" transform="translate(86 198) scale(0.8)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#B8894D"/><path id="p4-s2" transform="translate(204 196) scale(0.6)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#B8894D"/></svg>
+      <div class="txt"><div id="p4-tag" class="tag"><b></b>你会发现</div><div class="big" style="font-size:140px"><div class="ln"><span id="p4-ch0" class="ch" style="color:#D2457A">好</span><span id="p4-ch1" class="ch" style="color:#D2457A">透</span><span id="p4-ch2" class="ch" style="color:#D2457A">亮</span></div></div></div>
+    </div></div><div id="p5" class="clip pt" data-start="12.25" data-duration="1.75" data-track-index="3">
+    <div id="p5-in" class="pt-in">
+      <svg id="p5-ill" class="ill" viewBox="0 0 280 280"><defs><radialGradient id="p5-bg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#FFF5F7"/><stop offset="1" stop-color="#F5D3DC"/></radialGradient>
+    <linearGradient id="p5-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1DDB4"/><stop offset=".55" stop-color="#C9A36A"/><stop offset="1" stop-color="#9C7440"/></linearGradient></defs>
+    <circle cx="140" cy="140" r="128" fill="url(#p5-bg)"/>
+    <circle cx="140" cy="140" r="134" fill="none" stroke="#B8894D" stroke-width="1.6" opacity=".55"/>
+    <g id="p5-gem"><path d="M84 112 L112 76 H168 L196 112 L140 214 Z" fill="#fff" stroke="#B8894D" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M84 112 H196 M112 76 L126 112 L140 214 L154 112 L168 76 M126 112 L140 76 L154 112" fill="none" stroke="#E9C9A0" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M126 112 L140 214 L154 112 Z" fill="#FCE8EE"/></g>
+    <clipPath id="p5-clip"><path d="M84 112 L112 76 H168 L196 112 L140 214 Z"/></clipPath>
+    <g clip-path="url(#p5-clip)"><rect id="p5-shine" x="40" y="60" width="26" height="170" fill="#fff" opacity=".9" transform="rotate(20 53 145)"/></g><path id="p5-s0" transform="translate(210 74) scale(1.0)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#B8894D"/><path id="p5-s1" transform="translate(70 82) scale(0.7)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#B8894D"/><path id="p5-s2" transform="translate(214 196) scale(0.7)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#D2457A"/></svg>
+      <div class="txt"><div id="p5-tag" class="tag"><b></b>你会发现</div><div class="big" style="font-size:146px"><div class="ln"><span id="p5-ch0" class="ch" style="color:#D2457A">白</span><span id="p5-ch1" class="ch" style="color:#D2457A">透</span><span id="p5-ch2" class="ch" style="color:#D2457A">亮</span></div></div></div>
+    </div></div><div id="q0" class="clip pt" data-start="14.0" data-duration="4.65" data-track-index="3">
+    <div id="q0-in" class="pt-in">
+      <svg id="q0-ill" class="ill" viewBox="0 0 280 280"><defs><radialGradient id="q0-bg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#FFF5F7"/><stop offset="1" stop-color="#F5D3DC"/></radialGradient>
+    <linearGradient id="q0-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1DDB4"/><stop offset=".55" stop-color="#C9A36A"/><stop offset="1" stop-color="#9C7440"/></linearGradient></defs>
+    <circle cx="140" cy="140" r="128" fill="url(#q0-bg)"/>
+    <circle cx="140" cy="140" r="134" fill="none" stroke="#B8894D" stroke-width="1.6" opacity=".55"/>
+    <circle cx="140" cy="140" r="92" fill="#fff" stroke="#B8894D" stroke-width="5"/>
+    <circle id="q0-ring" pathLength="1" cx="140" cy="140" r="74" fill="none" stroke="#D2457A" stroke-width="12" opacity=".85" transform="rotate(-90 140 140)"/>
+    <path d="M140 140 L140 100" stroke="#2B1E1A" stroke-width="9" stroke-linecap="round" transform="rotate(60 140 140)"/>
+    <path d="M140 140 L140 80" stroke="#B8894D" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="140" cy="140" r="9" fill="#2B1E1A"/>
+    <g id="q0-ok"><circle cx="216" cy="70" r="30" fill="#B8894D"/><path d="M202 70 l10 10 l18 -20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+      <div class="txt"><div id="q0-tag" class="tag"><b></b>实测</div><div class="big" style="font-size:120px"><div class="ln"><span id="q0-ch0" class="ch" style="color:#D2457A">2</span><span id="q0-ch1" class="ch" style="color:#D2457A">&nbsp;</span><span id="q0-ch2" class="ch" style="color:#D2457A">小</span><span id="q0-ch3" class="ch" style="color:#D2457A">时</span></div><div class="ln"><span id="q0-ch4" class="ch" style="color:#2B1E1A">之</span><span id="q0-ch5" class="ch" style="color:#2B1E1A">后</span></div></div></div>
+    </div></div><div id="q1" class="clip pt" data-start="18.65" data-duration="2.25" data-track-index="3">
+    <div id="q1-in" class="pt-in">
+      <svg id="q1-ill" class="ill" viewBox="0 0 280 280"><defs><radialGradient id="q1-bg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#FFF5F7"/><stop offset="1" stop-color="#F5D3DC"/></radialGradient>
+    <linearGradient id="q1-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1DDB4"/><stop offset=".55" stop-color="#C9A36A"/><stop offset="1" stop-color="#9C7440"/></linearGradient></defs>
+    <circle cx="140" cy="140" r="128" fill="url(#q1-bg)"/>
+    <circle cx="140" cy="140" r="134" fill="none" stroke="#B8894D" stroke-width="1.6" opacity=".55"/>
+    <circle cx="140" cy="140" r="66" fill="#FBE3D6" stroke="#F2B8C8" stroke-width="3"/>
+    <path d="M114 132 q8 -8 16 0 M150 132 q8 -8 16 0" fill="none" stroke="#2B1E1A" stroke-width="5" stroke-linecap="round"/>
+    <path d="M122 162 q18 14 36 0" fill="none" stroke="#D2457A" stroke-width="5" stroke-linecap="round"/>
+    <g id="q1-l"><path d="M70 148 A30 30 0 1 1 92 180" fill="none" stroke="#B8894D" stroke-width="7" stroke-linecap="round"/><path d="M80 186 L93 181 L90 167" fill="none" stroke="#B8894D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="q1-r"><path d="M210 148 A30 30 0 1 0 188 180" fill="none" stroke="#B8894D" stroke-width="7" stroke-linecap="round"/><path d="M200 186 L187 181 L190 167" fill="none" stroke="#B8894D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+      <div class="txt"><div id="q1-tag" class="tag"><b></b>04 搓开</div><div class="big" style="font-size:128px"><div class="ln"><span id="q1-ch0" class="ch" style="color:#2B1E1A">轻</span><span id="q1-ch1" class="ch" style="color:#2B1E1A">轻</span></div><div class="ln"><span id="q1-ch2" class="ch" style="color:#D2457A">搓</span><span id="q1-ch3" class="ch" style="color:#D2457A">开</span></div></div></div>
+    </div></div><div id="q2" class="clip pt" data-start="20.9" data-duration="1.95" data-track-index="3">
+    <div id="q2-in" class="pt-in">
+      <svg id="q2-ill" class="ill" viewBox="0 0 280 280"><defs><radialGradient id="q2-bg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#FFF5F7"/><stop offset="1" stop-color="#F5D3DC"/></radialGradient>
+    <linearGradient id="q2-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1DDB4"/><stop offset=".55" stop-color="#C9A36A"/><stop offset="1" stop-color="#9C7440"/></linearGradient></defs>
+    <circle cx="140" cy="140" r="128" fill="url(#q2-bg)"/>
+    <circle cx="140" cy="140" r="134" fill="none" stroke="#B8894D" stroke-width="1.6" opacity=".55"/>
+    <g id="q2-lens"><path d="M168 168 L222 222" stroke="#8C6A3C" stroke-width="18" stroke-linecap="round"/>
+      <circle cx="124" cy="124" r="64" fill="#FBE3D6" stroke="#B8894D" stroke-width="9"/>
+      <path d="M80 110 Q124 96 168 110 M78 134 Q124 120 170 134 M84 158 Q124 146 164 158" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/></g><path id="q2-s0" transform="translate(196 70) scale(1.0)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#B8894D"/><path id="q2-s1" transform="translate(62 206) scale(0.7)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#B8894D"/></svg>
+      <div class="txt"><div id="q2-tag" class="tag"><b></b>效果</div><div class="big" style="font-size:140px"><div class="ln"><span id="q2-ch0" class="ch" style="color:#D2457A">好</span><span id="q2-ch1" class="ch" style="color:#D2457A">细</span><span id="q2-ch2" class="ch" style="color:#D2457A">致</span></div></div></div>
+    </div></div><div id="q3" class="clip pt" data-start="22.85" data-duration="1.7" data-track-index="3">
+    <div id="q3-in" class="pt-in">
+      <svg id="q3-ill" class="ill" viewBox="0 0 280 280"><defs><radialGradient id="q3-bg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#FFF5F7"/><stop offset="1" stop-color="#F5D3DC"/></radialGradient>
+    <linearGradient id="q3-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1DDB4"/><stop offset=".55" stop-color="#C9A36A"/><stop offset="1" stop-color="#9C7440"/></linearGradient></defs>
+    <circle cx="140" cy="140" r="128" fill="url(#q3-bg)"/>
+    <circle cx="140" cy="140" r="134" fill="none" stroke="#B8894D" stroke-width="1.6" opacity=".55"/>
+    <clipPath id="q3-cl"><circle cx="140" cy="140" r="92"/></clipPath>
+    <g clip-path="url(#q3-cl)"><rect x="40" y="40" width="100" height="200" fill="#D8C4B8"/>
+      <circle cx="84" cy="110" r="5" fill="#B49C8E"/><circle cx="104" cy="150" r="4" fill="#B49C8E"/><circle cx="76" cy="176" r="5" fill="#B49C8E"/><circle cx="116" cy="96" r="3.5" fill="#B49C8E"/>
+      <rect id="q3-after" x="140" y="40" width="100" height="200" fill="#FFF6F2"/></g>
+    <circle cx="140" cy="140" r="92" fill="none" stroke="#B8894D" stroke-width="5"/>
+    <path id="q3-div" pathLength="1" d="M140 44 V236" stroke="#B8894D" stroke-width="5"/>
+    <text x="92" y="270" text-anchor="middle" font-size="34" font-weight="800" fill="#7A625B" font-family="Noto Sans SC">前</text>
+    <text x="188" y="270" text-anchor="middle" font-size="34" font-weight="800" fill="#D2457A" font-family="Noto Sans SC">后</text><path id="q3-s0" transform="translate(190 104) scale(0.9)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#B8894D"/><path id="q3-s1" transform="translate(206 170) scale(0.6)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#B8894D"/><path id="q3-s2" transform="translate(170 74) scale(0.5)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#D2457A"/></svg>
+      <div class="txt"><div id="q3-tag" class="tag"><b></b>效果</div><div class="big" style="font-size:118px"><div class="ln"><span id="q3-ch0" class="ch" style="color:#D2457A">很</span><span id="q3-ch1" class="ch" style="color:#D2457A">不</span><span id="q3-ch2" class="ch" style="color:#D2457A">一</span><span id="q3-ch3" class="ch" style="color:#D2457A">样</span></div></div></div>
+    </div></div>
+  <div id="end" class="clip pt" data-start="24.55" data-duration="3.2" data-track-index="3">
+    <div id="end-in" class="end-in"><div class="chips"><div id="ec-a" class="chip"><svg viewBox="0 0 120 120" class="chip-ic"><rect x="28" y="62" width="64" height="34" rx="10" fill="#B8894D"/><path d="M32 64 C34 46 48 40 56 46 C60 34 76 36 78 46 C86 42 92 52 90 64 Z" fill="#fff" stroke="#F2B8C8" stroke-width="3"/></svg><div class="chip-n">01</div><div class="chip-l">6B 厚敷</div></div><div id="ec-c" class="chip"><svg viewBox="0 0 120 120" class="chip-ic"><circle cx="60" cy="60" r="30" fill="#fff" stroke="#B8894D" stroke-width="4"/><path d="M60 60 V38 M60 60 L74 68" stroke="#2B1E1A" stroke-width="4.5" stroke-linecap="round"/><path d="M96 26 l3 -9 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 z" fill="#B8894D"/></svg><div class="chip-n">02</div><div class="chip-l">等 2 小时</div></div><div id="ec-d" class="chip"><svg viewBox="0 0 120 120" class="chip-ic"><circle cx="60" cy="62" r="30" fill="#FBE3D6" stroke="#F2B8C8" stroke-width="3"/><path d="M48 58 q5 -5 10 0 M62 58 q5 -5 10 0" fill="none" stroke="#2B1E1A" stroke-width="3.5" stroke-linecap="round"/><path d="M50 74 q10 8 20 0" fill="none" stroke="#D2457A" stroke-width="3.5" stroke-linecap="round"/><path d="M94 28 l3 -9 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 z" fill="#B8894D"/><path d="M22 92 l2 -6 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 z" fill="#B8894D"/></svg><div class="chip-n">03</div><div class="chip-l">细致透亮</div></div></div>
+    <div id="end-line" class="end-line">厚敷<span class="r">6B</span><span class="dot"></span>两小时后<span class="r">细致透亮</span></div></div></div>
+  <div id="cp0" class="clip cap-b-host" data-start="0.0" data-duration="1.95" data-track-index="6"><div id="cp0-in" class="cap-b">保养品上了之后</div></div><div id="cp1" class="clip cap-b-host" data-start="2.0" data-duration="2.05" data-track-index="6"><div id="cp1-in" class="cap-b">涂上 6B 厚敷</div></div><div id="cp2" class="clip cap-b-host" data-start="4.1" data-duration="1.8" data-track-index="6"><div id="cp2-in" class="cap-b">我再给它散开</div></div><div id="cp3" class="clip cap-b-host" data-start="5.95" data-duration="1.57" data-track-index="6"><div id="cp3-in" class="cap-b">待会 2 个小时之后呢</div></div><div id="cp4" class="clip cap-b-host" data-start="7.55" data-duration="2.63" data-track-index="6"><div id="cp4-in" class="cap-b">你就会发现我的皮肤</div></div><div id="cp5" class="clip cap-b-host" data-start="10.2" data-duration="2.1" data-track-index="6"><div id="cp5-in" class="cap-b">哇，好透亮</div></div><div id="cp6" class="clip cap-b-host" data-start="12.35" data-duration="1.65" data-track-index="6"><div id="cp6-in" class="cap-b">白透亮</div></div><div id="cp7" class="clip cap-b-host" data-start="14.0" data-duration="1.05" data-track-index="6"><div id="cp7-in" class="cap-b">大家看看</div></div><div id="cp8" class="clip cap-b-host" data-start="15.1" data-duration="3.5" data-track-index="6"><div id="cp8-in" class="cap-b">刚刚我两个小时前涂抹的</div></div><div id="cp9" class="clip cap-b-host" data-start="18.69" data-duration="2.16" data-track-index="6"><div id="cp9-in" class="cap-b">现在我把它搓开</div></div><div id="cp10" class="clip cap-b-host" data-start="21.0" data-duration="1.8" data-track-index="6"><div id="cp10-in" class="cap-b">你看皮肤是不是很细致</div></div><div id="cp11" class="clip cap-b-host" data-start="22.9" data-duration="1.02" data-track-index="6"><div id="cp11-in" class="cap-b">很不一样！</div></div><div id="cp12" class="clip cap-b-host" data-start="23.95" data-duration="0.6" data-track-index="6"><div id="cp12-in" class="cap-b">叮！</div></div>
+  <audio id="voice" src="assets/talk.mp4" data-start="0" data-duration="24.55" data-media-start="0" data-track-index="10" data-automation='{"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0, "v": 0}, {"t": 0.04, "v": 1}, {"t": 24.45, "v": 1}, {"t": 24.55, "v": 0}]}]}'></audio>
+  <audio id="bed" src="assets/music.mp3" data-start="0" data-duration="27.75" data-media-start="0" data-track-index="11" data-automation='{"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0, "v": 0.2}, {"t": 24.400000000000002, "v": 0.2}, {"t": 24.95, "v": 0.85}, {"t": 27.05, "v": 0.85}, {"t": 27.75, "v": 0}]}]}'></audio>
+  <audio id="sfx0" src="assets/sfx/pop-1.wav" data-start="2.98" data-duration="0.219" data-track-index="14" data-volume="0.16"></audio>
+  <audio id="sfx1" src="assets/sfx/whoosh-1.wav" data-start="5.0" data-duration="0.9" data-track-index="15" data-volume="0.12"></audio>
+  <audio id="sfx2" src="assets/sfx/pop-1.wav" data-start="10.86" data-duration="0.219" data-track-index="16" data-volume="0.16"></audio>
+  <audio id="sfx3" src="assets/sfx/pop-1.wav" data-start="12.5" data-duration="0.219" data-track-index="14" data-volume="0.14"></audio>
+  <audio id="sfx4" src="assets/sfx/whoosh-cine.wav" data-start="13.85" data-duration="0.313" data-track-index="15" data-volume="0.2"></audio>
+  <audio id="sfx5" src="assets/sfx/pop-1.wav" data-start="15.9" data-duration="0.219" data-track-index="16" data-volume="0.16"></audio>
+  <audio id="sfx6" src="assets/sfx/whoosh-1.wav" data-start="19.4" data-duration="0.9" data-track-index="14" data-volume="0.1"></audio>
+  <audio id="sfx7" src="assets/sfx/pop-1.wav" data-start="22.33" data-duration="0.219" data-track-index="15" data-volume="0.14"></audio>
+  <audio id="sfx8" src="assets/sfx/ding-1.wav" data-start="23.97" data-duration="0.885" data-track-index="16" data-volume="0.1"></audio>
+  <audio id="sfx9" src="assets/sfx/ding-1.wav" data-start="24.65" data-duration="0.885" data-track-index="14" data-volume="0.12"></audio>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+    gsap.set("#p0-in", {"y": 0, "opacity": 1}); tl.fromTo("#p0-in", {"y": 0, "opacity": 1}, {"y": -26, "opacity": 0, "duration": 0.24, "ease": "power2.in", "immediateRender": false}, 1.74);
+  gsap.set("#p1-in", {"opacity": 0}); tl.fromTo("#p1-in", {"opacity": 0}, {"opacity": 1, "duration": 0.25, "ease": "power1.out", "immediateRender": false}, 2.0);
+  gsap.set("#p1-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p1-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "opacity": 1, "duration": 0.55, "ease": "back.out(2)", "immediateRender": false}, 2.0);
+  gsap.set("#p1-tag", {"x": -24, "opacity": 0}); tl.fromTo("#p1-tag", {"x": -24, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.4, "ease": "power3.out", "immediateRender": false}, 2.05);
+  gsap.set("#p1-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p1-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 2.08);
+  gsap.set("#p1-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p1-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 2.13);
+  gsap.set("#p1-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p1-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 2.18);
+  gsap.set("#p1-ch3", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p1-ch3", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 2.23);
+  tl.fromTo("#p1-in", {"y": 0, "opacity": 1}, {"y": -26, "opacity": 0, "duration": 0.24, "ease": "power2.in", "immediateRender": false}, 3.84);
+  gsap.set("#p2-in", {"opacity": 0}); tl.fromTo("#p2-in", {"opacity": 0}, {"opacity": 1, "duration": 0.25, "ease": "power1.out", "immediateRender": false}, 4.1);
+  gsap.set("#p2-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p2-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "opacity": 1, "duration": 0.55, "ease": "back.out(2)", "immediateRender": false}, 4.1);
+  gsap.set("#p2-tag", {"x": -24, "opacity": 0}); tl.fromTo("#p2-tag", {"x": -24, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.4, "ease": "power3.out", "immediateRender": false}, 4.15);
+  gsap.set("#p2-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p2-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 4.18);
+  gsap.set("#p2-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p2-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 4.23);
+  gsap.set("#p2-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p2-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 4.28);
+  gsap.set("#p2-ch3", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p2-ch3", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 4.33);
+  tl.fromTo("#p2-in", {"y": 0, "opacity": 1}, {"y": -26, "opacity": 0, "duration": 0.24, "ease": "power2.in", "immediateRender": false}, 5.69);
+  gsap.set("#p3-in", {"opacity": 0}); tl.fromTo("#p3-in", {"opacity": 0}, {"opacity": 1, "duration": 0.25, "ease": "power1.out", "immediateRender": false}, 5.95);
+  gsap.set("#p3-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p3-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "opacity": 1, "duration": 0.55, "ease": "back.out(2)", "immediateRender": false}, 5.95);
+  gsap.set("#p3-tag", {"x": -24, "opacity": 0}); tl.fromTo("#p3-tag", {"x": -24, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.4, "ease": "power3.out", "immediateRender": false}, 6.0);
+  gsap.set("#p3-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p3-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 6.03);
+  gsap.set("#p3-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p3-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 6.08);
+  gsap.set("#p3-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p3-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 6.13);
+  gsap.set("#p3-ch3", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p3-ch3", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 6.18);
+  tl.fromTo("#p3-in", {"y": 0, "opacity": 1}, {"y": -26, "opacity": 0, "duration": 0.24, "ease": "power2.in", "immediateRender": false}, 8.74);
+  gsap.set("#p4-in", {"opacity": 0}); tl.fromTo("#p4-in", {"opacity": 0}, {"opacity": 1, "duration": 0.25, "ease": "power1.out", "immediateRender": false}, 9.0);
+  gsap.set("#p4-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p4-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "opacity": 1, "duration": 0.55, "ease": "back.out(2)", "immediateRender": false}, 9.0);
+  gsap.set("#p4-tag", {"x": -24, "opacity": 0}); tl.fromTo("#p4-tag", {"x": -24, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.4, "ease": "power3.out", "immediateRender": false}, 9.05);
+  gsap.set("#p4-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p4-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 9.08);
+  gsap.set("#p4-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p4-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 9.13);
+  gsap.set("#p4-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p4-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 9.18);
+  tl.fromTo("#p4-in", {"y": 0, "opacity": 1}, {"y": -26, "opacity": 0, "duration": 0.24, "ease": "power2.in", "immediateRender": false}, 11.99);
+  gsap.set("#p5-in", {"opacity": 0}); tl.fromTo("#p5-in", {"opacity": 0}, {"opacity": 1, "duration": 0.25, "ease": "power1.out", "immediateRender": false}, 12.25);
+  gsap.set("#p5-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p5-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "opacity": 1, "duration": 0.55, "ease": "back.out(2)", "immediateRender": false}, 12.25);
+  gsap.set("#p5-tag", {"x": -24, "opacity": 0}); tl.fromTo("#p5-tag", {"x": -24, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.4, "ease": "power3.out", "immediateRender": false}, 12.3);
+  gsap.set("#p5-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p5-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 12.33);
+  gsap.set("#p5-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p5-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 12.38);
+  gsap.set("#p5-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p5-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 12.43);
+  tl.fromTo("#p5-in", {"y": 0, "opacity": 1}, {"y": -26, "opacity": 0, "duration": 0.24, "ease": "power2.in", "immediateRender": false}, 13.74);
+  gsap.set("#q0-in", {"opacity": 0}); tl.fromTo("#q0-in", {"opacity": 0}, {"opacity": 1, "duration": 0.25, "ease": "power1.out", "immediateRender": false}, 14.0);
+  gsap.set("#q0-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#q0-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "opacity": 1, "duration": 0.55, "ease": "back.out(2)", "immediateRender": false}, 14.0);
+  gsap.set("#q0-tag", {"x": -24, "opacity": 0}); tl.fromTo("#q0-tag", {"x": -24, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.4, "ease": "power3.out", "immediateRender": false}, 14.05);
+  gsap.set("#q0-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#q0-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 14.08);
+  gsap.set("#q0-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#q0-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 14.13);
+  gsap.set("#q0-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#q0-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 14.18);
+  gsap.set("#q0-ch3", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#q0-ch3", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 14.23);
+  gsap.set("#q0-ch4", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#q0-ch4", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 14.28);
+  gsap.set("#q0-ch5", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#q0-ch5", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 14.33);
+  tl.fromTo("#q0-in", {"y": 0, "opacity": 1}, {"y": -26, "opacity": 0, "duration": 0.24, "ease": "power2.in", "immediateRender": false}, 18.39);
+  gsap.set("#q1-in", {"opacity": 0}); tl.fromTo("#q1-in", {"opacity": 0}, {"opacity": 1, "duration": 0.25, "ease": "power1.out", "immediateRender": false}, 18.65);
+  gsap.set("#q1-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#q1-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "opacity": 1, "duration": 0.55, "ease": "back.out(2)", "immediateRender": false}, 18.65);
+  gsap.set("#q1-tag", {"x": -24, "opacity": 0}); tl.fromTo("#q1-tag", {"x": -24, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.4, "ease": "power3.out", "immediateRender": false}, 18.7);
+  gsap.set("#q1-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#q1-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 18.73);
+  gsap.set("#q1-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#q1-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 18.78);
+  gsap.set("#q1-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#q1-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 18.83);
+  gsap.set("#q1-ch3", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#q1-ch3", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 18.88);
+  tl.fromTo("#q1-in", {"y": 0, "opacity": 1}, {"y": -26, "opacity": 0, "duration": 0.24, "ease": "power2.in", "immediateRender": false}, 20.64);
+  gsap.set("#q2-in", {"opacity": 0}); tl.fromTo("#q2-in", {"opacity": 0}, {"opacity": 1, "duration": 0.25, "ease": "power1.out", "immediateRender": false}, 20.9);
+  gsap.set("#q2-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#q2-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "opacity": 1, "duration": 0.55, "ease": "back.out(2)", "immediateRender": false}, 20.9);
+  gsap.set("#q2-tag", {"x": -24, "opacity": 0}); tl.fromTo("#q2-tag", {"x": -24, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.4, "ease": "power3.out", "immediateRender": false}, 20.95);
+  gsap.set("#q2-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#q2-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 20.98);
+  gsap.set("#q2-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#q2-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 21.03);
+  gsap.set("#q2-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#q2-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 21.08);
+  tl.fromTo("#q2-in", {"y": 0, "opacity": 1}, {"y": -26, "opacity": 0, "duration": 0.24, "ease": "power2.in", "immediateRender": false}, 22.59);
+  gsap.set("#q3-in", {"opacity": 0}); tl.fromTo("#q3-in", {"opacity": 0}, {"opacity": 1, "duration": 0.25, "ease": "power1.out", "immediateRender": false}, 22.85);
+  gsap.set("#q3-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#q3-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "opacity": 1, "duration": 0.55, "ease": "back.out(2)", "immediateRender": false}, 22.85);
+  gsap.set("#q3-tag", {"x": -24, "opacity": 0}); tl.fromTo("#q3-tag", {"x": -24, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.4, "ease": "power3.out", "immediateRender": false}, 22.9);
+  gsap.set("#q3-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#q3-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 22.93);
+  gsap.set("#q3-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#q3-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 22.98);
+  gsap.set("#q3-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#q3-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 23.03);
+  gsap.set("#q3-ch3", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#q3-ch3", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 23.08);
+  tl.fromTo("#q3-in", {"y": 0, "opacity": 1}, {"y": -26, "opacity": 0, "duration": 0.24, "ease": "power2.in", "immediateRender": false}, 24.29);
+  gsap.set("#p0-drop", {"y": -30, "opacity": 0}); tl.fromTo("#p0-drop", {"y": -30, "opacity": 0}, {"y": 0, "opacity": 1, "duration": 0.5, "ease": "bounce.out", "immediateRender": false}, 0.5);
+  gsap.set("#p0-s0", {"scale": 0, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p0-s0", {"scale": 0, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "opacity": 1, "duration": 0.4, "ease": "back.out(2.4)", "immediateRender": false}, 0.9);
+  gsap.set("#p0-s1", {"scale": 0, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p0-s1", {"scale": 0, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "opacity": 1, "duration": 0.4, "ease": "back.out(2.4)", "immediateRender": false}, 1.2);
+  gsap.set("#p1-lid", {"y": 0, "rotation": 0, "svgOrigin": "222 140"}); tl.fromTo("#p1-lid", {"y": 0, "rotation": 0, "svgOrigin": "222 140"}, {"y": -46, "rotation": 24, "duration": 0.45, "ease": "power2.out", "immediateRender": false}, 2.3);
+  gsap.set("#p1-cream", {"scaleY": 0, "transformOrigin": "50% 100%"}); tl.fromTo("#p1-cream", {"scaleY": 0, "transformOrigin": "50% 100%"}, {"scaleY": 1, "duration": 0.55, "ease": "back.out(1.8)", "immediateRender": false}, 2.98);
+  gsap.set("#p2-dab", {"scale": 1.4, "transformOrigin": "50% 50%"}); tl.fromTo("#p2-dab", {"scale": 1.4, "transformOrigin": "50% 50%"}, {"scale": 0.8, "duration": 0.8, "ease": "power2.out", "immediateRender": false}, 4.4);
+  gsap.set("#p2-film", {"scale": 0.2, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p2-film", {"scale": 0.2, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "opacity": 0.85, "duration": 0.9, "ease": "power2.out", "immediateRender": false}, 4.5);
+  gsap.set("#p2-ring", {"scale": 0.4, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p2-ring", {"scale": 0.4, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "opacity": 1, "duration": 0.9, "ease": "power2.out", "immediateRender": false}, 5.0);
+  gsap.set("#p2-a0", {"attr": {"stroke-dasharray": 1, "stroke-dashoffset": 1}}); tl.fromTo("#p2-a0", {"attr": {"stroke-dasharray": 1, "stroke-dashoffset": 1}}, {"attr": {"stroke-dashoffset": 0}, "duration": 0.35, "ease": "power2.inOut", "immediateRender": false}, 5.1);
+  gsap.set("#p2-a1", {"attr": {"stroke-dasharray": 1, "stroke-dashoffset": 1}}); tl.fromTo("#p2-a1", {"attr": {"stroke-dasharray": 1, "stroke-dashoffset": 1}}, {"attr": {"stroke-dashoffset": 0}, "duration": 0.35, "ease": "power2.inOut", "immediateRender": false}, 5.18);
+  gsap.set("#p2-a2", {"attr": {"stroke-dasharray": 1, "stroke-dashoffset": 1}}); tl.fromTo("#p2-a2", {"attr": {"stroke-dasharray": 1, "stroke-dashoffset": 1}}, {"attr": {"stroke-dashoffset": 0}, "duration": 0.35, "ease": "power2.inOut", "immediateRender": false}, 5.26);
+  gsap.set("#p2-a3", {"attr": {"stroke-dasharray": 1, "stroke-dashoffset": 1}}); tl.fromTo("#p2-a3", {"attr": {"stroke-dasharray": 1, "stroke-dashoffset": 1}}, {"attr": {"stroke-dashoffset": 0}, "duration": 0.35, "ease": "power2.inOut", "immediateRender": false}, 5.34);
+  gsap.set("#p3-mn", {"rotation": 0, "svgOrigin": "140 140"}); tl.fromTo("#p3-mn", {"rotation": 0, "svgOrigin": "140 140"}, {"rotation": 720, "duration": 2.4, "ease": "power1.inOut", "immediateRender": false}, 6.3);
+  gsap.set("#p3-hr", {"rotation": 0, "svgOrigin": "140 140"}); tl.fromTo("#p3-hr", {"rotation": 0, "svgOrigin": "140 140"}, {"rotation": 60, "duration": 2.4, "ease": "power1.inOut", "immediateRender": false}, 6.3);
+  gsap.set("#p3-arc", {"attr": {"stroke-dasharray": 1, "stroke-dashoffset": 1}}); tl.fromTo("#p3-arc", {"attr": {"stroke-dasharray": 1, "stroke-dashoffset": 1}}, {"attr": {"stroke-dashoffset": 0}, "duration": 2.4, "ease": "power1.inOut", "immediateRender": false}, 6.3);
+  gsap.set("#p4-rays", {"rotation": 0, "scale": 0.7, "opacity": 0, "svgOrigin": "140 140"}); tl.fromTo("#p4-rays", {"rotation": 0, "scale": 0.7, "opacity": 0, "svgOrigin": "140 140"}, {"rotation": 30, "scale": 1, "opacity": 1, "duration": 1.6, "ease": "power2.out", "immediateRender": false}, 10.3);
+  gsap.set("#p4-glow", {"scale": 0.8, "opacity": 0.3, "transformOrigin": "50% 50%"}); tl.fromTo("#p4-glow", {"scale": 0.8, "opacity": 0.3, "transformOrigin": "50% 50%"}, {"scale": 1.12, "opacity": 0.95, "duration": 0.9, "ease": "sine.out", "immediateRender": false}, 10.86);
+  gsap.set("#p4-s0", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p4-s0", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.4, "ease": "back.out(2.4)", "immediateRender": false}, 10.9);
+  gsap.set("#p4-s1", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p4-s1", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.4, "ease": "back.out(2.4)", "immediateRender": false}, 11.14);
+  gsap.set("#p4-s2", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p4-s2", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.4, "ease": "back.out(2.4)", "immediateRender": false}, 11.52);
+  gsap.set("#p5-shine", {"x": 0}); tl.fromTo("#p5-shine", {"x": 0}, {"x": 170, "duration": 0.7, "ease": "power2.inOut", "immediateRender": false}, 12.7);
+  gsap.set("#p5-s0", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p5-s0", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.4, "ease": "back.out(2.4)", "immediateRender": false}, 12.5);
+  gsap.set("#p5-s1", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p5-s1", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.4, "ease": "back.out(2.4)", "immediateRender": false}, 12.7);
+  gsap.set("#p5-s2", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p5-s2", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.4, "ease": "back.out(2.4)", "immediateRender": false}, 13.3);
+  gsap.set("#q0-ring", {"attr": {"stroke-dasharray": 1, "stroke-dashoffset": 1}}); tl.fromTo("#q0-ring", {"attr": {"stroke-dasharray": 1, "stroke-dashoffset": 1}}, {"attr": {"stroke-dashoffset": 0}, "duration": 1.4, "ease": "power1.inOut", "immediateRender": false}, 14.4);
+  gsap.set("#q0-ok", {"scale": 0.0, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#q0-ok", {"scale": 0.0, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "opacity": 1, "duration": 0.4, "ease": "back.out(2)", "immediateRender": false}, 15.9);
+  gsap.set("#q1-l", {"rotation": 0, "svgOrigin": "92 150"}); tl.fromTo("#q1-l", {"rotation": 0, "svgOrigin": "92 150"}, {"rotation": -360, "duration": 1.6, "ease": "power1.inOut", "immediateRender": false}, 19.4);
+  gsap.set("#q1-r", {"rotation": 0, "svgOrigin": "188 150"}); tl.fromTo("#q1-r", {"rotation": 0, "svgOrigin": "188 150"}, {"rotation": 360, "duration": 1.6, "ease": "power1.inOut", "immediateRender": false}, 19.4);
+  gsap.set("#q2-lens", {"x": -50, "y": -30, "opacity": 0}); tl.fromTo("#q2-lens", {"x": -50, "y": -30, "opacity": 0}, {"x": 0, "y": 0, "opacity": 1, "duration": 0.6, "ease": "power3.out", "immediateRender": false}, 21.0);
+  gsap.set("#q2-s0", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#q2-s0", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.4, "ease": "back.out(2.4)", "immediateRender": false}, 22.33);
+  gsap.set("#q2-s1", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#q2-s1", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.4, "ease": "back.out(2.4)", "immediateRender": false}, 22.5);
+  gsap.set("#q3-div", {"attr": {"stroke-dasharray": 1, "stroke-dashoffset": 1}}); tl.fromTo("#q3-div", {"attr": {"stroke-dasharray": 1, "stroke-dashoffset": 1}}, {"attr": {"stroke-dashoffset": 0}, "duration": 0.35, "ease": "power2.inOut", "immediateRender": false}, 22.95);
+  gsap.set("#q3-after", {"scaleX": 0, "transformOrigin": "0% 50%"}); tl.fromTo("#q3-after", {"scaleX": 0, "transformOrigin": "0% 50%"}, {"scaleX": 1, "duration": 0.5, "ease": "power2.out", "immediateRender": false}, 23.1);
+  gsap.set("#q3-s0", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#q3-s0", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.4, "ease": "back.out(2.4)", "immediateRender": false}, 23.4);
+  gsap.set("#q3-s1", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#q3-s1", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.4, "ease": "back.out(2.4)", "immediateRender": false}, 23.97);
+  gsap.set("#q3-s2", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#q3-s2", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.4, "ease": "back.out(2.4)", "immediateRender": false}, 24.1);
+  gsap.set("#flash-in", {"opacity": 0}); tl.fromTo("#flash-in", {"opacity": 0}, {"opacity": 0.9, "duration": 0.12, "ease": "power1.in", "immediateRender": false}, 13.88);
+  tl.fromTo("#flash-in", {"opacity": 0.9}, {"opacity": 0, "duration": 0.45, "ease": "power2.out", "immediateRender": false}, 14.02);
+  gsap.set("#cp0-in", {"opacity": 1}); tl.fromTo("#cp0-in", {"opacity": 1}, {"opacity": 0, "duration": 0.15, "immediateRender": false}, 1.78);
+  gsap.set("#cp1-in", {"opacity": 0}); tl.fromTo("#cp1-in", {"opacity": 0}, {"opacity": 1, "duration": 0.2, "ease": "power1.out", "immediateRender": false}, 2.0);
+  tl.fromTo("#cp1-in", {"opacity": 1}, {"opacity": 0, "duration": 0.15, "immediateRender": false}, 3.88);
+  gsap.set("#cp2-in", {"opacity": 0}); tl.fromTo("#cp2-in", {"opacity": 0}, {"opacity": 1, "duration": 0.2, "ease": "power1.out", "immediateRender": false}, 4.1);
+  tl.fromTo("#cp2-in", {"opacity": 1}, {"opacity": 0, "duration": 0.15, "immediateRender": false}, 5.73);
+  gsap.set("#cp3-in", {"opacity": 0}); tl.fromTo("#cp3-in", {"opacity": 0}, {"opacity": 1, "duration": 0.2, "ease": "power1.out", "immediateRender": false}, 5.95);
+  tl.fromTo("#cp3-in", {"opacity": 1}, {"opacity": 0, "duration": 0.15, "immediateRender": false}, 7.35);
+  gsap.set("#cp4-in", {"opacity": 0}); tl.fromTo("#cp4-in", {"opacity": 0}, {"opacity": 1, "duration": 0.2, "ease": "power1.out", "immediateRender": false}, 7.55);
+  tl.fromTo("#cp4-in", {"opacity": 1}, {"opacity": 0, "duration": 0.15, "immediateRender": false}, 10.01);
+  gsap.set("#cp5-in", {"opacity": 0}); tl.fromTo("#cp5-in", {"opacity": 0}, {"opacity": 1, "duration": 0.2, "ease": "power1.out", "immediateRender": false}, 10.2);
+  tl.fromTo("#cp5-in", {"opacity": 1}, {"opacity": 0, "duration": 0.15, "immediateRender": false}, 12.13);
+  gsap.set("#cp6-in", {"opacity": 0}); tl.fromTo("#cp6-in", {"opacity": 0}, {"opacity": 1, "duration": 0.2, "ease": "power1.out", "immediateRender": false}, 12.35);
+  tl.fromTo("#cp6-in", {"opacity": 1}, {"opacity": 0, "duration": 0.15, "immediateRender": false}, 13.83);
+  gsap.set("#cp7-in", {"opacity": 0}); tl.fromTo("#cp7-in", {"opacity": 0}, {"opacity": 1, "duration": 0.2, "ease": "power1.out", "immediateRender": false}, 14.0);
+  tl.fromTo("#cp7-in", {"opacity": 1}, {"opacity": 0, "duration": 0.15, "immediateRender": false}, 14.88);
+  gsap.set("#cp8-in", {"opacity": 0}); tl.fromTo("#cp8-in", {"opacity": 0}, {"opacity": 1, "duration": 0.2, "ease": "power1.out", "immediateRender": false}, 15.1);
+  tl.fromTo("#cp8-in", {"opacity": 1}, {"opacity": 0, "duration": 0.15, "immediateRender": false}, 18.43);
+  gsap.set("#cp9-in", {"opacity": 0}); tl.fromTo("#cp9-in", {"opacity": 0}, {"opacity": 1, "duration": 0.2, "ease": "power1.out", "immediateRender": false}, 18.69);
+  tl.fromTo("#cp9-in", {"opacity": 1}, {"opacity": 0, "duration": 0.15, "immediateRender": false}, 20.68);
+  gsap.set("#cp10-in", {"opacity": 0}); tl.fromTo("#cp10-in", {"opacity": 0}, {"opacity": 1, "duration": 0.2, "ease": "power1.out", "immediateRender": false}, 21.0);
+  tl.fromTo("#cp10-in", {"opacity": 1}, {"opacity": 0, "duration": 0.15, "immediateRender": false}, 22.63);
+  gsap.set("#cp11-in", {"opacity": 0}); tl.fromTo("#cp11-in", {"opacity": 0}, {"opacity": 1, "duration": 0.2, "ease": "power1.out", "immediateRender": false}, 22.9);
+  tl.fromTo("#cp11-in", {"opacity": 1}, {"opacity": 0, "duration": 0.15, "immediateRender": false}, 23.75);
+  gsap.set("#cp12-in", {"opacity": 0}); tl.fromTo("#cp12-in", {"opacity": 0}, {"opacity": 1, "duration": 0.2, "ease": "power1.out", "immediateRender": false}, 23.95);
+  tl.fromTo("#cp12-in", {"opacity": 1}, {"opacity": 0, "duration": 0.15, "immediateRender": false}, 24.38);
+  gsap.set("#push", {"scale": 1.0, "transformOrigin": "50% 32%"}); tl.fromTo("#push", {"scale": 1.0, "transformOrigin": "50% 32%"}, {"scale": 1.02, "duration": 27.75, "ease": "none", "immediateRender": false}, 0);
+  gsap.set("#bk0", {"x": 0, "y": 0}); tl.fromTo("#bk0", {"x": 0, "y": 0}, {"x": 60, "y": -40, "duration": 27.75, "ease": "sine.inOut", "immediateRender": false}, 0);
+  gsap.set("#bk1", {"x": 0, "y": 0}); tl.fromTo("#bk1", {"x": 0, "y": 0}, {"x": -50, "y": 30, "duration": 27.75, "ease": "sine.inOut", "immediateRender": false}, 0);
+  gsap.set("#bk2", {"x": 0, "y": 0}); tl.fromTo("#bk2", {"x": 0, "y": 0}, {"x": 40, "y": 50, "duration": 27.75, "ease": "sine.inOut", "immediateRender": false}, 0);
+  gsap.set("#bk3", {"x": 0, "y": 0}); tl.fromTo("#bk3", {"x": 0, "y": 0}, {"x": -30, "y": -60, "duration": 27.75, "ease": "sine.inOut", "immediateRender": false}, 0);
+  gsap.set("#sp0", {"scale": 0.4, "rotation": 0, "opacity": 0.3, "transformOrigin": "50% 50%"}); tl.fromTo("#sp0", {"scale": 0.4, "rotation": 0, "opacity": 0.3, "transformOrigin": "50% 50%"}, {"scale": 1, "rotation": 90, "opacity": 1, "duration": 2.2, "ease": "sine.inOut", "yoyo": true, "repeat": 2, "immediateRender": false}, 0.6);
+  gsap.set("#sp1", {"scale": 0.4, "rotation": 0, "opacity": 0.3, "transformOrigin": "50% 50%"}); tl.fromTo("#sp1", {"scale": 0.4, "rotation": 0, "opacity": 0.3, "transformOrigin": "50% 50%"}, {"scale": 1, "rotation": 90, "opacity": 1, "duration": 2.2, "ease": "sine.inOut", "yoyo": true, "repeat": 2, "immediateRender": false}, 1.3);
+  gsap.set("#sp2", {"scale": 0.4, "rotation": 0, "opacity": 0.3, "transformOrigin": "50% 50%"}); tl.fromTo("#sp2", {"scale": 0.4, "rotation": 0, "opacity": 0.3, "transformOrigin": "50% 50%"}, {"scale": 1, "rotation": 90, "opacity": 1, "duration": 2.2, "ease": "sine.inOut", "yoyo": true, "repeat": 2, "immediateRender": false}, 2.0);
+  gsap.set("#ec-a", {"y": 40, "opacity": 0}); tl.fromTo("#ec-a", {"y": 40, "opacity": 0}, {"y": 0, "opacity": 1, "duration": 0.5, "ease": "back.out(1.6)", "immediateRender": false}, 24.65);
+  gsap.set("#ec-c", {"y": 40, "opacity": 0}); tl.fromTo("#ec-c", {"y": 40, "opacity": 0}, {"y": 0, "opacity": 1, "duration": 0.5, "ease": "back.out(1.6)", "immediateRender": false}, 24.79);
+  gsap.set("#ec-d", {"y": 40, "opacity": 0}); tl.fromTo("#ec-d", {"y": 40, "opacity": 0}, {"y": 0, "opacity": 1, "duration": 0.5, "ease": "back.out(1.6)", "immediateRender": false}, 24.93);
+  gsap.set("#end-line", {"y": 20, "opacity": 0}); tl.fromTo("#end-line", {"y": 20, "opacity": 0}, {"y": 0, "opacity": 1, "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 25.15);
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
