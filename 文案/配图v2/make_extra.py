@@ -3,6 +3,7 @@
 """
 import pathlib
 from playwright.sync_api import sync_playwright
+from icons import icon, DAY_ICON
 
 HERE = pathlib.Path(__file__).resolve().parent
 PHOTOS = HERE.parent / "照片"
@@ -31,17 +32,19 @@ h1{{position:absolute;left:72px;top:160px;font-weight:800;font-size:92px;line-he
 .sub{{position:absolute;left:72px;top:400px;font-size:34px;font-weight:500;color:#F3E9DC}}
 ol{{position:absolute;left:72px;top:480px;list-style:none}}
 li{{font-size:34px;font-weight:500;margin:0 0 20px;display:flex;align-items:center;gap:20px;color:#F3E9DC}}
+li em{{flex:none;color:#E9C285;display:flex}}
 li span{{flex:none;font-family:BrandSerif;font-weight:700;font-size:24px;color:#1E1A0E;background:#E2B877;border-radius:24px;padding:4px 14px}}
-.cta{{position:absolute;left:72px;right:72px;bottom:130px;padding:22px 30px;border-radius:20px;border:2px solid rgba(226,184,119,.8);
-  background:rgba(246,235,221,.12);font-size:36px;font-weight:700;line-height:1.4}}
+.cta{{position:absolute;left:72px;right:72px;bottom:130px;padding:22px 30px;border-radius:16px;background:linear-gradient(90deg,#E9C285,#D3A867);color:#1E1A0E;
+  font-size:36px;font-weight:800;line-height:1.4;text-align:center}}
+.frame{{position:absolute;inset:28px;border:1.5px solid rgba(226,184,119,.45);border-radius:6px}}
 .foot{{position:absolute;left:72px;right:72px;bottom:64px;display:flex;justify-content:space-between;font-size:28px;font-weight:600;color:#E9C285}}
 .foot .sig{{color:rgba(246,235,221,.8);font-weight:500}}
 </style></head><body>
-<div class="ph"><img src="{(PHOTOS/'侧身微笑.jpg').as_uri()}"></div><div class="shade"></div>
+<div class="ph"><img src="{(PHOTOS/'侧身微笑.jpg').as_uri()}"></div><div class="shade"></div><div class="frame"></div>
 <div class="k">明天开始</div>
 <h1 class="serif">优雅<br><b>7 天挑战</b></h1>
 <div class="sub">每天一个小习惯，7 天后遇见更好的自己</div>
-<ol>{''.join(f'<li><span>第 {i} 天</span>{h}</li>' for i, h in enumerate(HABITS, 1))}</ol>
+<ol>{''.join(f'<li><span>第 {i} 天</span><em>{icon(DAY_ICON[i], 40)}</em>{h}</li>' for i, h in enumerate(HABITS, 1))}</ol>
 <div class="cta">想一起参加？留言「我要参加」🤍</div>
 <div class="foot"><span>每天早上 9 点｜关注我，别错过</span><span class="sig">青春逆龄～龄姐姐</span></div>
 </body></html>"""
@@ -58,7 +61,7 @@ h1{{top:230px;font-weight:800;font-size:110px;line-height:1.2}}
 .me{{top:570px;font-size:40px;font-weight:500;color:#F3E9DC}}
 .grid{{position:absolute;left:150px;right:150px;top:670px;display:grid;grid-template-columns:1fr 1fr;gap:20px 40px}}
 .grid div{{font-size:32px;color:#F3E9DC;display:flex;align-items:center;gap:16px}}
-.grid div i{{flex:none;width:40px;height:40px;border-radius:50%;background:#E2B877;color:#1E1A0E;font-style:normal;font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center}}
+.grid div i{{flex:none;width:52px;height:52px;border-radius:50%;background:#E2B877;color:#1E1A0E;font-style:normal;font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center}}
 .q{{top:1040px;font-size:44px;font-weight:700;line-height:1.5}}
 .sig{{bottom:110px;font-size:28px;color:rgba(246,235,221,.75)}}
 </style></head><body>
@@ -67,7 +70,7 @@ h1{{top:230px;font-weight:800;font-size:110px;line-height:1.2}}
 <h1 class="c serif">我完成了<br><b>优雅 7 天挑战</b></h1>
 <div class="c line" style="position:absolute"></div>
 <div class="c me">这 7 天，我好好照顾了自己</div>
-<div class="grid">{''.join(f'<div><i>✓</i>{h}</div>' for h in HABITS)}</div>
+<div class="grid">{''.join(f'<div><i>{icon(DAY_ICON[i], 30, 3)}</i>{h}</div>' for i, h in enumerate(HABITS, 1))}</div>
 <div class="c q serif">越爱自己，<b>越闪闪发光</b></div>
 <div class="c sig">优雅 7 天挑战｜青春逆龄～龄姐姐</div>
 </body></html>"""
