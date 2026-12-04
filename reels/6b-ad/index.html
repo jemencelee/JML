@@ -13,14 +13,19 @@
     background: linear-gradient(180deg, #FBF5F0 0%, #FBEFEF 55%, #F7E4E6 100%); }
   .bk { position: absolute; border-radius: 50%; pointer-events: none; }
   #cardwrap { position: absolute; inset: 0; z-index: 1; }
-  #cam { position: absolute; inset: 0; overflow: hidden; transform-origin: 50% 0; transform: translateY(648.3px) scale(0.8333);
-    clip-path: inset(110px 0px 520px 0px round 53px); }
+  #cam { position: absolute; inset: 0; overflow: hidden; transform-origin: 50% 0; transform: translateY(704px) scale(0.62);
+    clip-path: inset(0px 0px 180px 0px round 58px); }
   #push { position: absolute; inset: 0; }
   #push video, #push img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  #card-shadow { position: absolute; left: 90px; top: 740px; width: 900px; height: 1075px; border-radius: 44px;
+  #card-shadow { position: absolute; left: 205px; top: 704px; width: 670px; height: 1079px; border-radius: 36px;
     box-shadow: 0 34px 80px rgba(140, 70, 85, .28), 0 6px 18px rgba(140, 70, 85, .12); background: #fff; }
-  #card-rim { position: absolute; left: 90px; top: 740px; width: 900px; height: 1075px; border-radius: 44px; box-sizing: border-box;
+  #card-rim { position: absolute; left: 205px; top: 704px; width: 670px; height: 1079px; border-radius: 36px; box-sizing: border-box;
     border: 2px solid rgba(201, 163, 106, .75); pointer-events: none; }
+  #bar { position: absolute; left: 205px; width: 670px; top: 1570px; height: 64px;
+    background: linear-gradient(90deg, #7E5C30, #9C7440 50%, #7E5C30); display: flex; align-items: center; justify-content: center;
+    gap: 18px; color: #fff; font-family: "Noto Serif SC", serif; font-weight: 800; font-size: 30px; letter-spacing: 4px;
+    text-shadow: 0 1px 2px rgba(120, 80, 30, .35); }
+  #bar i { width: 8px; height: 8px; border-radius: 50%; background: #fff; display: inline-block; }
   #rule { position: absolute; left: 120px; top: 276px; width: 768px; height: 2px; z-index: 1;
     background: linear-gradient(90deg, rgba(201,163,106,0), rgba(201,163,106,.9) 20%, rgba(201,163,106,.9) 80%, rgba(201,163,106,0)); }
   .pt { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
@@ -33,7 +38,7 @@
   .ln { white-space: nowrap; position: relative; display: inline-block; }
   .ch { display: inline-block; }
   .cap-b-host { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
-  .cap-b { position: absolute; left: 120px; width: 768px; top: 652px; text-align: center; font-size: 42px; font-weight: 600; color: #5A4640;
+  .cap-b { position: absolute; left: 120px; width: 768px; top: 638px; text-align: center; font-size: 42px; font-weight: 600; color: #5A4640;
     letter-spacing: 3px; white-space: nowrap; }
   .end-in { position: absolute; left: 120px; top: 318px; width: 768px; }
   .chips { display: flex; justify-content: space-between; }
@@ -62,6 +67,7 @@
       <video id="talk" class="clip" src="assets/talk.mp4" data-start="0" data-duration="14.5" data-media-start="0" data-track-index="0" muted playsinline></video>
       <img id="hold" class="clip" src="assets/outro.jpg" data-start="14.5" data-duration="3.0" data-track-index="1" />
     </div></div>
+    <div id="bar">青春逆龄<i></i>6B 厚敷</div>
     <div id="card-rim"></div></div>
   <div id="p0" class="clip pt" data-start="0.0" data-duration="2.0" data-track-index="3">
     <div id="p0-in" class="pt-in">
@@ -226,7 +232,7 @@
   tl.fromTo("#cp5-in", {"opacity": 1}, {"opacity": 0, "duration": 0.15, "immediateRender": false}, 12.13);
   gsap.set("#cp6-in", {"opacity": 0}); tl.fromTo("#cp6-in", {"opacity": 0}, {"opacity": 1, "duration": 0.2, "ease": "power1.out", "immediateRender": false}, 12.35);
   tl.fromTo("#cp6-in", {"opacity": 1}, {"opacity": 0, "duration": 0.15, "immediateRender": false}, 14.33);
-  gsap.set("#push", {"scale": 1.0, "transformOrigin": "50% 32%"}); tl.fromTo("#push", {"scale": 1.0, "transformOrigin": "50% 32%"}, {"scale": 1.06, "duration": 17.5, "ease": "none", "immediateRender": false}, 0);
+  gsap.set("#push", {"scale": 1.0, "transformOrigin": "50% 32%"}); tl.fromTo("#push", {"scale": 1.0, "transformOrigin": "50% 32%"}, {"scale": 1.02, "duration": 17.5, "ease": "none", "immediateRender": false}, 0);
   gsap.set("#bk0", {"x": 0, "y": 0}); tl.fromTo("#bk0", {"x": 0, "y": 0}, {"x": 60, "y": -40, "duration": 17.5, "ease": "sine.inOut", "immediateRender": false}, 0);
   gsap.set("#bk1", {"x": 0, "y": 0}); tl.fromTo("#bk1", {"x": 0, "y": 0}, {"x": -50, "y": 30, "duration": 17.5, "ease": "sine.inOut", "immediateRender": false}, 0);
   gsap.set("#bk2", {"x": 0, "y": 0}); tl.fromTo("#bk2", {"x": 0, "y": 0}, {"x": 40, "y": 50, "duration": 17.5, "ease": "sine.inOut", "immediateRender": false}, 0);

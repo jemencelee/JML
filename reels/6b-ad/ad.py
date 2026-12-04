@@ -11,10 +11,14 @@ EC = VID             # end card
 TOTAL = round(VID + 3.0, 3)
 
 INK, ROSE, GOLD, MUTED = "#2B1E1A", "#D2457A", "#B8894D", "#7A625B"
-CUT_TOP, CUT_BOT = 110, 520          # source rows hidden above / below (1920 scale)
-SC = 0.8333
-CARD_TOP = round(648.3 + CUT_TOP * SC)                    # 740
-CARD_H = round((1920 - CUT_TOP - CUT_BOT) * SC)           # 1083
+CUT_TOP, CUT_BOT = 0, 180            # source rows hidden above / below (1920 scale)
+BAR0, BAR1 = 1396, 1500              # the source's burned-in captions (rows 1410-1482) sit under a brand strip
+SC = 0.62                            # the speaker shown smaller, whole frame width
+TY = 704                             # card top
+CARD_TOP = round(TY + CUT_TOP * SC)
+CARD_H = round((1920 - CUT_TOP - CUT_BOT) * SC)            # 868
+CARD_W = round(1080 * SC)                                  # 670
+CARD_L = round((1080 - CARD_W) / 2)                        # 205
 
 
 # ---------------- illustrations (viewBox 0 0 280 280) ----------------
@@ -165,7 +169,7 @@ for i, (s, e, text) in enumerate(CAPS):
     ft(f"#{cid}-in", {"opacity": 1}, {"opacity": 0, "duration": 0.15}, e - 0.17)
 
 # ---------------- camera ----------------
-ft("#push", {"scale": 1.0, "transformOrigin": "50% 32%"}, {"scale": 1.06, "duration": TOTAL, "ease": "none"}, 0)
+ft("#push", {"scale": 1.0, "transformOrigin": "50% 32%"}, {"scale": 1.02, "duration": TOTAL, "ease": "none"}, 0)
 for i, (dx, dy) in enumerate([(60, -40), (-50, 30), (40, 50), (-30, -60)]):
     ft(f"#bk{i}", {"x": 0, "y": 0}, {"x": dx, "y": dy, "duration": TOTAL, "ease": "sine.inOut"}, 0)
 for i in range(3):
@@ -203,14 +207,19 @@ css = f'''
     background: linear-gradient(180deg, #FBF5F0 0%, #FBEFEF 55%, #F7E4E6 100%); }}
   .bk {{ position: absolute; border-radius: 50%; pointer-events: none; }}
   #cardwrap {{ position: absolute; inset: 0; z-index: 1; }}
-  #cam {{ position: absolute; inset: 0; overflow: hidden; transform-origin: 50% 0; transform: translateY(648.3px) scale({SC});
-    clip-path: inset({CUT_TOP}px 0px {CUT_BOT}px 0px round 53px); }}
+  #cam {{ position: absolute; inset: 0; overflow: hidden; transform-origin: 50% 0; transform: translateY({TY}px) scale({SC});
+    clip-path: inset({CUT_TOP}px 0px {CUT_BOT}px 0px round {round(36 / SC)}px); }}
   #push {{ position: absolute; inset: 0; }}
   #push video, #push img {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }}
-  #card-shadow {{ position: absolute; left: 90px; top: {CARD_TOP}px; width: 900px; height: {CARD_H}px; border-radius: 44px;
+  #card-shadow {{ position: absolute; left: {CARD_L}px; top: {CARD_TOP}px; width: {CARD_W}px; height: {CARD_H}px; border-radius: 36px;
     box-shadow: 0 34px 80px rgba(140, 70, 85, .28), 0 6px 18px rgba(140, 70, 85, .12); background: #fff; }}
-  #card-rim {{ position: absolute; left: 90px; top: {CARD_TOP}px; width: 900px; height: {CARD_H}px; border-radius: 44px; box-sizing: border-box;
+  #card-rim {{ position: absolute; left: {CARD_L}px; top: {CARD_TOP}px; width: {CARD_W}px; height: {CARD_H}px; border-radius: 36px; box-sizing: border-box;
     border: 2px solid rgba(201, 163, 106, .75); pointer-events: none; }}
+  #bar {{ position: absolute; left: {CARD_L}px; width: {CARD_W}px; top: {round(TY + BAR0 * SC)}px; height: {round((BAR1 - BAR0) * SC)}px;
+    background: linear-gradient(90deg, #7E5C30, #9C7440 50%, #7E5C30); display: flex; align-items: center; justify-content: center;
+    gap: 18px; color: #fff; font-family: "Noto Serif SC", serif; font-weight: 800; font-size: 30px; letter-spacing: 4px;
+    text-shadow: 0 1px 2px rgba(120, 80, 30, .35); }}
+  #bar i {{ width: 8px; height: 8px; border-radius: 50%; background: #fff; display: inline-block; }}
   #rule {{ position: absolute; left: 120px; top: 276px; width: 768px; height: 2px; z-index: 1;
     background: linear-gradient(90deg, rgba(201,163,106,0), rgba(201,163,106,.9) 20%, rgba(201,163,106,.9) 80%, rgba(201,163,106,0)); }}
   .pt {{ position: absolute; inset: 0; z-index: 3; pointer-events: none; }}
@@ -223,7 +232,7 @@ css = f'''
   .ln {{ white-space: nowrap; position: relative; display: inline-block; }}
   .ch {{ display: inline-block; }}
   .cap-b-host {{ position: absolute; inset: 0; z-index: 4; pointer-events: none; }}
-  .cap-b {{ position: absolute; left: 120px; width: 768px; top: 652px; text-align: center; font-size: 42px; font-weight: 600; color: #5A4640;
+  .cap-b {{ position: absolute; left: 120px; width: 768px; top: 638px; text-align: center; font-size: 42px; font-weight: 600; color: #5A4640;
     letter-spacing: 3px; white-space: nowrap; }}
   .end-in {{ position: absolute; left: 120px; top: 318px; width: 768px; }}
   .chips {{ display: flex; justify-content: space-between; }}
@@ -264,6 +273,7 @@ html = f'''<!doctype html>
       <video id="talk" class="clip" src="assets/talk.mp4" data-start="0" data-duration="{VID}" data-media-start="0" data-track-index="0" muted playsinline></video>
       <img id="hold" class="clip" src="assets/outro.jpg" data-start="{EC}" data-duration="{round(TOTAL - EC, 3)}" data-track-index="1" />
     </div></div>
+    <div id="bar">青春逆龄<i></i>6B 厚敷</div>
     <div id="card-rim"></div></div>
   {"".join(points_html)}
   {end_html}
