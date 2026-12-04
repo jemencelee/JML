@@ -89,7 +89,7 @@ ILL = {
     <path d="M140 140 L140 80" stroke="{GOLD}" stroke-width="6" stroke-linecap="round"/>
     <circle cx="140" cy="140" r="9" fill="{INK}"/>
     <g id="{p}-ok"><circle cx="216" cy="70" r="30" fill="{GOLD}"/><path d="M202 70 l10 10 l18 -20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>''',
-    # 搓开: a face, two circling arrows on the cheeks
+    # 推开: a face, two circling arrows on the cheeks
     "q1": lambda p: disc(p) + f'''
     <circle cx="140" cy="140" r="66" fill="#FBE3D6" stroke="#F2B8C8" stroke-width="3"/>
     <path d="M114 132 q8 -8 16 0 M150 132 q8 -8 16 0" fill="none" stroke="{INK}" stroke-width="5" stroke-linecap="round"/>
@@ -123,14 +123,14 @@ P = [
     ("p4", 9.0, 12.25, "你会发现", [("好透亮", ROSE)], 140),
     ("p5", 12.25, B, "你会发现", [("白透亮", ROSE)], 146),
     ("q0", B, 18.65, "实测", [("2 小时", ROSE), ("之后", INK)], 120),
-    ("q1", 18.65, 20.9, "04 搓开", [("轻轻", INK), ("搓开", ROSE)], 128),
+    ("q1", 18.65, 20.9, "04 推开", [("轻轻", INK), ("推开", ROSE)], 128),
     ("q2", 20.9, 22.85, "效果", [("好细致", ROSE)], 140),
     ("q3", 22.85, EC, "效果", [("很不一样", ROSE)], 118),
 ]
 CAPS = [(0.0, 1.95, "保养品上了之后"), (2.0, 4.05, "涂上 6B 厚敷"), (4.1, 5.9, "我再给它散开"),
         (5.95, 7.52, "待会 2 个小时之后呢"), (7.55, 10.18, "你就会发现我的皮肤"), (10.2, 12.3, "哇，好透亮"),
         (12.35, B, "白透亮"), (B, 15.05, "大家看看"), (15.1, 18.6, "刚刚我两个小时前涂抹的"),
-        (18.69, 20.85, "现在我把它搓开"), (21.0, 22.8, "你看皮肤是不是很细致"), (22.9, 23.92, "很不一样！"), (23.95, EC, "叮！")]
+        (18.69, 20.85, "现在我把它推开"), (21.0, 22.8, "你看皮肤是不是很细致"), (22.9, 23.92, "很不一样！"), (23.95, EC, "叮！")]
 
 tl = []
 based = set()
