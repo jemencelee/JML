@@ -5,3 +5,5 @@
 *.mov
 *.wav
 *.webm
+*/.hyperframes/artifacts/
+eye-cream-ad/build/
