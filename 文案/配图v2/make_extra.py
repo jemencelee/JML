@@ -8,8 +8,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 PHOTOS = HERE.parent / "照片"
 FONTS = (HERE.parent.parent / "reels/eye-cream-ad/assets/fonts").as_uri()
 
-HABITS = ["好好提升自己", "活成自己的光", "优雅是养出来的", "早上 5 分钟",
-          "每天 10 分钟读书", "睡前写下 3 件小事", "说话慢一点"]
+HABITS = ["好好提升自己", "活成自己的光", "早上 5 分钟", "每天 10 分钟读书",
+          "睡前写下 3 件小事", "说话慢一点", "优雅是养出来的"]
 
 BASE = f"""
 @font-face{{font-family:BrandSerif;src:url('{FONTS}/NotoSerifSC-VF.ttf');font-weight:200 900}}
