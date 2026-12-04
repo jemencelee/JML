@@ -7,3 +7,8 @@
 *.webm
 */.hyperframes/artifacts/
 eye-cream-ad/build/
+
+# nested projects (reels/challenge/dayN)
+**/assets/
+**/finals/
+**/.hyperframes/
