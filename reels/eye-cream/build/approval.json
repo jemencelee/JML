@@ -1,0 +1,64 @@
+{
+ "hash": "eebdb409b7",
+ "approved": false,
+ "created": "2026-12-04T03:52:26",
+ "html": "/home/user/JML/reels/eye-cream/build/approval.html",
+ "frames": [
+  {
+   "t": 0.05,
+   "tags": [
+    "open"
+   ]
+  },
+  {
+   "t": 1.5,
+   "tags": [
+    "hook 1.5 s"
+   ]
+  },
+  {
+   "t": 4.8,
+   "tags": [
+    "#0 strike"
+   ]
+  },
+  {
+   "t": 5.344,
+   "tags": [
+    "#1 big"
+   ]
+  },
+  {
+   "t": 10.533,
+   "tags": [
+    "#2 endcard"
+   ]
+  },
+  {
+   "t": 11.933,
+   "tags": [
+    "#2 endcard built",
+    "end"
+   ]
+  }
+ ],
+ "warnings": [
+  {
+   "severity": "warn",
+   "msg": "build.mjs: 5 caption block(s) in close-up fallback (under the mouth, on a backing); see build/caption_layout.json"
+  },
+  {
+   "severity": "ok",
+   "msg": "text on screen at 0.00 s (hook check: by 1.5 s)"
+  },
+  {
+   "severity": "warn",
+   "msg": "5 caption block(s) in the close-up fallback (on a backing under the mouth)"
+  },
+  {
+   "severity": "ok",
+   "msg": "full-screen scenes cover 0% of the runtime"
+  }
+ ],
+ "total": 12.233
+}

@@ -1,0 +1,64 @@
+{
+ "title": "3号 正确用法",
+ "source": "assets/talk.mp4",
+ "words": "build/words.zh.json",
+ "fps": 30,
+ "style": "clean",
+ "outro": 2.2,
+ "takes": [
+  {
+   "a": 0.0,
+   "b": 10.02
+  }
+ ],
+ "zoom": {
+  "origin": "50% 22%",
+  "pushes": [
+   {
+    "at": 0.0,
+    "z": 1.06,
+    "up": 3.0,
+    "until": 3.3,
+    "down": 0.15
+   },
+   {
+    "at": 6.4,
+    "z": 1.05,
+    "up": 1.2,
+    "until": 9.05,
+    "down": 0.05
+   }
+  ]
+ },
+ "captions": {
+  "style": "pill",
+  "group": 1
+ },
+ "beats": [
+  {
+   "type": "strike",
+   "text": "用了几支",
+   "at": 3.7,
+   "strikeAt": 4.56,
+   "to": 4.9,
+   "sfx": "none"
+  },
+  {
+   "type": "big",
+   "text": "用量要足",
+   "at": 5.0,
+   "to": 5.86
+  },
+  {
+   "type": "big",
+   "text": "3号 · 厚敷",
+   "sub": "不按摩 · 不搓揉 · 让它自然吸收",
+   "at": "outro+0",
+   "to": "end",
+   "sfx": "whoosh-1"
+  }
+ ],
+ "brand": {
+  "font": "Noto Sans CJK SC"
+ }
+}

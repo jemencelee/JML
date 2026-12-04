@@ -1,0 +1,7 @@
+# media and regenerable files: never commit videos
+*/assets/
+*/finals/
+*.mp4
+*.mov
+*.wav
+*.webm

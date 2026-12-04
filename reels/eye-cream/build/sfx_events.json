@@ -1,0 +1,41 @@
+{
+  "total": 12.233,
+  "speech": 10.033333333333333,
+  "voiceP95": -1.355,
+  "roleDb": {
+    "ui": -14,
+    "whoosh": -12,
+    "impact": -8,
+    "meme": -3,
+    "foley": -14
+  },
+  "events": [
+    {
+      "t": 4.92,
+      "id": "whoosh-cine",
+      "role": "whoosh",
+      "vol": 0.241,
+      "dur": 0.313,
+      "src": "assets/sfx/whoosh-cine.wav",
+      "why": "big"
+    },
+    {
+      "t": 4.92,
+      "id": "impact-1",
+      "role": "impact",
+      "vol": 0.382,
+      "dur": 1.6,
+      "src": "assets/sfx/impact-1.wav",
+      "why": "big"
+    },
+    {
+      "t": 9.953,
+      "id": "whoosh-1",
+      "role": "whoosh",
+      "vol": 0.241,
+      "dur": 0.9,
+      "src": "assets/sfx/whoosh-1.wav",
+      "why": "big"
+    }
+  ]
+}

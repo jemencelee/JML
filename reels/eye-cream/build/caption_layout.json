@@ -1,0 +1,124 @@
+{
+ "platform": {
+  "top": 220,
+  "bottom": 420,
+  "right": 130,
+  "name": "Instagram Reels"
+ },
+ "safeTop": 220,
+ "safeBottom": 1500,
+ "blocks": [
+  {
+   "t0": 0,
+   "t1": 0.79,
+   "y": 1200,
+   "h": 106,
+   "mode": "below",
+   "scale": 1,
+   "face": {
+    "top": 435,
+    "bottom": 1132,
+    "eyes": 762,
+    "mouth": 949
+   }
+  },
+  {
+   "t0": 0.79,
+   "t1": 2.41,
+   "y": 1200,
+   "h": 106,
+   "mode": "below",
+   "scale": 1,
+   "face": {
+    "top": 424,
+    "bottom": 1153,
+    "eyes": 762,
+    "mouth": 966
+   }
+  },
+  {
+   "t0": 2.41,
+   "t1": 3.31,
+   "y": 1200,
+   "h": 106,
+   "mode": "below",
+   "scale": 1,
+   "face": {
+    "top": 402,
+    "bottom": 1154,
+    "eyes": 778,
+    "mouth": 966
+   }
+  },
+  {
+   "t0": 3.31,
+   "t1": 4.85,
+   "y": 1394,
+   "h": 106,
+   "mode": "lower-face",
+   "scale": 1,
+   "face": {
+    "top": 345,
+    "bottom": 1146,
+    "eyes": 708,
+    "mouth": 943
+   }
+  },
+  {
+   "t0": 4.85,
+   "t1": 5.81,
+   "y": 1394,
+   "h": 106,
+   "mode": "lower-face",
+   "scale": 1,
+   "face": {
+    "top": 326,
+    "bottom": 1149,
+    "eyes": 711,
+    "mouth": 933
+   }
+  },
+  {
+   "t0": 5.81,
+   "t1": 7.67,
+   "y": 1394,
+   "h": 106,
+   "mode": "lower-face",
+   "scale": 1,
+   "face": {
+    "top": -21,
+    "bottom": 1869,
+    "eyes": 734,
+    "mouth": 1293
+   }
+  },
+  {
+   "t0": 7.67,
+   "t1": 8.89,
+   "y": 1394,
+   "h": 106,
+   "mode": "lower-face",
+   "scale": 1,
+   "face": {
+    "top": -21,
+    "bottom": 1974,
+    "eyes": 672,
+    "mouth": 1370
+   }
+  },
+  {
+   "t0": 8.89,
+   "t1": 10.03,
+   "y": 1394,
+   "h": 106,
+   "mode": "lower-face",
+   "scale": 1,
+   "face": {
+    "top": -21,
+    "bottom": 1779,
+    "eyes": 664,
+    "mouth": 1202
+   }
+  }
+ ]
+}

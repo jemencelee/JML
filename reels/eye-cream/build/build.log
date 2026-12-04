@@ -1,0 +1,18 @@
+
+ edit-start   orig a  ->  orig b   dur   text
+     0.00      0.00 ->   10.02  10.03   最近很多人问我 老师，为什么用了几支3号 眼袋还是明显？ 其实关键不是用了几支 而是用量要足 3号要像敷脸一样厚敷 不按摩，不搓揉 让它自然吸收
+caption placement (Instagram Reels, safe y 220-1500): {"below":3,"lower-face":5}
+
+1 takes, 10.03s speech + 2.2s outro = 12.233s
+captions: 8 groups, style pill
+  最近很多人问我 老师，为什么用了几支3号 眼袋还是明显？ 其实关键不是用了几支 而是用量要足 3号要像敷脸一样厚敷 不按摩，不搓揉 让它自然吸收
+voice p95 peak -1.4 dBFS; sfx role levels vs voice {"ui":-14,"whoosh":-12,"impact":-8,"meme":-3,"foley":-14}
+sfx: 3 hits {"whoosh":2,"impact":1}, 14.7/min
+    4.92s  whoosh-cine            whoosh vol 0.241  (big)
+    4.92s  impact-1               impact vol 0.382  (big)
+    9.95s  whoosh-1               whoosh vol 0.241  (big)
+
+WARNINGS:
+  5 caption block(s) in close-up fallback (under the mouth, on a backing); see build/caption_layout.json
+
+-> /home/user/JML/reels/eye-cream/index.html

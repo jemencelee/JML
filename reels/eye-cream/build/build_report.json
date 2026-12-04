@@ -1,0 +1,21 @@
+{
+ "total": 12.233,
+ "speech": 10.033333333333333,
+ "fps": 30,
+ "takes": [
+  {
+   "a": 0,
+   "b": 10.02,
+   "start": 0,
+   "dur": 10.033,
+   "hold": 0
+  }
+ ],
+ "warnings": [
+  "5 caption block(s) in close-up fallback (under the mouth, on a backing); see build/caption_layout.json"
+ ],
+ "taste": {
+  "file": "/root/.claude/skills/ghost-editor/taste.json",
+  "applied": []
+ }
+}
