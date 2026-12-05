@@ -36,3 +36,13 @@ subprocess.run(["ffmpeg","-v","error","-y","-i",str(here/"clips/src.mp4"),
   "-c:v","libx264","-preset","slow","-crf","18","-pix_fmt","yuv420p",
   "-c:a","aac","-b:a","192k","-movflags","+faststart",
   str(here/"finals/即梦-4-5-6A-双语字幕.mp4")], check=True, cwd=here)
+
+# ---- end card: comment + follow (endcard.py makes work/endcard.png) ----
+subprocess.run(["python3", str(here / "endcard.py")], check=True)
+subprocess.run(["ffmpeg","-v","error","-y","-i",str(here/"finals/即梦-4-5-6A-双语字幕.mp4"),
+  "-loop","1","-t","3.8","-framerate","24","-i",str(here/"work/endcard.png"),
+  "-filter_complex","[0:v]fps=24,settb=1/24[m];[1:v]format=yuv420p,setsar=1,fps=24,settb=1/24[ec];[m][ec]xfade=transition=fade:duration=0.4:offset=9.68[v];"
+  "[0:a]apad=whole_dur=13.48,afade=t=out:st=9.7:d=0.38[a]",
+  "-map","[v]","-map","[a]","-c:v","libx264","-preset","slow","-crf","18","-pix_fmt","yuv420p",
+  "-c:a","aac","-b:a","192k","-movflags","+faststart","-t","13.48",
+  str(here/"finals/即梦-4-5-6A-双语字幕-片尾.mp4")], check=True)
