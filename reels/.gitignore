@@ -12,3 +12,7 @@ eye-cream-ad/build/
 **/assets/
 **/finals/
 **/.hyperframes/
+
+# scratch frame checks
+speech-value/build/*.jpg
+speech-value/build/chk/
