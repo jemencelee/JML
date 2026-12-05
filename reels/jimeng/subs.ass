@@ -1,0 +1,20 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Noto Sans CJK SC,68,&H00FFFFFF,&H00FFFFFF,&H00301E10,&H96000000,1,0,0,0,100,100,2,0,1,6,3,8,70,70,190,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.86,Sub,,0,0,0,,{\fad(120,80)}防晒 6A，配 4号、5号才有感\N{\fs48\b1\c&HC8ECFA&\bord5\fsp0}Sunscreen 6A works best with No. 4 and No. 5
+Dialogue: 0,0:00:01.86,0:00:03.04,Sub,,0,0,0,,{\fad(120,80)}暗沉、泛黄一直好不了\N{\fs48\b1\c&HC8ECFA&\bord5\fsp0}Dull, sallow skin that never seems to clear?
+Dialogue: 0,0:00:03.04,0:00:04.42,Sub,,0,0,0,,{\fad(120,80)}美白防晒只做了一半\N{\fs48\b1\c&HC8ECFA&\bord5\fsp0}Your brightening and sun care are only half done
+Dialogue: 0,0:00:04.42,0:00:05.72,Sub,,0,0,0,,{\fad(120,80)}没补 6A，白白擦 5号\N{\fs48\b1\c&HC8ECFA&\bord5\fsp0}Without 6A, No. 5 goes to waste
+Dialogue: 0,0:00:05.72,0:00:07.02,Sub,,0,0,0,,{\fad(120,80)}先擦小分子，吸收快\N{\fs48\b1\c&HC8ECFA&\bord5\fsp0}Small molecules first, they absorb fast
+Dialogue: 0,0:00:07.02,0:00:08.28,Sub,,0,0,0,,{\fad(120,80)}吸收后再推开 4号\N{\fs48\b1\c&HC8ECFA&\bord5\fsp0}Once absorbed, smooth on No. 4
+Dialogue: 0,0:00:08.28,0:00:09.22,Sub,,0,0,0,,{\fad(120,80)}防晒就交给它了\N{\fs48\b1\c&HC8ECFA&\bord5\fsp0}Then let it handle your sun protection
+Dialogue: 0,0:00:09.22,0:00:10.08,Sub,,0,0,0,,{\fad(120,80)}让它自然吸收\N{\fs48\b1\c&HC8ECFA&\bord5\fsp0}Let it absorb naturally

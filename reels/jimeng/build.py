@@ -1,0 +1,38 @@
+"""Jimeng 4/5/6A clip: 1080x1920 with bilingual (zh + en) subtitles."""
+import subprocess, pathlib
+here = pathlib.Path(__file__).parent
+lines = [
+    (0.00, 1.86, "防晒 6A，配 4号、5号才有感", "Sunscreen 6A works best with No. 4 and No. 5"),
+    (1.86, 3.04, "暗沉、泛黄一直好不了", "Dull, sallow skin that never seems to clear?"),
+    (3.04, 4.42, "美白防晒只做了一半", "Your brightening and sun care are only half done"),
+    (4.42, 5.72, "没补 6A，白白擦 5号", "Without 6A, No. 5 goes to waste"),
+    (5.72, 7.02, "先擦小分子，吸收快", "Small molecules first, they absorb fast"),
+    (7.02, 8.28, "吸收后再推开 4号", "Once absorbed, smooth on No. 4"),
+    (8.28, 9.22, "防晒就交给它了", "Then let it handle your sun protection"),
+    (9.22, 10.08, "让它自然吸收", "Let it absorb naturally"),
+]
+def t(s):
+    return f"{int(s//3600)}:{int(s%3600//60):02d}:{s%60:05.2f}"
+head = """[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Noto Sans CJK SC,68,&H00FFFFFF,&H00FFFFFF,&H00301E10,&H96000000,1,0,0,0,100,100,2,0,1,6,3,8,70,70,190,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+ev = []
+for s, e, zh, en in lines:
+    txt = (r"{\fad(120,80)}" + zh + r"\N{\fs48\b1\c&HC8ECFA&\bord5\fsp0}" + en)
+    ev.append(f"Dialogue: 0,{t(s)},{t(e)},Sub,,0,0,0,,{txt}")
+(here/"subs.ass").write_text(head + "\n".join(ev) + "\n", encoding="utf-8")
+subprocess.run(["ffmpeg","-v","error","-y","-i",str(here/"clips/src.mp4"),
+  "-vf","scale=-2:1920:flags=lanczos,crop=1080:1920,setsar=1,ass=subs.ass",
+  "-c:v","libx264","-preset","slow","-crf","18","-pix_fmt","yuv420p",
+  "-c:a","aac","-b:a","192k","-movflags","+faststart",
+  str(here/"finals/即梦-4-5-6A-双语字幕.mp4")], check=True, cwd=here)
