@@ -9,6 +9,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 VID = 11.2           # talk.mp4 (src 10.08 s at 0.9x)
 EC = VID             # end card
 TOTAL = 14.8
+HOOK = 1.45         # full-screen hook, then the speaker shrinks into the card
+SHRINK = 1.05       # shrink starts here (0.5 s)
 
 INK, ROSE, GOLD, MUTED = "#2B1E1A", "#D2457A", "#B8894D", "#7A625B"
 CUT_BOT = 260                        # source rows hidden at the bottom (1920 scale)
@@ -94,15 +96,14 @@ ILL = {
 # ---------------- points ----------------
 # id, start, end, tag, headline lines [(text, color)], size
 P = [
-    ("p0", 0.0, 2.07, "6A + 4号 + 5号", [("一起擦", INK), ("才有感", ROSE)], 120),
-    ("p1", 2.07, 3.38, "你是不是", [("暗沉", ROSE), ("泛黄？", INK)], 124),
+    ("p1", HOOK, 3.38, "你是不是", [("暗沉", ROSE), ("泛黄？", INK)], 124),
     ("p2", 3.38, 4.91, "原因", [("美白防晒", INK), ("只做一半", ROSE)], 100),
     ("p3", 4.91, 6.36, "关键", [("少了 6A", ROSE), ("白擦 5号", INK)], 100),
     ("p4", 6.36, 7.80, "01 先擦", [("小分子", ROSE), ("吸收快", INK)], 124),
     ("p5", 7.80, 9.20, "02 再推开", [("推开", INK), ("4号", ROSE)], 128),
     ("p6", 9.20, EC, "03 最后", [("自然", INK), ("吸收", ROSE)], 128),
 ]
-CAPS = [(0.0, 2.05, "防晒 6A，配 4号、5号才有感", "Sunscreen 6A works best with No. 4 and No. 5"),
+CAPS = [(HOOK, 2.05, "防晒 6A，配 4号、5号才有感", "Sunscreen 6A works best with No. 4 and No. 5"),
         (2.07, 3.36, "暗沉、泛黄一直好不了", "Dull, sallow skin that never seems to clear?"),
         (3.38, 4.89, "美白防晒只做了一半", "Your brightening and sun care are only half done"),
         (4.91, 6.34, "没补 6A，白白擦 5号", "Without 6A, No. 5 goes to waste"),
@@ -147,7 +148,7 @@ for pid, s, e, tag, lines, size in P:
       <svg id="{pid}-ill" class="ill" viewBox="0 0 280 280">{ILL[pid](pid)}</svg>
       <div class="txt"><div id="{pid}-tag" class="tag"><b></b>{tag}</div><div class="big" style="font-size:{size}px">{"".join(lines_html)}</div></div>
     </div></div>''')
-    if pid != "p0":       # p0 is already built on frame 0 (the thumbnail)
+    if True:
         ft(f"#{pid}-in", {"opacity": 0}, {"opacity": 1, "duration": 0.22, "ease": "power1.out"}, s)
         pop(f"#{pid}-ill", s, 0.5, 0.6)
         ft(f"#{pid}-tag", {"x": -24, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.35, "ease": "power3.out"}, s + 0.04)
@@ -159,10 +160,6 @@ for pid, s, e, tag, lines, size in P:
         ft(f"#{pid}-in", {"y": 0, "opacity": 1}, {"y": -26, "opacity": 0, "duration": 0.3, "ease": "power2.in"}, e - 0.32)
 
 # per-illustration motion, keyed to the words (slowed timeline)
-for i, t in enumerate((0.40, 0.87, 1.24)):                      # 6A, 4, 5
-    ft(f"#p0-t{i}", {"y": 0, "scale": 1, "transformOrigin": "50% 100%"}, {"y": -16, "scale": 1.12, "duration": 0.2, "ease": "power2.out", "yoyo": True, "repeat": 1}, t)
-for i, t in enumerate((1.56, 1.7, 1.86)):                       # 才有感
-    sparkle(f"#p0-s{i}", t)
 pop("#p1-spots", 2.24, 0.4)                                     # 暗
 ft("#p1-cloud", {"x": 40, "opacity": 0}, {"x": 0, "opacity": 0.9, "duration": 0.8, "ease": "power2.out"}, 2.4)
 ft("#p2-fill", {"scaleX": 0, "transformOrigin": "0% 50%"}, {"scaleX": 0.5, "duration": 0.8, "ease": "power2.out"}, 3.6)
@@ -189,6 +186,17 @@ for i, (s, e, zh, en) in enumerate(CAPS):
     if i:
         ft(f"#{cid}-in", {"opacity": 0}, {"opacity": 1, "duration": 0.18, "ease": "power1.out"}, s)
     ft(f"#{cid}-in", {"opacity": 1}, {"opacity": 0, "duration": 0.14}, e - 0.16)
+
+# ---------------- hook: full screen, then into the card ----------------
+ft("#cam", {"y": 0, "scale": 1, "transformOrigin": "50% 0%", "clipPath": "inset(0px 0px 0px 0px round 0px)"},
+   {"y": TY, "scale": SC, "clipPath": f"inset(0px 0px {CUT_BOT}px 0px round {round(36 / SC)}px)", "duration": 0.5, "ease": "power3.inOut"}, SHRINK)
+for sel in ("#card-shadow", "#card-rim", "#bar"):
+    ft(sel, {"opacity": 0}, {"opacity": 1, "duration": 0.25, "ease": "power1.out"}, SHRINK + 0.35)
+ft("#hook-in", {"y": 0, "opacity": 1}, {"y": -40, "opacity": 0, "duration": 0.3, "ease": "power2.in"}, SHRINK - 0.05)
+ft("#hcap-in", {"opacity": 1}, {"opacity": 0, "duration": 0.2}, SHRINK - 0.05)
+ft("#hook-l1", {"scale": 1}, {"scale": 1.06, "duration": 0.9, "ease": "sine.inOut", "transformOrigin": "50% 50%"}, 0.1)
+ft("#hook-s0", {"scale": 0, "rotation": -40, "transformOrigin": "50% 50%"}, {"scale": 1, "rotation": 0, "duration": 0.4, "ease": "back.out(2.4)"}, 0.25)
+ft("#hook-s1", {"scale": 0, "rotation": -40, "transformOrigin": "50% 50%"}, {"scale": 1, "rotation": 0, "duration": 0.4, "ease": "back.out(2.4)"}, 0.45)
 
 # ---------------- camera ----------------
 ft("#push", {"scale": 1.0, "transformOrigin": "50% 32%"}, {"scale": 1.025, "duration": TOTAL, "ease": "none"}, 0)
@@ -217,7 +225,7 @@ ft("#cta-en", {"opacity": 0}, {"opacity": 1, "duration": 0.4}, EC + 1.25)
 ft("#pl1", {"scale": 1}, {"scale": 1.07, "duration": 0.35, "ease": "sine.inOut", "yoyo": True, "repeat": 3}, EC + 1.8)
 
 # ---------------- audio ----------------
-sfx = [("pop", t, 0.12) for t in (0.4, 0.87, 1.24)] + [("pop", s, 0.1) for _, s, *_ in P[1:]] + [("chime", EC + 0.05, 0.1), ("pop", EC + 1.05, 0.12)]
+sfx = [("pop", s, 0.1) for _, s, *_ in P] + [("chime", EC + 0.05, 0.1), ("pop", EC + 1.05, 0.12)]
 dur = {"pop": 0.72, "chime": 2.544}
 sfx_html = "\n  ".join(f'<audio id="sfx{i}" src="assets/sfx/{n}.mp3" data-start="{round(t, 3)}" data-duration="{dur[n]}" data-track-index="{14 + i % 3}" data-volume="{v}"></audio>' for i, (n, t, v) in enumerate(sfx))
 bed_auto = {"version": 1, "lanes": [{"target": "volume", "points": [
@@ -232,8 +240,7 @@ css = f'''
     background: linear-gradient(180deg, #FBF5F0 0%, #FBEFEF 55%, #F7E4E6 100%); }}
   .bk {{ position: absolute; border-radius: 50%; pointer-events: none; }}
   #cardwrap {{ position: absolute; inset: 0; z-index: 1; }}
-  #cam {{ position: absolute; inset: 0; overflow: hidden; transform-origin: 50% 0; transform: translate(0px, {TY}px) scale({SC});
-    clip-path: inset(0px 0px {CUT_BOT}px 0px round {round(36 / SC)}px); }}
+  #cam {{ position: absolute; inset: 0; overflow: hidden; }}
   #push {{ position: absolute; inset: 0; }}
   #push video, #push img {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }}
   #card-shadow {{ position: absolute; left: {CARD_L}px; top: {TY}px; width: {CARD_W}px; height: {CARD_H}px; border-radius: 36px;
@@ -260,6 +267,18 @@ css = f'''
   .cap {{ position: absolute; left: 90px; width: 900px; top: 616px; text-align: center; }}
   .cap .zh {{ font-size: 42px; font-weight: 600; color: #5A4640; letter-spacing: 3px; white-space: nowrap; }}
   .cap .en {{ margin-top: 4px; font-size: 30px; font-weight: 500; color: #94672E; letter-spacing: .5px; white-space: nowrap; }}
+  .hook-host {{ position: absolute; inset: 0; z-index: 6; pointer-events: none; }}
+  .hook-in {{ position: absolute; left: 0; top: 0; width: 1080px; height: 660px;
+    background: linear-gradient(180deg, rgba(251,245,240,.96) 0%, rgba(251,245,240,.92) 86%, rgba(251,245,240,0) 100%); text-align: center; }}
+  .hook-tag {{ padding-top: 130px; color: #94672E; font-weight: 700; font-size: 34px; letter-spacing: 8px; }}
+  .hook-l1 {{ font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 190px; line-height: 1.05; color: {ROSE}; letter-spacing: 8px; display: inline-block; }}
+  .hook-l2 {{ font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 92px; line-height: 1.1; color: {INK}; letter-spacing: 6px; }}
+  .hook-en {{ margin-top: 6px; font-size: 34px; font-weight: 600; color: {MUTED}; }}
+  .hook-st {{ position: absolute; width: 60px; height: 60px; }}
+  .hcap {{ position: absolute; left: 60px; width: 960px; top: 1610px; text-align: center; color: #fff;
+    text-shadow: 0 2px 8px rgba(0,0,0,.55), 0 0 2px rgba(0,0,0,.6); }}
+  .hcap .zh {{ font-size: 50px; font-weight: 700; letter-spacing: 3px; white-space: nowrap; }}
+  .hcap .en {{ font-size: 32px; font-weight: 600; white-space: nowrap; }}
   .end-in {{ position: absolute; left: 60px; top: 292px; width: 960px; text-align: center; }}
   .chips {{ display: flex; justify-content: center; gap: 18px; }}
   .chip {{ font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 46px; color: #fff; padding: 6px 30px; border-radius: 60px;
@@ -307,6 +326,14 @@ html = f'''<!doctype html>
     </div></div>
     <div id="bar">防晒 6A<i></i>4号<i></i>5号</div>
     <div id="card-rim"></div></div>
+  <div id="hook" class="clip hook-host" data-start="0" data-duration="{HOOK}" data-track-index="5">
+    <div id="hook-in" class="hook-in"><div class="hook-tag">— 防晒 6A · 4号 · 5号 —</div>
+      <div id="hook-l1" class="hook-l1">暗沉</div><div class="hook-l2">一直好不了？</div>
+      <div class="hook-en">Dull skin that never clears up?</div>
+      <svg id="hook-s0" class="hook-st" style="left:250px;top:250px" viewBox="0 0 60 60"><path d="M30 6 L36 24 L54 30 L36 36 L30 54 L24 36 L6 30 L24 24 Z" fill="{GOLD}"/></svg>
+      <svg id="hook-s1" class="hook-st" style="left:770px;top:300px" viewBox="0 0 60 60"><path d="M30 6 L36 24 L54 30 L36 36 L30 54 L24 36 L6 30 L24 24 Z" fill="{ROSE}"/></svg></div></div>
+  <div id="hcap" class="clip hook-host" data-start="0" data-duration="{HOOK}" data-track-index="7">
+    <div id="hcap-in" class="hcap"><div class="zh">防晒 6A，配 4号、5号才有感</div><div class="en">Sunscreen 6A works best with No. 4 and No. 5</div></div></div>
   {"".join(points_html)}
   {end_html}
   {"".join(caps)}
