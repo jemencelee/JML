@@ -16,3 +16,5 @@ eye-cream-ad/build/
 # scratch frame checks
 speech-value/build/*.jpg
 speech-value/build/chk/
+speech-value/build/*.png
+speech-value/build/ocr/
