@@ -1,0 +1,141 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>雅致人生</title>
+<style>
+@font-face{font-family:"BrandSerif";src:url(assets/fonts/NotoSerifSC-VF.ttf);font-weight:200 900}
+@font-face{font-family:"BrandSans";src:url(assets/fonts/NotoSansSC-VF.ttf);font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#14120A}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"BrandSans";color:#FBF3E8;
+  --gold:#E2B877;--cream:#FBF3E8}
+.full{position:absolute;inset:0}
+.ph{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;opacity:0;transform-origin:50% 30%}
+#p1{object-position:42% 0;opacity:1}
+#p2{object-position:50% 0}
+#p3{object-position:50% 0}
+#p4{object-position:62% 0}
+#p5{object-position:55% 0}
+#shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(20,18,8,.45) 0%,rgba(20,18,8,0) 12%,
+  rgba(20,18,8,0) 34%,rgba(14,12,6,.72) 45%,rgba(10,9,5,.92) 58%,rgba(10,9,5,.96) 100%)}
+#frame{position:absolute;inset:30px;border:1.5px solid rgba(226,184,119,.45);border-radius:8px}
+.txt{position:absolute;left:120px;width:840px;top:870px}
+.gold{background-image:linear-gradient(100deg,#B98642 0%,#E2B877 30%,#FFF2D2 48%,#E2B877 66%,#B98642 100%);
+  background-size:260% 100%;background-position:0% 0%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.en{font-size:30px;font-weight:600;letter-spacing:12px;color:var(--gold)}
+#hero{display:flex;font-family:"BrandSerif";font-weight:900;font-size:150px;line-height:1.15;letter-spacing:4px;white-space:nowrap}
+#hero span{display:inline-block}
+.rule{width:120px;height:5px;background:var(--gold);margin:18px 0 22px;transform-origin:0 50%}
+.sub{font-family:"BrandSerif";font-weight:600;font-size:46px;line-height:1.4;color:#F3E9DC;letter-spacing:3px}
+.big{font-family:"BrandSerif";font-weight:900;font-size:150px;line-height:1.1;letter-spacing:8px}
+.fin{font-family:"BrandSerif";font-weight:800;font-size:82px;line-height:1.3;color:var(--cream);letter-spacing:4px}
+.row{display:flex;align-items:center;gap:26px;margin-top:30px}
+#follow{padding:14px 34px;border-radius:40px;background:linear-gradient(90deg,#E9C285,#D3A867);color:#1E1A0E;font-size:36px;font-weight:800}
+#sig{font-size:32px;color:rgba(246,235,221,.88)}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="17">
+  <div id="bg" class="clip full" data-start="0" data-duration="17" data-track-index="0" data-track-kind="graphics">
+    <img id="p1" class="ph" src="assets/p1.jpg" alt="">
+    <img id="p2" class="ph" src="assets/p2.jpg" alt="">
+    <img id="p3" class="ph" src="assets/p3.jpg" alt="">
+    <img id="p4" class="ph" src="assets/p4.jpg" alt="">
+    <img id="p5" class="ph" src="assets/p5.jpg" alt="">
+    <div id="shade"></div><div id="frame"></div>
+  </div>
+
+  <!-- 1 标题 -->
+  <div id="s1" class="clip txt" data-start="0" data-duration="3.6" data-track-index="1" data-track-kind="graphics">
+    <div id="s1in">
+      <div class="en" id="s1en">ELEGANT · LIFE</div>
+      <div id="hero" class="gold"><span>雅</span><span>致</span><span>人</span><span>生</span></div>
+      <div class="rule" id="s1rule"></div>
+      <div class="sub" id="s1sub">把日子，过成自己喜欢的样子</div>
+    </div>
+  </div>
+
+  <!-- 2 慢一点 -->
+  <div id="s2" class="clip txt" data-start="3.6" data-duration="3" data-track-index="1" data-track-kind="graphics">
+    <div id="s2in">
+      <div class="big gold" id="s2big">慢一点</div>
+      <div class="rule" id="s2rule"></div>
+      <div class="sub" id="s2sub">不急不躁，是一种底气</div>
+    </div>
+  </div>
+
+  <!-- 3 静一点 -->
+  <div id="s3" class="clip txt" data-start="6.6" data-duration="3" data-track-index="1" data-track-kind="graphics">
+    <div id="s3in">
+      <div class="big gold" id="s3big">静一点</div>
+      <div class="rule" id="s3rule"></div>
+      <div class="sub" id="s3sub">心安静了，人就好看了</div>
+    </div>
+  </div>
+
+  <!-- 4 暖一点 -->
+  <div id="s4" class="clip txt" data-start="9.6" data-duration="3" data-track-index="1" data-track-kind="graphics">
+    <div id="s4in">
+      <div class="big gold" id="s4big">暖一点</div>
+      <div class="rule" id="s4rule"></div>
+      <div class="sub" id="s4sub">好好爱自己，也温柔待人</div>
+    </div>
+  </div>
+
+  <!-- 5 收尾 -->
+  <div id="s5" class="clip txt" data-start="12.6" data-duration="4.4" data-track-index="1" data-track-kind="graphics">
+    <div id="s5in">
+      <div class="fin" id="f1">生活不必奢华，</div>
+      <div class="fin" id="f2"><span>但一定要</span><span class="gold" id="f2g">雅致</span></div>
+      <div class="row"><div id="follow">关注我，一起雅致</div><div id="sig">青春逆龄～龄姐姐</div></div>
+    </div>
+  </div>
+
+  <audio id="bed" src="assets/music.mp3" data-start="0" data-duration="17" data-media-start="0" data-track-index="10"
+    data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":0.55},{"t":0.3,"v":0.9},{"t":15.6,"v":0.9},{"t":17,"v":0}]}]}'></audio>
+  <audio id="sx0" src="assets/sfx/cinematic-drone-swell.wav" data-start="0" data-duration="2.5" data-track-index="20" data-volume="0.12"></audio>
+  <audio id="sx1" src="assets/sfx/send-swoosh.wav" data-start="3.45" data-duration="0.6" data-track-index="21" data-volume="0.07"></audio>
+  <audio id="sx2" src="assets/sfx/send-swoosh.wav" data-start="6.45" data-duration="0.6" data-track-index="22" data-volume="0.07"></audio>
+  <audio id="sx3" src="assets/sfx/send-swoosh.wav" data-start="9.45" data-duration="0.6" data-track-index="21" data-volume="0.07"></audio>
+  <audio id="sx4" src="assets/sfx/cc0-swell-short.wav" data-start="12.4" data-duration="1.5" data-track-index="22" data-volume="0.14"></audio>
+  <audio id="sx5" src="assets/sfx/ding-1.wav" data-start="13.95" data-duration="0.885" data-track-index="23" data-volume="0.12"></audio>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({paused: true});
+  const ft = (sel, a, b, t) => tl.fromTo(sel, a, Object.assign({immediateRender: false}, b), t);
+
+  // 照片：每张慢推，交叉淡入 0.7 秒
+  const P = [["#p1", 0, 4.0], ["#p2", 3.25, 7.0], ["#p3", 6.25, 10.0], ["#p4", 9.25, 13.0], ["#p5", 12.25, 17]];
+  P.forEach(([id, a, b], i) => {
+    if (i > 0) ft(id, {opacity: 0}, {opacity: 1, duration: 0.7, ease: "sine.inOut"}, a);
+    ft(id, {scale: 1.12}, {scale: 1.0, duration: b - a, ease: "sine.out"}, a);
+  });
+
+  // 1 标题：第 0 帧就看得到
+  ft("#hero span", {y: 26, opacity: 0.0}, {y: 0, opacity: 1, duration: 0.8, ease: "power3.out", stagger: 0.12}, 0);
+  ft("#hero", {backgroundPosition: "100% 0%"}, {backgroundPosition: "0% 0%", duration: 1.8, ease: "sine.inOut"}, 0.3);
+  ft("#s1en", {opacity: 0, letterSpacing: "26px"}, {opacity: 1, letterSpacing: "12px", duration: 1.0, ease: "power2.out"}, 0.1);
+  ft("#s1rule", {scaleX: 0}, {scaleX: 1, duration: 0.7, ease: "power3.out"}, 0.7);
+  ft("#s1sub", {y: 20, opacity: 0}, {y: 0, opacity: 1, duration: 0.7, ease: "power2.out"}, 1.0);
+  ft("#s1in", {y: 0, opacity: 1}, {y: -30, opacity: 0, duration: 0.4, ease: "power2.in"}, 3.15);
+
+  // 2–4 三个「一点」
+  [["s2", 3.6], ["s3", 6.6], ["s4", 9.6]].forEach(([s, t]) => {
+    ft(`#${s}big`, {y: 40, opacity: 0, letterSpacing: "24px"}, {y: 0, opacity: 1, letterSpacing: "8px", duration: 0.8, ease: "power3.out"}, t + 0.05);
+    ft(`#${s}big`, {backgroundPosition: "100% 0%"}, {backgroundPosition: "0% 0%", duration: 1.6, ease: "sine.inOut"}, t + 0.2);
+    ft(`#${s}rule`, {scaleX: 0}, {scaleX: 1, duration: 0.6, ease: "power3.out"}, t + 0.4);
+    ft(`#${s}sub`, {y: 20, opacity: 0}, {y: 0, opacity: 1, duration: 0.6, ease: "power2.out"}, t + 0.55);
+    ft(`#${s}in`, {y: 0, opacity: 1}, {y: -30, opacity: 0, duration: 0.4, ease: "power2.in"}, t + 2.55);
+  });
+
+  // 5 收尾 + 关注
+  ft("#f1", {y: 30, opacity: 0}, {y: 0, opacity: 1, duration: 0.8, ease: "power3.out"}, 12.7);
+  ft("#f2", {y: 30, opacity: 0}, {y: 0, opacity: 1, duration: 0.8, ease: "power3.out"}, 13.2);
+  ft("#f2g", {backgroundPosition: "100% 0%"}, {backgroundPosition: "0% 0%", duration: 1.6, ease: "sine.inOut"}, 13.4);
+  ft("#follow", {scale: 0.7, opacity: 0}, {scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.8)"}, 13.9);
+  ft("#sig", {opacity: 0}, {opacity: 1, duration: 0.6, ease: "power1.out"}, 14.1);
+  ft("#follow", {scale: 1}, {scale: 1.06, duration: 0.35, ease: "sine.inOut"}, 15.0);
+  ft("#follow", {scale: 1.06}, {scale: 1, duration: 0.35, ease: "sine.inOut"}, 15.35);
+
+  window.__timelines["main"] = tl;
+</script>
+</body></html>
