@@ -46,3 +46,12 @@ subprocess.run(["ffmpeg","-v","error","-y","-i",str(here/"finals/即梦-4-5-6A-�
   "-map","[v]","-map","[a]","-c:v","libx264","-preset","slow","-crf","18","-pix_fmt","yuv420p",
   "-c:a","aac","-b:a","192k","-movflags","+faststart","-t","13.48",
   str(here/"finals/即梦-4-5-6A-双语字幕-片尾.mp4")], check=True)
+
+# ---- background music (music.py, original): low under the voice, up on the end card ----
+subprocess.run(["python3", str(here / "music.py")], check=True)
+subprocess.run(["ffmpeg","-v","error","-y","-i",str(here/"finals/即梦-4-5-6A-双语字幕-片尾.mp4"),"-i",str(here/"work/bgm.wav"),
+  "-filter_complex",
+  "[1:a]volume='if(lt(t,9.45),0.12,if(lt(t,10.15),0.12+0.48*(t-9.45)/0.7,0.6))':eval=frame[m];"
+  "[0:a][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]",
+  "-map","0:v","-map","[a]","-c:v","copy","-c:a","aac","-b:a","192k","-ar","48000","-movflags","+faststart",
+  str(here/"finals/即梦-4-5-6A-双语字幕-片尾-音乐.mp4")], check=True)
