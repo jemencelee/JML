@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>防晒 6A + 4号 + 5号</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Noto Sans SC"; src: url(assets/fonts/NotoSansSC-VF.ttf) format("truetype"); font-weight: 100 900; }
+  @font-face { font-family: "Noto Serif SC"; src: url(assets/fonts/NotoSerifSC-VF.ttf) format("truetype"); font-weight: 200 900; }
+  body { margin: 0; background: #FBF6F1; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Noto Sans SC", sans-serif;
+    background: linear-gradient(180deg, #FBF5F0 0%, #FBEFEF 55%, #F7E4E6 100%); }
+  .bk { position: absolute; border-radius: 50%; pointer-events: none; }
+  #cardwrap { position: absolute; inset: 0; z-index: 1; }
+  #cam { position: absolute; inset: 0; overflow: hidden; transform-origin: 50% 0; transform: translate(0px, 770px) scale(0.6);
+    clip-path: inset(0px 0px 260px 0px round 60px); }
+  #push { position: absolute; inset: 0; }
+  #push video, #push img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #card-shadow { position: absolute; left: 216px; top: 770px; width: 648px; height: 996px; border-radius: 36px;
+    box-shadow: 0 34px 80px rgba(140, 70, 85, .28), 0 6px 18px rgba(140, 70, 85, .12); background: #fff; }
+  #card-rim { position: absolute; left: 216px; top: 770px; width: 648px; height: 996px; border-radius: 36px; box-sizing: border-box;
+    border: 2px solid rgba(201, 163, 106, .75); pointer-events: none; }
+  #bar { position: absolute; left: 216px; width: 648px; top: 1702px; height: 64px; border-radius: 0 0 36px 36px;
+    background: linear-gradient(90deg, #7E5C30, #9C7440 50%, #7E5C30); display: flex; align-items: center; justify-content: center;
+    gap: 18px; color: #fff; font-family: "Noto Serif SC", serif; font-weight: 800; font-size: 30px; letter-spacing: 4px;
+    text-shadow: 0 1px 2px rgba(120, 80, 30, .35); }
+  #bar i { width: 8px; height: 8px; border-radius: 50%; background: #fff; display: inline-block; }
+  #rule { position: absolute; left: 120px; top: 262px; width: 768px; height: 2px; z-index: 1;
+    background: linear-gradient(90deg, rgba(201,163,106,0), rgba(201,163,106,.9) 20%, rgba(201,163,106,.9) 80%, rgba(201,163,106,0)); }
+  .pt { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  .pt-in { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  .ill { position: absolute; left: 112px; top: 314px; width: 260px; height: 260px; overflow: visible; }
+  .txt { position: absolute; left: 400px; top: 282px; width: 520px; height: 324px; display: flex; flex-direction: column; justify-content: center; }
+  .tag { color: #94672E; font-weight: 700; font-size: 30px; letter-spacing: 4px; margin-bottom: 6px; display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+  .tag b { display: inline-block; width: 44px; height: 3px; background: #B8894D; }
+  .big { font-family: "Noto Serif SC", serif; font-weight: 900; line-height: 1.06; letter-spacing: 2px; }
+  .ln { white-space: nowrap; position: relative; display: inline-block; }
+  .ch { display: inline-block; }
+  .cap-host { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+  .cap { position: absolute; left: 90px; width: 900px; top: 616px; text-align: center; }
+  .cap .zh { font-size: 42px; font-weight: 600; color: #5A4640; letter-spacing: 3px; white-space: nowrap; }
+  .cap .en { margin-top: 4px; font-size: 30px; font-weight: 500; color: #94672E; letter-spacing: .5px; white-space: nowrap; }
+  .end-in { position: absolute; left: 60px; top: 292px; width: 960px; text-align: center; }
+  .chips { display: flex; justify-content: center; gap: 18px; }
+  .chip { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 46px; color: #fff; padding: 6px 30px; border-radius: 60px;
+    background: linear-gradient(135deg, #D9B77F, #B8894D 60%, #9C7440); box-shadow: 0 8px 20px rgba(156,116,64,.3); white-space: nowrap; }
+  .plus { font-size: 46px; font-weight: 900; color: #B8894D; align-self: center; }
+  .end-line { margin-top: 18px; font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 74px; color: #2B1E1A; letter-spacing: 4px; white-space: nowrap; }
+  .end-line .r { color: #D2457A; }
+  .end-en { font-size: 30px; font-weight: 500; color: #7A625B; }
+  .pills { margin-top: 22px; display: flex; justify-content: center; gap: 24px; }
+  .pill { display: flex; align-items: center; gap: 10px; padding: 12px 34px; border-radius: 70px; font-weight: 900; font-size: 42px; letter-spacing: 2px; white-space: nowrap; }
+  .pill .ic { width: 44px; height: 44px; }
+  .p1 { background: #fff; color: #2B1E1A; border: 3px solid #D2457A; }
+  .p1 b { color: #D2457A; }
+  .p2 { background: #D2457A; color: #fff; box-shadow: 0 10px 24px rgba(210,69,122,.35); }
+  .cta-en { margin-top: 8px; font-size: 28px; font-weight: 500; color: #7A625B; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="14.8" data-fps="30">
+  <div id="bk0" class="bk" style="left:-160px;top:980px;width:620px;height:620px;background:radial-gradient(circle, rgba(242,184,200,.55) 0%, rgba(255,255,255,0) 70%)"></div><div id="bk1" class="bk" style="left:640px;top:1300px;width:560px;height:560px;background:radial-gradient(circle, rgba(241,221,180,.55) 0%, rgba(255,255,255,0) 70%)"></div><div id="bk2" class="bk" style="left:300px;top:1650px;width:520px;height:520px;background:radial-gradient(circle, rgba(242,184,200,.4) 0%, rgba(255,255,255,0) 70%)"></div><div id="bk3" class="bk" style="left:760px;top:-120px;width:420px;height:420px;background:radial-gradient(circle, rgba(241,221,180,.35) 0%, rgba(255,255,255,0) 70%)"></div>
+    <svg id="deco" viewBox="0 0 1080 280" style="position:absolute;left:0;top:0;width:1080px;height:280px;z-index:0;overflow:visible">
+    <path d="M760 150 C800 70 930 40 1010 90 C1060 122 1040 190 980 200 C920 210 900 160 850 175 C810 188 740 205 760 150 Z" fill="#F6C9D6" opacity=".55"/>
+    <path d="M790 140 C830 95 920 80 975 110" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+    <circle cx="120" cy="170" r="46" fill="#F6C9D6" opacity=".45"/><circle cx="190" cy="120" r="20" fill="#F1DDB4" opacity=".7"/>
+    <path id="sp0" d="M300 150 l6 -18 l6 18 l18 6 l-18 6 l-6 18 l-6 -18 l-18 -6 z" fill="#C9A36A"/><path id="sp1" d="M700 90 l6 -18 l6 18 l18 6 l-18 6 l-6 18 l-6 -18 l-18 -6 z" fill="#C9A36A"/><path id="sp2" d="M560 200 l6 -18 l6 18 l18 6 l-18 6 l-6 18 l-6 -18 l-18 -6 z" fill="#C9A36A"/>
+  </svg>
+
+  <div id="rule"></div>
+  <div id="cardwrap"><div id="card-shadow"></div>
+    <div id="cam"><div id="push">
+      <video id="talk" class="clip" src="assets/talk.mp4" data-start="0" data-duration="11.2" data-media-start="0" data-track-index="0" muted playsinline></video>
+      <img id="hold" class="clip" src="assets/outro.jpg" data-start="11.2" data-duration="3.6" data-track-index="1" />
+    </div></div>
+    <div id="bar">防晒 6A<i></i>4号<i></i>5号</div>
+    <div id="card-rim"></div></div>
+  <div id="p0" class="clip pt" data-start="0.0" data-duration="2.07" data-track-index="3">
+    <div id="p0-in" class="pt-in">
+      <svg id="p0-ill" class="ill" viewBox="0 0 280 280"><defs><radialGradient id="p0-bg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#FFF5F7"/><stop offset="1" stop-color="#F5D3DC"/></radialGradient>
+    <linearGradient id="p0-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1DDB4"/><stop offset=".55" stop-color="#C9A36A"/><stop offset="1" stop-color="#9C7440"/></linearGradient></defs>
+    <circle cx="140" cy="140" r="128" fill="url(#p0-bg)"/>
+    <circle cx="140" cy="140" r="134" fill="none" stroke="#B8894D" stroke-width="1.6" opacity=".55"/><g id="p0-t0"><rect x="62" y="74" width="36" height="26" rx="6" fill="#8C6A3C"/>
+      <rect x="52" y="96" width="56" height="124" rx="12" fill="url(#p0-gold)"/>
+      <rect x="49" y="210" width="62" height="12" rx="4" fill="#9C7440"/>
+      <rect x="60" y="108" width="6" height="90" rx="3" fill="#fff" opacity=".35"/>
+      <text x="80.0" y="168.0" text-anchor="middle" font-size="30" font-weight="900" fill="#fff" font-family="Noto Sans SC">6A</text></g><g id="p0-t1"><rect x="122" y="74" width="36" height="26" rx="6" fill="#8C6A3C"/>
+      <rect x="112" y="96" width="56" height="124" rx="12" fill="url(#p0-gold)"/>
+      <rect x="109" y="210" width="62" height="12" rx="4" fill="#9C7440"/>
+      <rect x="120" y="108" width="6" height="90" rx="3" fill="#fff" opacity=".35"/>
+      <text x="140.0" y="168.0" text-anchor="middle" font-size="30" font-weight="900" fill="#fff" font-family="Noto Sans SC">4</text></g><g id="p0-t2"><rect x="182" y="74" width="36" height="26" rx="6" fill="#8C6A3C"/>
+      <rect x="172" y="96" width="56" height="124" rx="12" fill="url(#p0-gold)"/>
+      <rect x="169" y="210" width="62" height="12" rx="4" fill="#9C7440"/>
+      <rect x="180" y="108" width="6" height="90" rx="3" fill="#fff" opacity=".35"/>
+      <text x="200.0" y="168.0" text-anchor="middle" font-size="30" font-weight="900" fill="#fff" font-family="Noto Sans SC">5</text></g><path id="p0-s0" transform="translate(62 64) scale(0.8)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#B8894D"/><path id="p0-s1" transform="translate(226 70) scale(0.9)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#B8894D"/><path id="p0-s2" transform="translate(140 248) scale(0.6)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#D2457A"/></svg>
+      <div class="txt"><div id="p0-tag" class="tag"><b></b>6A + 4号 + 5号</div><div class="big" style="font-size:120px"><div class="ln"><span id="p0-ch0" class="ch" style="color:#2B1E1A">一</span><span id="p0-ch1" class="ch" style="color:#2B1E1A">起</span><span id="p0-ch2" class="ch" style="color:#2B1E1A">擦</span></div><div class="ln"><span id="p0-ch3" class="ch" style="color:#D2457A">才</span><span id="p0-ch4" class="ch" style="color:#D2457A">有</span><span id="p0-ch5" class="ch" style="color:#D2457A">感</span></div></div></div>
+    </div></div><div id="p1" class="clip pt" data-start="2.07" data-duration="1.31" data-track-index="3">
+    <div id="p1-in" class="pt-in">
+      <svg id="p1-ill" class="ill" viewBox="0 0 280 280"><defs><radialGradient id="p1-bg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#FFF5F7"/><stop offset="1" stop-color="#F5D3DC"/></radialGradient>
+    <linearGradient id="p1-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1DDB4"/><stop offset=".55" stop-color="#C9A36A"/><stop offset="1" stop-color="#9C7440"/></linearGradient></defs>
+    <circle cx="140" cy="140" r="128" fill="url(#p1-bg)"/>
+    <circle cx="140" cy="140" r="134" fill="none" stroke="#B8894D" stroke-width="1.6" opacity=".55"/><circle cx="140" cy="140" r="64" fill="#E9D5C6" stroke="#F2B8C8" stroke-width="3"/>
+    <path d="M112 132 q8 -8 16 0 M152 132 q8 -8 16 0" fill="none" stroke="#2B1E1A" stroke-width="5" stroke-linecap="round"/><path d="M122 166 q18 -8 36 0" fill="none" stroke="#7A625B" stroke-width="5" stroke-linecap="round"/>
+    <g id="p1-spots"><circle cx="110" cy="154" r="7" fill="#B49C8E" opacity=".75"/><circle cx="170" cy="150" r="6" fill="#B49C8E" opacity=".75"/>
+      <circle cx="160" cy="108" r="5" fill="#B49C8E" opacity=".6"/><circle cx="118" cy="104" r="4" fill="#B49C8E" opacity=".6"/><circle cx="180" cy="170" r="4" fill="#B49C8E" opacity=".6"/></g>
+    <path id="p1-cloud" d="M170 76 C170 58 194 50 206 62 C214 48 240 52 240 72 C254 74 256 96 238 98 H176 C160 98 158 78 170 76 Z" fill="#C9BDB6" opacity=".9"/></svg>
+      <div class="txt"><div id="p1-tag" class="tag"><b></b>你是不是</div><div class="big" style="font-size:124px"><div class="ln"><span id="p1-ch0" class="ch" style="color:#D2457A">暗</span><span id="p1-ch1" class="ch" style="color:#D2457A">沉</span></div><div class="ln"><span id="p1-ch2" class="ch" style="color:#2B1E1A">泛</span><span id="p1-ch3" class="ch" style="color:#2B1E1A">黄</span><span id="p1-ch4" class="ch" style="color:#2B1E1A">？</span></div></div></div>
+    </div></div><div id="p2" class="clip pt" data-start="3.38" data-duration="1.53" data-track-index="3">
+    <div id="p2-in" class="pt-in">
+      <svg id="p2-ill" class="ill" viewBox="0 0 280 280"><defs><radialGradient id="p2-bg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#FFF5F7"/><stop offset="1" stop-color="#F5D3DC"/></radialGradient>
+    <linearGradient id="p2-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1DDB4"/><stop offset=".55" stop-color="#C9A36A"/><stop offset="1" stop-color="#9C7440"/></linearGradient></defs>
+    <circle cx="140" cy="140" r="128" fill="url(#p2-bg)"/>
+    <circle cx="140" cy="140" r="134" fill="none" stroke="#B8894D" stroke-width="1.6" opacity=".55"/>
+    <clipPath id="p2-cl"><path d="M140 56 L206 82 V138 C206 186 176 216 140 232 C104 216 74 186 74 138 V82 Z"/></clipPath>
+    <path d="M140 56 L206 82 V138 C206 186 176 216 140 232 C104 216 74 186 74 138 V82 Z" fill="#fff"/>
+    <g clip-path="url(#p2-cl)"><rect id="p2-fill" x="74" y="50" width="132" height="190" fill="#F6C9D6"/></g>
+    <path d="M140 56 L206 82 V138 C206 186 176 216 140 232 C104 216 74 186 74 138 V82 Z" fill="none" stroke="#B8894D" stroke-width="6" stroke-linejoin="round"/>
+    <path id="p2-mid" pathLength="1" d="M140 60 V228" stroke="#D2457A" stroke-width="4" stroke-dasharray="8 8"/>
+    <g id="p2-sun"><circle cx="106" cy="128" r="18" fill="#B8894D"/><path d="M106 100 v-8" transform="rotate(0 106 128)" stroke="#B8894D" stroke-width="4" stroke-linecap="round"/><path d="M106 100 v-8" transform="rotate(45 106 128)" stroke="#B8894D" stroke-width="4" stroke-linecap="round"/><path d="M106 100 v-8" transform="rotate(90 106 128)" stroke="#B8894D" stroke-width="4" stroke-linecap="round"/><path d="M106 100 v-8" transform="rotate(135 106 128)" stroke="#B8894D" stroke-width="4" stroke-linecap="round"/><path d="M106 100 v-8" transform="rotate(180 106 128)" stroke="#B8894D" stroke-width="4" stroke-linecap="round"/><path d="M106 100 v-8" transform="rotate(225 106 128)" stroke="#B8894D" stroke-width="4" stroke-linecap="round"/><path d="M106 100 v-8" transform="rotate(270 106 128)" stroke="#B8894D" stroke-width="4" stroke-linecap="round"/><path d="M106 100 v-8" transform="rotate(315 106 128)" stroke="#B8894D" stroke-width="4" stroke-linecap="round"/></g>
+    <text id="p2-half" x="174" y="150" text-anchor="middle" font-size="34" font-weight="900" fill="#7A625B" font-family="Noto Sans SC">?</text></svg>
+      <div class="txt"><div id="p2-tag" class="tag"><b></b>原因</div><div class="big" style="font-size:100px"><div class="ln"><span id="p2-ch0" class="ch" style="color:#2B1E1A">美</span><span id="p2-ch1" class="ch" style="color:#2B1E1A">白</span><span id="p2-ch2" class="ch" style="color:#2B1E1A">防</span><span id="p2-ch3" class="ch" style="color:#2B1E1A">晒</span></div><div class="ln"><span id="p2-ch4" class="ch" style="color:#D2457A">只</span><span id="p2-ch5" class="ch" style="color:#D2457A">做</span><span id="p2-ch6" class="ch" style="color:#D2457A">一</span><span id="p2-ch7" class="ch" style="color:#D2457A">半</span></div></div></div>
+    </div></div><div id="p3" class="clip pt" data-start="4.91" data-duration="1.45" data-track-index="3">
+    <div id="p3-in" class="pt-in">
+      <svg id="p3-ill" class="ill" viewBox="0 0 280 280"><defs><radialGradient id="p3-bg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#FFF5F7"/><stop offset="1" stop-color="#F5D3DC"/></radialGradient>
+    <linearGradient id="p3-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1DDB4"/><stop offset=".55" stop-color="#C9A36A"/><stop offset="1" stop-color="#9C7440"/></linearGradient></defs>
+    <circle cx="140" cy="140" r="128" fill="url(#p3-bg)"/>
+    <circle cx="140" cy="140" r="134" fill="none" stroke="#B8894D" stroke-width="1.6" opacity=".55"/><g id="p3-a"><rect x="76" y="74" width="36" height="26" rx="6" fill="#8C6A3C"/>
+      <rect x="66" y="96" width="56" height="124" rx="12" fill="url(#p3-gold)"/>
+      <rect x="63" y="210" width="62" height="12" rx="4" fill="#9C7440"/>
+      <rect x="74" y="108" width="6" height="90" rx="3" fill="#fff" opacity=".35"/>
+      <text x="94.0" y="168.0" text-anchor="middle" font-size="30" font-weight="900" fill="#fff" font-family="Noto Sans SC">6A</text></g><g id="p3-b"><rect x="168" y="74" width="36" height="26" rx="6" fill="#8C6A3C"/>
+      <rect x="158" y="96" width="56" height="124" rx="12" fill="url(#p3-gold)"/>
+      <rect x="155" y="210" width="62" height="12" rx="4" fill="#9C7440"/>
+      <rect x="166" y="108" width="6" height="90" rx="3" fill="#fff" opacity=".35"/>
+      <text x="186.0" y="168.0" text-anchor="middle" font-size="30" font-weight="900" fill="#fff" font-family="Noto Sans SC">5</text></g>
+    <path id="p3-plus" d="M140 140 m-12 0 h24 m-12 -12 v24" stroke="#D2457A" stroke-width="7" stroke-linecap="round"/>
+    <g id="p3-ok"><circle cx="218" cy="72" r="28" fill="#D2457A"/><path d="M205 72 l9 9 l17 -18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+      <div class="txt"><div id="p3-tag" class="tag"><b></b>关键</div><div class="big" style="font-size:100px"><div class="ln"><span id="p3-ch0" class="ch" style="color:#D2457A">少</span><span id="p3-ch1" class="ch" style="color:#D2457A">了</span><span id="p3-ch2" class="ch" style="color:#D2457A">&nbsp;</span><span id="p3-ch3" class="ch" style="color:#D2457A">6</span><span id="p3-ch4" class="ch" style="color:#D2457A">A</span></div><div class="ln"><span id="p3-ch5" class="ch" style="color:#2B1E1A">白</span><span id="p3-ch6" class="ch" style="color:#2B1E1A">擦</span><span id="p3-ch7" class="ch" style="color:#2B1E1A">&nbsp;</span><span id="p3-ch8" class="ch" style="color:#2B1E1A">5</span><span id="p3-ch9" class="ch" style="color:#2B1E1A">号</span></div></div></div>
+    </div></div><div id="p4" class="clip pt" data-start="6.36" data-duration="1.44" data-track-index="3">
+    <div id="p4-in" class="pt-in">
+      <svg id="p4-ill" class="ill" viewBox="0 0 280 280"><defs><radialGradient id="p4-bg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#FFF5F7"/><stop offset="1" stop-color="#F5D3DC"/></radialGradient>
+    <linearGradient id="p4-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1DDB4"/><stop offset=".55" stop-color="#C9A36A"/><stop offset="1" stop-color="#9C7440"/></linearGradient></defs>
+    <circle cx="140" cy="140" r="128" fill="url(#p4-bg)"/>
+    <circle cx="140" cy="140" r="134" fill="none" stroke="#B8894D" stroke-width="1.6" opacity=".55"/>
+    <clipPath id="p4-cl"><rect x="56" y="122" width="168" height="104" rx="22"/></clipPath>
+    <g clip-path="url(#p4-cl)"><rect x="56" y="122" width="168" height="36" fill="#FBE3D6"/><rect x="56" y="158" width="168" height="34" fill="#F5D3DC"/><rect x="56" y="192" width="168" height="34" fill="#F1DDB4"/>
+      <path d="M56 158 q21 -6 42 0 t42 0 t42 0 t42 0 M56 192 q21 -6 42 0 t42 0 t42 0 t42 0" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/></g>
+    <rect x="56" y="122" width="168" height="104" rx="22" fill="none" stroke="#B8894D" stroke-width="4"/><circle id="p4-d0" cx="92" cy="70" r="9" fill="#fff" stroke="#D2457A" stroke-width="3"/><circle id="p4-d1" cx="124" cy="52" r="7" fill="#fff" stroke="#D2457A" stroke-width="3"/><circle id="p4-d2" cx="156" cy="74" r="10" fill="#fff" stroke="#D2457A" stroke-width="3"/><circle id="p4-d3" cx="188" cy="56" r="7" fill="#fff" stroke="#D2457A" stroke-width="3"/><circle id="p4-d4" cx="110" cy="96" r="6" fill="#fff" stroke="#D2457A" stroke-width="3"/><circle id="p4-d5" cx="172" cy="98" r="6" fill="#fff" stroke="#D2457A" stroke-width="3"/></svg>
+      <div class="txt"><div id="p4-tag" class="tag"><b></b>01 先擦</div><div class="big" style="font-size:124px"><div class="ln"><span id="p4-ch0" class="ch" style="color:#D2457A">小</span><span id="p4-ch1" class="ch" style="color:#D2457A">分</span><span id="p4-ch2" class="ch" style="color:#D2457A">子</span></div><div class="ln"><span id="p4-ch3" class="ch" style="color:#2B1E1A">吸</span><span id="p4-ch4" class="ch" style="color:#2B1E1A">收</span><span id="p4-ch5" class="ch" style="color:#2B1E1A">快</span></div></div></div>
+    </div></div><div id="p5" class="clip pt" data-start="7.8" data-duration="1.4" data-track-index="3">
+    <div id="p5-in" class="pt-in">
+      <svg id="p5-ill" class="ill" viewBox="0 0 280 280"><defs><radialGradient id="p5-bg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#FFF5F7"/><stop offset="1" stop-color="#F5D3DC"/></radialGradient>
+    <linearGradient id="p5-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1DDB4"/><stop offset=".55" stop-color="#C9A36A"/><stop offset="1" stop-color="#9C7440"/></linearGradient></defs>
+    <circle cx="140" cy="140" r="128" fill="url(#p5-bg)"/>
+    <circle cx="140" cy="140" r="134" fill="none" stroke="#B8894D" stroke-width="1.6" opacity=".55"/><circle cx="140" cy="140" r="64" fill="#FBE3D6" stroke="#F2B8C8" stroke-width="3"/>
+    <path d="M112 132 q8 -8 16 0 M152 132 q8 -8 16 0" fill="none" stroke="#2B1E1A" stroke-width="5" stroke-linecap="round"/><path d="M118 158 q22 20 44 0" fill="none" stroke="#D2457A" stroke-width="6" stroke-linecap="round"/>
+    <g id="p5-l"><path d="M70 148 A30 30 0 1 1 92 180" fill="none" stroke="#B8894D" stroke-width="7" stroke-linecap="round"/><path d="M80 186 L93 181 L90 167" fill="none" stroke="#B8894D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="p5-r"><path d="M210 148 A30 30 0 1 0 188 180" fill="none" stroke="#B8894D" stroke-width="7" stroke-linecap="round"/><path d="M200 186 L187 181 L190 167" fill="none" stroke="#B8894D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="p5-t"><rect x="216" y="8" width="20" height="26" rx="6" fill="#8C6A3C"/>
+      <rect x="206" y="30" width="40" height="80" rx="12" fill="url(#p5-gold)"/>
+      <rect x="203" y="100" width="46" height="12" rx="4" fill="#9C7440"/>
+      <rect x="214" y="42" width="6" height="46" rx="3" fill="#fff" opacity=".35"/>
+      <text x="226.0" y="78.0" text-anchor="middle" font-size="24" font-weight="900" fill="#fff" font-family="Noto Sans SC">4</text></g></svg>
+      <div class="txt"><div id="p5-tag" class="tag"><b></b>02 再推开</div><div class="big" style="font-size:128px"><div class="ln"><span id="p5-ch0" class="ch" style="color:#2B1E1A">推</span><span id="p5-ch1" class="ch" style="color:#2B1E1A">开</span></div><div class="ln"><span id="p5-ch2" class="ch" style="color:#D2457A">4</span><span id="p5-ch3" class="ch" style="color:#D2457A">号</span></div></div></div>
+    </div></div><div id="p6" class="clip pt" data-start="9.2" data-duration="2.0" data-track-index="3">
+    <div id="p6-in" class="pt-in">
+      <svg id="p6-ill" class="ill" viewBox="0 0 280 280"><defs><radialGradient id="p6-bg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#FFF5F7"/><stop offset="1" stop-color="#F5D3DC"/></radialGradient>
+    <linearGradient id="p6-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1DDB4"/><stop offset=".55" stop-color="#C9A36A"/><stop offset="1" stop-color="#9C7440"/></linearGradient></defs>
+    <circle cx="140" cy="140" r="128" fill="url(#p6-bg)"/>
+    <circle cx="140" cy="140" r="134" fill="none" stroke="#B8894D" stroke-width="1.6" opacity=".55"/>
+    <g id="p6-rays"><path d="M140 28 v24" transform="rotate(0 140 140)" stroke="#B8894D" stroke-width="6" stroke-linecap="round"/><path d="M140 28 v24" transform="rotate(30 140 140)" stroke="#B8894D" stroke-width="6" stroke-linecap="round"/><path d="M140 28 v24" transform="rotate(60 140 140)" stroke="#B8894D" stroke-width="6" stroke-linecap="round"/><path d="M140 28 v24" transform="rotate(90 140 140)" stroke="#B8894D" stroke-width="6" stroke-linecap="round"/><path d="M140 28 v24" transform="rotate(120 140 140)" stroke="#B8894D" stroke-width="6" stroke-linecap="round"/><path d="M140 28 v24" transform="rotate(150 140 140)" stroke="#B8894D" stroke-width="6" stroke-linecap="round"/><path d="M140 28 v24" transform="rotate(180 140 140)" stroke="#B8894D" stroke-width="6" stroke-linecap="round"/><path d="M140 28 v24" transform="rotate(210 140 140)" stroke="#B8894D" stroke-width="6" stroke-linecap="round"/><path d="M140 28 v24" transform="rotate(240 140 140)" stroke="#B8894D" stroke-width="6" stroke-linecap="round"/><path d="M140 28 v24" transform="rotate(270 140 140)" stroke="#B8894D" stroke-width="6" stroke-linecap="round"/><path d="M140 28 v24" transform="rotate(300 140 140)" stroke="#B8894D" stroke-width="6" stroke-linecap="round"/><path d="M140 28 v24" transform="rotate(330 140 140)" stroke="#B8894D" stroke-width="6" stroke-linecap="round"/></g>
+    <circle id="p6-glow" cx="140" cy="140" r="78" fill="#fff" opacity=".9"/><circle cx="140" cy="140" r="64" fill="#FBE3D6" stroke="#F2B8C8" stroke-width="3"/>
+    <path d="M112 132 q8 -8 16 0 M152 132 q8 -8 16 0" fill="none" stroke="#2B1E1A" stroke-width="5" stroke-linecap="round"/><path d="M118 158 q22 20 44 0" fill="none" stroke="#D2457A" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="112" cy="152" rx="10" ry="6" fill="#F5B5C4" opacity=".7"/><ellipse cx="168" cy="152" rx="10" ry="6" fill="#F5B5C4" opacity=".7"/><path id="p6-s0" transform="translate(196 92) scale(1.0)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#B8894D"/><path id="p6-s1" transform="translate(86 198) scale(0.8)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#B8894D"/><path id="p6-s2" transform="translate(204 196) scale(0.6)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#B8894D"/></svg>
+      <div class="txt"><div id="p6-tag" class="tag"><b></b>03 最后</div><div class="big" style="font-size:128px"><div class="ln"><span id="p6-ch0" class="ch" style="color:#2B1E1A">自</span><span id="p6-ch1" class="ch" style="color:#2B1E1A">然</span></div><div class="ln"><span id="p6-ch2" class="ch" style="color:#D2457A">吸</span><span id="p6-ch3" class="ch" style="color:#D2457A">收</span></div></div></div>
+    </div></div>
+  <div id="end" class="clip pt" data-start="11.2" data-duration="3.6" data-track-index="4">
+    <div id="end-in" class="end-in">
+      <div class="chips"><div id="ec0" class="chip">防晒 6A</div><div id="ecp0" class="plus">+</div><div id="ec1" class="chip">4号</div><div id="ecp1" class="plus">+</div><div id="ec2" class="chip">5号</div></div>
+      <div id="end-line" class="end-line">一起擦，<span class="r">才有感</span></div>
+      <div id="end-en" class="end-en">Use them together to feel the difference</div>
+      <div id="cta" class="pills"><div id="pl0" class="pill p1"><svg viewBox="0 0 48 48" class="ic"><path d="M8 10 h32 a6 6 0 0 1 6 6 v14 a6 6 0 0 1 -6 6 h-18 l-9 8 v-8 h-5 a6 6 0 0 1 -6 -6 v-14 a6 6 0 0 1 6 -6 z" fill="none" stroke="#D2457A" stroke-width="4" stroke-linejoin="round"/><circle cx="16" cy="23" r="2.6" fill="#D2457A"/><circle cx="24" cy="23" r="2.6" fill="#D2457A"/><circle cx="32" cy="23" r="2.6" fill="#D2457A"/></svg>留言<b>「6A」</b></div><div id="pl1" class="pill p2">＋ 关注我</div></div>
+      <div id="cta-en" class="cta-en">Comment “6A” &amp; follow for more tips</div>
+    </div></div>
+  <div id="cp0" class="clip cap-host" data-start="0.0" data-duration="2.05" data-track-index="6"><div id="cp0-in" class="cap"><div class="zh">防晒 6A，配 4号、5号才有感</div><div class="en">Sunscreen 6A works best with No. 4 and No. 5</div></div></div><div id="cp1" class="clip cap-host" data-start="2.07" data-duration="1.29" data-track-index="6"><div id="cp1-in" class="cap"><div class="zh">暗沉、泛黄一直好不了</div><div class="en">Dull, sallow skin that never seems to clear?</div></div></div><div id="cp2" class="clip cap-host" data-start="3.38" data-duration="1.51" data-track-index="6"><div id="cp2-in" class="cap"><div class="zh">美白防晒只做了一半</div><div class="en">Your brightening and sun care are only half done</div></div></div><div id="cp3" class="clip cap-host" data-start="4.91" data-duration="1.43" data-track-index="6"><div id="cp3-in" class="cap"><div class="zh">没补 6A，白白擦 5号</div><div class="en">Without 6A, No. 5 goes to waste</div></div></div><div id="cp4" class="clip cap-host" data-start="6.36" data-duration="1.42" data-track-index="6"><div id="cp4-in" class="cap"><div class="zh">先擦小分子，吸收快</div><div class="en">Small molecules first, they absorb fast</div></div></div><div id="cp5" class="clip cap-host" data-start="7.8" data-duration="1.38" data-track-index="6"><div id="cp5-in" class="cap"><div class="zh">吸收后再推开 4号</div><div class="en">Once absorbed, smooth on No. 4</div></div></div><div id="cp6" class="clip cap-host" data-start="9.2" data-duration="2.0" data-track-index="6"><div id="cp6-in" class="cap"><div class="zh">防晒交给它，让它自然吸收</div><div class="en">Let it protect you and absorb naturally</div></div></div>
+  <audio id="voice" src="assets/talk.mp4" data-start="0" data-duration="11.2" data-media-start="0" data-track-index="10" data-automation='{"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0, "v": 0}, {"t": 0.04, "v": 1}, {"t": 11.1, "v": 1}, {"t": 11.2, "v": 0}]}]}'></audio>
+  <audio id="bed" src="assets/music.mp3" data-start="0" data-duration="14.8" data-media-start="0" data-track-index="11" data-automation='{"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0, "v": 0.06}, {"t": 10.899999999999999, "v": 0.06}, {"t": 11.6, "v": 0.3}, {"t": 14.0, "v": 0.3}, {"t": 14.8, "v": 0}]}]}'></audio>
+  <audio id="sfx0" src="assets/sfx/pop.mp3" data-start="0.4" data-duration="0.72" data-track-index="14" data-volume="0.12"></audio>
+  <audio id="sfx1" src="assets/sfx/pop.mp3" data-start="0.87" data-duration="0.72" data-track-index="15" data-volume="0.12"></audio>
+  <audio id="sfx2" src="assets/sfx/pop.mp3" data-start="1.24" data-duration="0.72" data-track-index="16" data-volume="0.12"></audio>
+  <audio id="sfx3" src="assets/sfx/pop.mp3" data-start="2.07" data-duration="0.72" data-track-index="14" data-volume="0.1"></audio>
+  <audio id="sfx4" src="assets/sfx/pop.mp3" data-start="3.38" data-duration="0.72" data-track-index="15" data-volume="0.1"></audio>
+  <audio id="sfx5" src="assets/sfx/pop.mp3" data-start="4.91" data-duration="0.72" data-track-index="16" data-volume="0.1"></audio>
+  <audio id="sfx6" src="assets/sfx/pop.mp3" data-start="6.36" data-duration="0.72" data-track-index="14" data-volume="0.1"></audio>
+  <audio id="sfx7" src="assets/sfx/pop.mp3" data-start="7.8" data-duration="0.72" data-track-index="15" data-volume="0.1"></audio>
+  <audio id="sfx8" src="assets/sfx/pop.mp3" data-start="9.2" data-duration="0.72" data-track-index="16" data-volume="0.1"></audio>
+  <audio id="sfx9" src="assets/sfx/chime.mp3" data-start="11.25" data-duration="2.544" data-track-index="14" data-volume="0.1"></audio>
+  <audio id="sfx10" src="assets/sfx/pop.mp3" data-start="12.25" data-duration="0.72" data-track-index="15" data-volume="0.12"></audio>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+    gsap.set("#p0-in", {"y": 0, "opacity": 1}); tl.fromTo("#p0-in", {"y": 0, "opacity": 1}, {"y": -26, "opacity": 0, "duration": 0.22, "ease": "power2.in", "immediateRender": false}, 1.83);
+  gsap.set("#p1-in", {"opacity": 0}); tl.fromTo("#p1-in", {"opacity": 0}, {"opacity": 1, "duration": 0.22, "ease": "power1.out", "immediateRender": false}, 2.07);
+  gsap.set("#p1-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p1-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "opacity": 1, "duration": 0.5, "ease": "back.out(2)", "immediateRender": false}, 2.07);
+  gsap.set("#p1-tag", {"x": -24, "opacity": 0}); tl.fromTo("#p1-tag", {"x": -24, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.35, "ease": "power3.out", "immediateRender": false}, 2.11);
+  gsap.set("#p1-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p1-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 2.13);
+  gsap.set("#p1-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p1-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 2.17);
+  gsap.set("#p1-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p1-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 2.21);
+  gsap.set("#p1-ch3", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p1-ch3", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 2.25);
+  gsap.set("#p1-ch4", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p1-ch4", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 2.29);
+  tl.fromTo("#p1-in", {"y": 0, "opacity": 1}, {"y": -26, "opacity": 0, "duration": 0.22, "ease": "power2.in", "immediateRender": false}, 3.14);
+  gsap.set("#p2-in", {"opacity": 0}); tl.fromTo("#p2-in", {"opacity": 0}, {"opacity": 1, "duration": 0.22, "ease": "power1.out", "immediateRender": false}, 3.38);
+  gsap.set("#p2-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p2-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "opacity": 1, "duration": 0.5, "ease": "back.out(2)", "immediateRender": false}, 3.38);
+  gsap.set("#p2-tag", {"x": -24, "opacity": 0}); tl.fromTo("#p2-tag", {"x": -24, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.35, "ease": "power3.out", "immediateRender": false}, 3.42);
+  gsap.set("#p2-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p2-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 3.44);
+  gsap.set("#p2-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p2-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 3.48);
+  gsap.set("#p2-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p2-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 3.52);
+  gsap.set("#p2-ch3", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p2-ch3", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 3.56);
+  gsap.set("#p2-ch4", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p2-ch4", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 3.6);
+  gsap.set("#p2-ch5", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p2-ch5", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 3.64);
+  gsap.set("#p2-ch6", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p2-ch6", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 3.68);
+  gsap.set("#p2-ch7", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p2-ch7", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 3.72);
+  tl.fromTo("#p2-in", {"y": 0, "opacity": 1}, {"y": -26, "opacity": 0, "duration": 0.22, "ease": "power2.in", "immediateRender": false}, 4.67);
+  gsap.set("#p3-in", {"opacity": 0}); tl.fromTo("#p3-in", {"opacity": 0}, {"opacity": 1, "duration": 0.22, "ease": "power1.out", "immediateRender": false}, 4.91);
+  gsap.set("#p3-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p3-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "opacity": 1, "duration": 0.5, "ease": "back.out(2)", "immediateRender": false}, 4.91);
+  gsap.set("#p3-tag", {"x": -24, "opacity": 0}); tl.fromTo("#p3-tag", {"x": -24, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.35, "ease": "power3.out", "immediateRender": false}, 4.95);
+  gsap.set("#p3-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p3-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 4.97);
+  gsap.set("#p3-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p3-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 5.01);
+  gsap.set("#p3-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p3-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 5.05);
+  gsap.set("#p3-ch3", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p3-ch3", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 5.09);
+  gsap.set("#p3-ch4", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p3-ch4", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 5.13);
+  gsap.set("#p3-ch5", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p3-ch5", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 5.17);
+  gsap.set("#p3-ch6", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p3-ch6", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 5.21);
+  gsap.set("#p3-ch7", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p3-ch7", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 5.25);
+  gsap.set("#p3-ch8", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p3-ch8", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 5.29);
+  gsap.set("#p3-ch9", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p3-ch9", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 5.33);
+  tl.fromTo("#p3-in", {"y": 0, "opacity": 1}, {"y": -26, "opacity": 0, "duration": 0.22, "ease": "power2.in", "immediateRender": false}, 6.12);
+  gsap.set("#p4-in", {"opacity": 0}); tl.fromTo("#p4-in", {"opacity": 0}, {"opacity": 1, "duration": 0.22, "ease": "power1.out", "immediateRender": false}, 6.36);
+  gsap.set("#p4-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p4-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "opacity": 1, "duration": 0.5, "ease": "back.out(2)", "immediateRender": false}, 6.36);
+  gsap.set("#p4-tag", {"x": -24, "opacity": 0}); tl.fromTo("#p4-tag", {"x": -24, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.35, "ease": "power3.out", "immediateRender": false}, 6.4);
+  gsap.set("#p4-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p4-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 6.42);
+  gsap.set("#p4-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p4-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 6.46);
+  gsap.set("#p4-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p4-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 6.5);
+  gsap.set("#p4-ch3", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p4-ch3", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 6.54);
+  gsap.set("#p4-ch4", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p4-ch4", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 6.58);
+  gsap.set("#p4-ch5", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p4-ch5", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 6.62);
+  tl.fromTo("#p4-in", {"y": 0, "opacity": 1}, {"y": -26, "opacity": 0, "duration": 0.22, "ease": "power2.in", "immediateRender": false}, 7.56);
+  gsap.set("#p5-in", {"opacity": 0}); tl.fromTo("#p5-in", {"opacity": 0}, {"opacity": 1, "duration": 0.22, "ease": "power1.out", "immediateRender": false}, 7.8);
+  gsap.set("#p5-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p5-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "opacity": 1, "duration": 0.5, "ease": "back.out(2)", "immediateRender": false}, 7.8);
+  gsap.set("#p5-tag", {"x": -24, "opacity": 0}); tl.fromTo("#p5-tag", {"x": -24, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.35, "ease": "power3.out", "immediateRender": false}, 7.84);
+  gsap.set("#p5-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p5-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 7.86);
+  gsap.set("#p5-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p5-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 7.9);
+  gsap.set("#p5-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p5-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 7.94);
+  gsap.set("#p5-ch3", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p5-ch3", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 7.98);
+  tl.fromTo("#p5-in", {"y": 0, "opacity": 1}, {"y": -26, "opacity": 0, "duration": 0.22, "ease": "power2.in", "immediateRender": false}, 8.96);
+  gsap.set("#p6-in", {"opacity": 0}); tl.fromTo("#p6-in", {"opacity": 0}, {"opacity": 1, "duration": 0.22, "ease": "power1.out", "immediateRender": false}, 9.2);
+  gsap.set("#p6-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p6-ill", {"scale": 0.6, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "opacity": 1, "duration": 0.5, "ease": "back.out(2)", "immediateRender": false}, 9.2);
+  gsap.set("#p6-tag", {"x": -24, "opacity": 0}); tl.fromTo("#p6-tag", {"x": -24, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.35, "ease": "power3.out", "immediateRender": false}, 9.24);
+  gsap.set("#p6-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p6-ch0", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 9.26);
+  gsap.set("#p6-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p6-ch1", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 9.3);
+  gsap.set("#p6-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p6-ch2", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 9.34);
+  gsap.set("#p6-ch3", {"y": 46, "opacity": 0, "filter": "blur(10px)"}); tl.fromTo("#p6-ch3", {"y": 46, "opacity": 0, "filter": "blur(10px)"}, {"y": 0, "opacity": 1, "filter": "blur(0px)", "duration": 0.45, "ease": "power3.out", "immediateRender": false}, 9.38);
+  tl.fromTo("#p6-in", {"y": 0, "opacity": 1}, {"y": -26, "opacity": 0, "duration": 0.3, "ease": "power2.in", "immediateRender": false}, 10.88);
+  gsap.set("#p0-t0", {"y": 0, "scale": 1, "transformOrigin": "50% 100%"}); tl.fromTo("#p0-t0", {"y": 0, "scale": 1, "transformOrigin": "50% 100%"}, {"y": -16, "scale": 1.12, "duration": 0.2, "ease": "power2.out", "yoyo": true, "repeat": 1, "immediateRender": false}, 0.4);
+  gsap.set("#p0-t1", {"y": 0, "scale": 1, "transformOrigin": "50% 100%"}); tl.fromTo("#p0-t1", {"y": 0, "scale": 1, "transformOrigin": "50% 100%"}, {"y": -16, "scale": 1.12, "duration": 0.2, "ease": "power2.out", "yoyo": true, "repeat": 1, "immediateRender": false}, 0.87);
+  gsap.set("#p0-t2", {"y": 0, "scale": 1, "transformOrigin": "50% 100%"}); tl.fromTo("#p0-t2", {"y": 0, "scale": 1, "transformOrigin": "50% 100%"}, {"y": -16, "scale": 1.12, "duration": 0.2, "ease": "power2.out", "yoyo": true, "repeat": 1, "immediateRender": false}, 1.24);
+  gsap.set("#p0-s0", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p0-s0", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.4, "ease": "back.out(2.4)", "immediateRender": false}, 1.56);
+  gsap.set("#p0-s1", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p0-s1", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.4, "ease": "back.out(2.4)", "immediateRender": false}, 1.7);
+  gsap.set("#p0-s2", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p0-s2", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.4, "ease": "back.out(2.4)", "immediateRender": false}, 1.86);
+  gsap.set("#p1-spots", {"scale": 0.0, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p1-spots", {"scale": 0.0, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "opacity": 1, "duration": 0.4, "ease": "back.out(2)", "immediateRender": false}, 2.24);
+  gsap.set("#p1-cloud", {"x": 40, "opacity": 0}); tl.fromTo("#p1-cloud", {"x": 40, "opacity": 0}, {"x": 0, "opacity": 0.9, "duration": 0.8, "ease": "power2.out", "immediateRender": false}, 2.4);
+  gsap.set("#p2-fill", {"scaleX": 0, "transformOrigin": "0% 50%"}); tl.fromTo("#p2-fill", {"scaleX": 0, "transformOrigin": "0% 50%"}, {"scaleX": 0.5, "duration": 0.8, "ease": "power2.out", "immediateRender": false}, 3.6);
+  gsap.set("#p2-mid", {"attr": {"stroke-dasharray": 1, "stroke-dashoffset": 1}}); tl.fromTo("#p2-mid", {"attr": {"stroke-dasharray": 1, "stroke-dashoffset": 1}}, {"attr": {"stroke-dashoffset": 0}, "duration": 0.3, "ease": "power2.inOut", "immediateRender": false}, 4.4);
+  gsap.set("#p2-half", {"scale": 0.0, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p2-half", {"scale": 0.0, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "opacity": 1, "duration": 0.35, "ease": "back.out(2)", "immediateRender": false}, 4.56);
+  gsap.set("#p3-a", {"x": -80, "opacity": 0}); tl.fromTo("#p3-a", {"x": -80, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.45, "ease": "back.out(1.6)", "immediateRender": false}, 5.04);
+  gsap.set("#p3-plus", {"scale": 0.0, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p3-plus", {"scale": 0.0, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "opacity": 1, "duration": 0.3, "ease": "back.out(2)", "immediateRender": false}, 5.3);
+  gsap.set("#p3-ok", {"scale": 0.0, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p3-ok", {"scale": 0.0, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "opacity": 1, "duration": 0.4, "ease": "back.out(2)", "immediateRender": false}, 5.62);
+  gsap.set("#p4-d0", {"y": 0, "opacity": 1}); tl.fromTo("#p4-d0", {"y": 0, "opacity": 1}, {"y": 100, "opacity": 0, "duration": 0.7, "ease": "power2.in", "immediateRender": false}, 6.8);
+  gsap.set("#p4-d1", {"y": 0, "opacity": 1}); tl.fromTo("#p4-d1", {"y": 0, "opacity": 1}, {"y": 100, "opacity": 0, "duration": 0.7, "ease": "power2.in", "immediateRender": false}, 6.9);
+  gsap.set("#p4-d2", {"y": 0, "opacity": 1}); tl.fromTo("#p4-d2", {"y": 0, "opacity": 1}, {"y": 100, "opacity": 0, "duration": 0.7, "ease": "power2.in", "immediateRender": false}, 7.0);
+  gsap.set("#p4-d3", {"y": 0, "opacity": 1}); tl.fromTo("#p4-d3", {"y": 0, "opacity": 1}, {"y": 100, "opacity": 0, "duration": 0.7, "ease": "power2.in", "immediateRender": false}, 7.1);
+  gsap.set("#p4-d4", {"y": 0, "opacity": 1}); tl.fromTo("#p4-d4", {"y": 0, "opacity": 1}, {"y": 100, "opacity": 0, "duration": 0.7, "ease": "power2.in", "immediateRender": false}, 7.2);
+  gsap.set("#p4-d5", {"y": 0, "opacity": 1}); tl.fromTo("#p4-d5", {"y": 0, "opacity": 1}, {"y": 100, "opacity": 0, "duration": 0.7, "ease": "power2.in", "immediateRender": false}, 7.3);
+  gsap.set("#p5-l", {"rotation": 0, "svgOrigin": "92 150"}); tl.fromTo("#p5-l", {"rotation": 0, "svgOrigin": "92 150"}, {"rotation": -360, "duration": 1.2, "ease": "power1.inOut", "immediateRender": false}, 8.3);
+  gsap.set("#p5-r", {"rotation": 0, "svgOrigin": "188 150"}); tl.fromTo("#p5-r", {"rotation": 0, "svgOrigin": "188 150"}, {"rotation": 360, "duration": 1.2, "ease": "power1.inOut", "immediateRender": false}, 8.3);
+  gsap.set("#p5-t", {"scale": 0.0, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p5-t", {"scale": 0.0, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "opacity": 1, "duration": 0.4, "ease": "back.out(2)", "immediateRender": false}, 8.0);
+  gsap.set("#p6-rays", {"rotation": 0, "scale": 0.7, "opacity": 0, "svgOrigin": "140 140"}); tl.fromTo("#p6-rays", {"rotation": 0, "scale": 0.7, "opacity": 0, "svgOrigin": "140 140"}, {"rotation": 30, "scale": 1, "opacity": 1, "duration": 1.6, "ease": "power2.out", "immediateRender": false}, 9.4);
+  gsap.set("#p6-glow", {"scale": 0.8, "opacity": 0.3, "transformOrigin": "50% 50%"}); tl.fromTo("#p6-glow", {"scale": 0.8, "opacity": 0.3, "transformOrigin": "50% 50%"}, {"scale": 1.12, "opacity": 0.95, "duration": 0.9, "ease": "sine.out", "immediateRender": false}, 10.6);
+  gsap.set("#p6-s0", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p6-s0", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.4, "ease": "back.out(2.4)", "immediateRender": false}, 10.6);
+  gsap.set("#p6-s1", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p6-s1", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.4, "ease": "back.out(2.4)", "immediateRender": false}, 10.8);
+  gsap.set("#p6-s2", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#p6-s2", {"scale": 0, "rotation": -40, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.4, "ease": "back.out(2.4)", "immediateRender": false}, 10.95);
+  gsap.set("#cp0-in", {"opacity": 1}); tl.fromTo("#cp0-in", {"opacity": 1}, {"opacity": 0, "duration": 0.14, "immediateRender": false}, 1.89);
+  gsap.set("#cp1-in", {"opacity": 0}); tl.fromTo("#cp1-in", {"opacity": 0}, {"opacity": 1, "duration": 0.18, "ease": "power1.out", "immediateRender": false}, 2.07);
+  tl.fromTo("#cp1-in", {"opacity": 1}, {"opacity": 0, "duration": 0.14, "immediateRender": false}, 3.2);
+  gsap.set("#cp2-in", {"opacity": 0}); tl.fromTo("#cp2-in", {"opacity": 0}, {"opacity": 1, "duration": 0.18, "ease": "power1.out", "immediateRender": false}, 3.38);
+  tl.fromTo("#cp2-in", {"opacity": 1}, {"opacity": 0, "duration": 0.14, "immediateRender": false}, 4.73);
+  gsap.set("#cp3-in", {"opacity": 0}); tl.fromTo("#cp3-in", {"opacity": 0}, {"opacity": 1, "duration": 0.18, "ease": "power1.out", "immediateRender": false}, 4.91);
+  tl.fromTo("#cp3-in", {"opacity": 1}, {"opacity": 0, "duration": 0.14, "immediateRender": false}, 6.18);
+  gsap.set("#cp4-in", {"opacity": 0}); tl.fromTo("#cp4-in", {"opacity": 0}, {"opacity": 1, "duration": 0.18, "ease": "power1.out", "immediateRender": false}, 6.36);
+  tl.fromTo("#cp4-in", {"opacity": 1}, {"opacity": 0, "duration": 0.14, "immediateRender": false}, 7.62);
+  gsap.set("#cp5-in", {"opacity": 0}); tl.fromTo("#cp5-in", {"opacity": 0}, {"opacity": 1, "duration": 0.18, "ease": "power1.out", "immediateRender": false}, 7.8);
+  tl.fromTo("#cp5-in", {"opacity": 1}, {"opacity": 0, "duration": 0.14, "immediateRender": false}, 9.02);
+  gsap.set("#cp6-in", {"opacity": 0}); tl.fromTo("#cp6-in", {"opacity": 0}, {"opacity": 1, "duration": 0.18, "ease": "power1.out", "immediateRender": false}, 9.2);
+  tl.fromTo("#cp6-in", {"opacity": 1}, {"opacity": 0, "duration": 0.14, "immediateRender": false}, 11.04);
+  gsap.set("#push", {"scale": 1.0, "transformOrigin": "50% 32%"}); tl.fromTo("#push", {"scale": 1.0, "transformOrigin": "50% 32%"}, {"scale": 1.025, "duration": 14.8, "ease": "none", "immediateRender": false}, 0);
+  gsap.set("#bk0", {"x": 0, "y": 0}); tl.fromTo("#bk0", {"x": 0, "y": 0}, {"x": 60, "y": -40, "duration": 14.8, "ease": "sine.inOut", "immediateRender": false}, 0);
+  gsap.set("#bk1", {"x": 0, "y": 0}); tl.fromTo("#bk1", {"x": 0, "y": 0}, {"x": -50, "y": 30, "duration": 14.8, "ease": "sine.inOut", "immediateRender": false}, 0);
+  gsap.set("#bk2", {"x": 0, "y": 0}); tl.fromTo("#bk2", {"x": 0, "y": 0}, {"x": 40, "y": 50, "duration": 14.8, "ease": "sine.inOut", "immediateRender": false}, 0);
+  gsap.set("#bk3", {"x": 0, "y": 0}); tl.fromTo("#bk3", {"x": 0, "y": 0}, {"x": -30, "y": -60, "duration": 14.8, "ease": "sine.inOut", "immediateRender": false}, 0);
+  gsap.set("#sp0", {"scale": 0.4, "rotation": 0, "opacity": 0.3, "transformOrigin": "50% 50%"}); tl.fromTo("#sp0", {"scale": 0.4, "rotation": 0, "opacity": 0.3, "transformOrigin": "50% 50%"}, {"scale": 1, "rotation": 90, "opacity": 1, "duration": 2.2, "ease": "sine.inOut", "yoyo": true, "repeat": 2, "immediateRender": false}, 0.6);
+  gsap.set("#sp1", {"scale": 0.4, "rotation": 0, "opacity": 0.3, "transformOrigin": "50% 50%"}); tl.fromTo("#sp1", {"scale": 0.4, "rotation": 0, "opacity": 0.3, "transformOrigin": "50% 50%"}, {"scale": 1, "rotation": 90, "opacity": 1, "duration": 2.2, "ease": "sine.inOut", "yoyo": true, "repeat": 2, "immediateRender": false}, 1.3);
+  gsap.set("#sp2", {"scale": 0.4, "rotation": 0, "opacity": 0.3, "transformOrigin": "50% 50%"}); tl.fromTo("#sp2", {"scale": 0.4, "rotation": 0, "opacity": 0.3, "transformOrigin": "50% 50%"}, {"scale": 1, "rotation": 90, "opacity": 1, "duration": 2.2, "ease": "sine.inOut", "yoyo": true, "repeat": 2, "immediateRender": false}, 2.0);
+  gsap.set("#ec0", {"y": 30, "opacity": 0}); tl.fromTo("#ec0", {"y": 30, "opacity": 0}, {"y": 0, "opacity": 1, "duration": 0.45, "ease": "back.out(1.6)", "immediateRender": false}, 11.25);
+  gsap.set("#ecp0", {"y": 30, "opacity": 0}); tl.fromTo("#ecp0", {"y": 30, "opacity": 0}, {"y": 0, "opacity": 1, "duration": 0.45, "ease": "back.out(1.6)", "immediateRender": false}, 11.33);
+  gsap.set("#ec1", {"y": 30, "opacity": 0}); tl.fromTo("#ec1", {"y": 30, "opacity": 0}, {"y": 0, "opacity": 1, "duration": 0.45, "ease": "back.out(1.6)", "immediateRender": false}, 11.41);
+  gsap.set("#ecp1", {"y": 30, "opacity": 0}); tl.fromTo("#ecp1", {"y": 30, "opacity": 0}, {"y": 0, "opacity": 1, "duration": 0.45, "ease": "back.out(1.6)", "immediateRender": false}, 11.49);
+  gsap.set("#ec2", {"y": 30, "opacity": 0}); tl.fromTo("#ec2", {"y": 30, "opacity": 0}, {"y": 0, "opacity": 1, "duration": 0.45, "ease": "back.out(1.6)", "immediateRender": false}, 11.57);
+  gsap.set("#end-line", {"y": 20, "opacity": 0}); tl.fromTo("#end-line", {"y": 20, "opacity": 0}, {"y": 0, "opacity": 1, "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 11.65);
+  gsap.set("#end-en", {"opacity": 0}); tl.fromTo("#end-en", {"opacity": 0}, {"opacity": 1, "duration": 0.4, "immediateRender": false}, 11.85);
+  gsap.set("#pl0", {"scale": 0.7, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#pl0", {"scale": 0.7, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "opacity": 1, "duration": 0.45, "ease": "back.out(2)", "immediateRender": false}, 12.1);
+  gsap.set("#pl1", {"scale": 0.7, "opacity": 0, "transformOrigin": "50% 50%"}); tl.fromTo("#pl1", {"scale": 0.7, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "opacity": 1, "duration": 0.45, "ease": "back.out(2)", "immediateRender": false}, 12.25);
+  gsap.set("#cta-en", {"opacity": 0}); tl.fromTo("#cta-en", {"opacity": 0}, {"opacity": 1, "duration": 0.4, "immediateRender": false}, 12.45);
+  tl.fromTo("#pl1", {"scale": 1}, {"scale": 1.07, "duration": 0.35, "ease": "sine.inOut", "yoyo": true, "repeat": 3, "immediateRender": false}, 13.0);
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

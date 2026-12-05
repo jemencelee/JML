@@ -1,6 +1,10 @@
 """Original soft piano + pad bed, 13.48 s. 4 bars of 2.42 s (C - Am - F - G), the end card (9.68 s) lands on Cadd9."""
-import numpy as np, wave, pathlib
-SR = 44100; TOTAL = 13.48; BAR = 2.42; EIGHTH = BAR / 8
+import numpy as np, wave, pathlib, sys
+# usage: music.py [total_s bar_s out.wav]  (4 bars, then the end-card bloom)
+SR = 44100
+TOTAL = float(sys.argv[1]) if len(sys.argv) > 1 else 13.48
+BAR = float(sys.argv[2]) if len(sys.argv) > 2 else 2.42
+EIGHTH = BAR / 8
 here = pathlib.Path(__file__).parent
 out = np.zeros((int(SR * (TOTAL + 0.1)), 2))
 def hz(m): return 440 * 2 ** ((m - 69) / 12)
@@ -44,6 +48,7 @@ for d, g in ((0.031, .35), (0.047, .3), (0.071, .25), (0.113, .2), (0.167, .14),
 out = out[:int(SR * TOTAL)]
 fade = int(SR * 1.2); out[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 2
 out /= np.abs(out).max() * 1.12
-with wave.open(str(here / "work/bgm.wav"), "wb") as w:
+dst = sys.argv[3] if len(sys.argv) > 3 else str(here / "work/bgm.wav")
+with wave.open(dst, "wb") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((out * 32767).astype("<i2").tobytes())
