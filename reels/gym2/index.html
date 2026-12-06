@@ -1,0 +1,71 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>健身日常 2 · 夜练</title>
+<style>
+@font-face{font-family:"BrandSerif";src:url(assets/fonts/NotoSerifSC-VF.ttf);font-weight:200 900}
+@font-face{font-family:"BrandSans";src:url(assets/fonts/NotoSansSC-VF.ttf);font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#14120A}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"BrandSans";color:#FBF3E8;background:#14120A}
+#clip{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+#topfade{position:absolute;left:0;top:0;width:1080px;height:680px;
+  background:linear-gradient(to bottom,rgba(20,18,10,1) 0%,rgba(20,18,10,.92) 62%,rgba(20,18,10,0) 100%)}
+#botfade{position:absolute;left:0;top:1630px;width:1080px;height:290px;
+  background:linear-gradient(to bottom,rgba(20,18,10,0),rgba(20,18,10,.95) 45%)}
+#frame{position:absolute;inset:30px;border:1.5px solid rgba(226,184,119,.45);border-radius:8px}
+.gold{background-image:linear-gradient(100deg,#B98642 0%,#E2B877 30%,#FFF2D2 48%,#E2B877 66%,#B98642 100%);
+  background-size:260% 100%;background-position:0% 0%;-webkit-background-clip:text;background-clip:text;color:transparent}
+#head{position:absolute;left:120px;top:250px;width:780px}
+#headin{transform-origin:0 0}
+#kick{display:flex;align-items:center;gap:16px;font-size:34px;font-weight:700;letter-spacing:8px;color:#E2B877}
+#kick b{display:inline-block;width:48px;height:3px;background:#E2B877}
+.hero{font-family:"BrandSerif";font-weight:900;font-size:110px;line-height:1.16;letter-spacing:4px;white-space:nowrap}
+#follow-row{position:absolute;left:600px;top:432px;display:flex;align-items:center;gap:22px}
+#follow{padding:14px 34px;border-radius:40px;background:linear-gradient(90deg,#E9C285,#D3A867);color:#1E1A0E;font-size:36px;font-weight:800;
+  box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#brand{position:absolute;left:0;top:1690px;width:1080px;text-align:center}
+#brand .rule{width:520px;height:2px;margin:0 auto 22px;
+  background:linear-gradient(90deg,rgba(226,184,119,0),rgba(226,184,119,.9) 20%,rgba(226,184,119,.9) 80%,rgba(226,184,119,0))}
+#brand .name{font-family:"BrandSerif";font-weight:800;font-size:46px;letter-spacing:8px;color:#FBF3E8}
+#brand .en{margin-top:8px;font-size:28px;font-weight:600;letter-spacing:10px;color:#E2B877}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="33.2">
+  <video id="clip" class="clip" src="assets/clip.mp4" data-start="0" data-duration="33.2" data-media-start="0"
+    data-track-index="0" data-has-audio="true" playsinline></video>
+
+  <div id="deco" class="clip" data-start="0" data-duration="33.2" data-track-index="1"
+    data-layout-allow-overlap style="position:absolute;inset:0">
+    <div id="topfade"></div><div id="botfade"></div><div id="frame"></div>
+    <div id="brand"><div class="rule"></div><div class="name">青春逆龄～龄姐姐</div><div class="en">AGE · GRACEFULLY</div></div>
+  </div>
+
+  <div id="head" class="clip" data-start="0" data-duration="33.2" data-track-index="2">
+    <div id="headin">
+      <div id="kick"><b></b>龄姐姐的健身日常</div>
+      <div class="hero gold" id="h1">什么时候开始</div>
+      <div class="hero gold" id="h2">都来得及</div>
+    </div>
+  </div>
+
+  <div id="end" class="clip" data-start="28.8" data-duration="4.4" data-track-index="3" style="position:absolute;inset:0">
+    <div id="follow-row"><div id="follow">关注我，一起逆龄</div></div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({paused: true});
+  const ft = (sel, a, b, t) => tl.fromTo(sel, a, Object.assign({immediateRender: false}, b), t);
+
+  // 标题：第 0 帧就在画面上（当封面）
+  ft("#h1", {backgroundPosition: "100% 0%"}, {backgroundPosition: "0% 0%", duration: 1.8, ease: "sine.inOut"}, 0.1);
+  ft("#h2", {backgroundPosition: "100% 0%"}, {backgroundPosition: "0% 0%", duration: 1.8, ease: "sine.inOut"}, 0.35);
+  ft("#kick b", {scaleX: 0, transformOrigin: "0 50%"}, {scaleX: 1, duration: 0.6, ease: "power3.out"}, 0.2);
+  ft("#follow", {scale: 0.7, opacity: 0}, {scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.8)"}, 28.9);
+  ft("#follow", {scale: 1}, {scale: 1.06, duration: 0.35, ease: "sine.inOut"}, 30.2);
+  ft("#follow", {scale: 1.06}, {scale: 1, duration: 0.35, ease: "sine.inOut"}, 30.55);
+  ft("#brand .rule", {scaleX: 0}, {scaleX: 1, duration: 0.8, ease: "power3.out"}, 0.3);
+
+  window.__timelines["main"] = tl;
+</script>
+</body></html>
