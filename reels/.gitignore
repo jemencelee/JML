@@ -18,3 +18,4 @@ speech-value/build/*.jpg
 speech-value/build/chk/
 speech-value/build/*.png
 speech-value/build/ocr/
+gaowei/build/*.jpg

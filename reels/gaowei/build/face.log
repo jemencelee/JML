@@ -1,0 +1,2 @@
+[ WARN:0@16.066] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+face in 659/661 samples; top 106-1248, bottom 1170-1667 -> build/face.json
