@@ -105,6 +105,7 @@ def render(i,s,mask,bb,v):
     clean=cv2.inpaint(img,em,5,cv2.INPAINT_TELEA)
     clean=cv2.GaussianBlur(clean,(3,3),0)*(em[...,None]>0)+clean*(em[...,None]==0)
     h=int(round(y1-y0))
+    vl=np.hypot(*v); v=(v[0]*min(1,4/vl),v[1]*min(1,4/vl)) if vl>4 else v  # keep legible
     a=glyph(s['new'],h,col,v)
     gh,gw=a.shape
     cx=(x0+x1)/2; cy=(y0+y1)/2
