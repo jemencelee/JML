@@ -10,7 +10,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 # 每天的「今天的小练习」，一句话
 PRACTICE = {1: "对自己说一句<br>「我值得变得更好」", 2: "写下一件<br>「我靠自己做到的事」",
             3: "擦好保养品，对镜子笑一下<br>写下今天最想完成的一件事", 4: "读几页书<br>抄下一句喜欢的话",
-            5: "睡前写下 3 件小事", 6: "说话前，先停一秒", 7: "留言「完成」<br>让我看见你"}
+            5: "睡前写下 3 件小事", 6: "说话前，先停一秒", 7: "选一个最想保持的习惯<br>继续温柔地养下去"}
 PHOTO = {1: ("侧身微笑.jpg", "50% 0%"), 2: ("手放胸口.jpg", "50% 0%"), 3: ("近照-手托颈.jpg", "50% 0%"),
          4: ("站姿-黑旗袍.jpg", "62% 0%"), 5: ("坐姿-低头.jpg", "50% 0%"), 6: ("近照-双手衣领.jpg", "50% 0%"),
          7: ("站姿-黑旗袍.jpg", "50% 0%")}
@@ -59,7 +59,7 @@ def page(n):
 <div class="top"><div class="brand">优雅 7 天挑战 · 第 {n} 天</div><div class="dots">{dots}</div></div>
 <div class="txt"><div class="kicker">今天的你</div><div class="hero">打卡了吗？</div>
 <div class="card">{icon(DAY_ICON[n], 96)}<div><div class="lab">今天的小练习｜{html.escape(d['name'])}</div><p>{PRACTICE[n]}</p></div></div>
-<div class="cta">做到了，到专页第 {n} 天的帖子<br>留言「打卡」🤍</div>
+<div class="cta">{"坚持到最后的你，到专页第 7 天的帖子<br>留言「完成」🤍" if n == 7 else f"做到了，到专页第 {n} 天的帖子<br>留言「打卡」🤍"}</div>
 <div class="foot">{foot}</div><div class="sig">青春逆龄～龄姐姐</div></div>
 </body></html>"""
 
