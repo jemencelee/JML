@@ -6,4 +6,3 @@ L=~/.claude/skills/ghost-editor/library; F=~/.claude/skills/effects/fonts
 mkdir -p assets/fonts
 i=0; for p in "$@"; do i=$((i+1)); cp "$p" assets/p$i.jpg; done
 cp $F/NotoSerifSC-VF.ttf $F/NotoSansSC-VF.ttf assets/fonts/
-cp $L/music/happy-times.mp3 assets/music.mp3

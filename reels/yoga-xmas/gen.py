@@ -69,8 +69,6 @@ def build():
     ft("#follow", {"scale": 1}, {"scale": 1.06, "duration": 0.35, "ease": "sine.inOut"}, t_end + 1.4)
     ft("#follow", {"scale": 1.06}, {"scale": 1, "duration": 0.35, "ease": "sine.inOut"}, t_end + 1.75)
 
-    bed = {"version": 1, "lanes": [{"target": "volume", "points": [
-        {"t": 0, "v": 0.85}, {"t": TOTAL - 1.6, "v": 0.85}, {"t": TOTAL, "v": 0}]}]}
 
     doc = f"""<!doctype html>
 <html><head><meta charset="utf-8"><title>瑜伽姐妹的圣诞节</title>
@@ -114,7 +112,6 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:#0C1712}}
   <div id="end" class="clip lay" data-start="{CUTS[-1]}" data-duration="{round(TOTAL - CUTS[-1], 2)}" data-track-index="4">
     <div id="endrow"><div id="follow">关注我，一起变美</div><div id="sig">青春逆龄～龄姐姐</div></div>
   </div>
-  <audio id="bed" src="assets/music.mp3" data-start="0" data-duration="{TOTAL}" data-media-start="0" data-track-index="10" data-automation='{json.dumps(bed)}'></audio>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
 <script>
