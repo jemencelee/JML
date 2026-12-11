@@ -51,6 +51,8 @@ if __name__=='__main__':
         g=np.zeros(img.shape[:2],np.uint8); bgd=np.zeros((1,65)); fgd=np.zeros((1,65))
         cv2.grabCut(orig,g,(int(95+dx+218-(tr[i][0]-r0[0])*0),int(540+dy),140,560),bgd,fgd,4,cv2.GC_INIT_WITH_RECT)
         pump=np.where((g==1)|(g==3),1,0).astype(np.uint8)
+        cdx=int(round(tr[i][0]-r0[0])); cdy=int(round(tr[i][1]-r0[1]))
+        pump[555+cdy:1180+cdy, 98+cdx:234+cdx]=1   # whole pump bottle + its reflection
         pump=cv2.dilate(pump,np.ones((5,5),np.uint8),iterations=2)
         hole=(pump>0)&(A<0.98)
         base=cv2.inpaint(img,hole.astype(np.uint8),7,cv2.INPAINT_TELEA).astype(np.float32)
