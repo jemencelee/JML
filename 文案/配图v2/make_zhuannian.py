@@ -6,7 +6,9 @@ from playwright.sync_api import sync_playwright
 from icons import icon
 from make_images import CSS, PHOTOS, HERE
 
-photo = sys.argv[1] if len(sys.argv) > 1 else "白西装.jpg"
+photo = sys.argv[1] if len(sys.argv) > 1 else "站姿-黑旗袍.jpg"
+pos = sys.argv[2] if len(sys.argv) > 2 else "50% 4%"
+zoom = sys.argv[3] if len(sys.argv) > 3 else "1.25"
 img = (PHOTOS / photo).as_uri()
 cards = "".join(f'<div class="card">{icon(ic, 84)}<p style="font-size:31px">{t}</p></div>' for ic, t in [
     ("compass", "把视角拉高<br>问题就变小"), ("spark", "念头一转<br>路就出来了")])
@@ -18,7 +20,7 @@ EXTRA = """
   border-left:5px solid #E2B877;padding-left:22px}
 """
 HTML = f"""<!doctype html><html><head><meta charset=utf-8><style>{CSS}{EXTRA}</style></head><body>
-<div class="ph"><img src="{img}" style="object-position:50% 0%"></div>
+<div class="ph"><img src="{img}" style="object-position:{pos};transform-origin:{pos};transform:scale({zoom})"></div>
 <div class="shade"></div><div class="frame"></div>
 <div class="tag">龄姐姐 · 成长小语<i></i></div>
 <div class="txt"><div class="kicker">从高维看世界</div><div class="hero s">转念就是出路</div>
