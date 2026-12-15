@@ -15,7 +15,11 @@ META = {
  "9":  ("9 号 · 保湿修护霜", "你最常干的是哪里？", "9号-万用霜"),
  "12": ("12 号 · 焕采青春露", "你是只沾指尖，还是倒满手心？", "12号-焕采青春露"),
 }
-TOTAL = 12.0
+# 结尾照片（文案/照片/里的文件名, object-position）
+PHOTO = {"2": ("近照-双手衣领.jpg", "50% 20%"), "5": ("白西装.jpg", "50% 10%"),
+         "9": ("近照-手托颈.jpg", "50% 20%"), "12": ("手放胸口.jpg", "50% 12%")}
+CARD_T = 11.7          # 结尾照片出现
+TOTAL = 14.5
 LINE_T = [1.0, 2.7, 4.4, 6.1]
 ASK_T = 8.0
 
@@ -29,6 +33,8 @@ def build(n):
     for sub in ("fonts", "sfx"):
         if not (d / "assets" / sub).exists(): shutil.copytree(src / "assets" / sub, d / "assets" / sub)
     shutil.copy(HERE.parent / "6b-full/assets/music.mp3", d / "assets/music.mp3")
+    pf, ppos = PHOTO[n]
+    shutil.copy(CART.parent / "照片" / pf, d / "assets/photo.jpg")
 
     txt = "".join(f'<div class="ln" id="l{i}">{a}<b id="h{i}">{b}</b></div>' for i, (a, b) in enumerate(lines))
     svg = f'''<svg viewBox="0 0 1080 700" width="1080" height="700" overflow="visible">
@@ -62,10 +68,15 @@ def build(n):
     A("#glow", {"scale": 1.08, "transformOrigin": "50% 50%", "duration": 1.5, "ease": "sine.inOut", "yoyo": True, "repeat": 5}, 1.2)
     T("#ask", {"opacity": 0, "scale": .6, "transformOrigin": "50% 50%"}, {"opacity": 1, "scale": 1, "duration": .55, "ease": "back.out(2)"}, ASK_T)
     A("#ask", {"scale": 1.05, "duration": .6, "ease": "sine.inOut", "yoyo": True, "repeat": 4}, ASK_T + .7)
-    A("#all", {"opacity": 0, "duration": .5, "ease": "power1.in"}, TOTAL - .5)
+    A("#all", {"opacity": 0, "duration": .5, "ease": "power1.in"}, CARD_T - .2)
+    T("#card", {"opacity": 0}, {"opacity": 1, "duration": .6, "ease": "power1.out"}, CARD_T)
+    T("#card img", {"scale": 1.1, "transformOrigin": "50% 30%"}, {"scale": 1, "duration": TOTAL - CARD_T, "ease": "none"}, CARD_T)
+    T("#c-tag", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0, "duration": .5, "ease": "power3.out"}, CARD_T + .5)
+    T("#c-txt", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0, "duration": .5, "ease": "power3.out"}, CARD_T + .8)
 
     sfx = [("pop-1.wav", .4, .219, .14)] + [("pop-1.wav", t + .2, .219, .16) for t in LINE_T] + \
-          [("whoosh-1.wav", LINE_T[0] + .45, .9, .10), ("whoosh-1.wav", LINE_T[2] + .45, .9, .10), ("ding-1.wav", ASK_T, .885, .18)]
+          [("whoosh-1.wav", LINE_T[0] + .45, .9, .10), ("whoosh-1.wav", LINE_T[2] + .45, .9, .10), ("ding-1.wav", ASK_T, .885, .18),
+           ("whoosh-1.wav", CARD_T - .1, .9, .12), ("ding-1.wav", CARD_T + .8, .885, .14)]
     aud = "".join(f'<audio id="sfx{i}" src="assets/sfx/{f}" data-start="{s:.2f}" data-duration="{du}" data-track-index="{14 + i % 3}" data-volume="{v}"></audio>\n'
                   for i, (f, s, du, v) in enumerate(sfx))
     bed = {"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0, "v": 0}, {"t": .4, "v": .55}, {"t": TOTAL - 1.2, "v": .55}, {"t": TOTAL, "v": 0}]}]}
@@ -92,6 +103,14 @@ def build(n):
   .art {{ position: absolute; left: 0; top: 860px; }}
   #ask {{ position: absolute; left: 140px; right: 140px; top: 835px; padding: 22px 0; border-radius: 60px; text-align: center;
     background: linear-gradient(90deg, {PINK}, #FFB8CC); color: #2a0f18; font-size: 44px; font-weight: 900; line-height: 1.35; box-shadow: 0 14px 40px rgba(0,0,0,.6); }}
+  #card {{ position: absolute; inset: 0; background: #0d0d0d; }}
+  #card .ph {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1420px; overflow: hidden; }}
+  #card img {{ width: 100%; height: 100%; object-fit: cover; object-position: {ppos}; }}
+  #card .fade {{ position: absolute; left: 0; right: 0; top: 900px; height: 520px; background: linear-gradient(180deg, rgba(13,13,13,0), #0d0d0d 92%); }}
+  #c-tag {{ position: absolute; top: 1150px; left: 0; right: 0; text-align: center; }}
+  #c-tag span {{ display: inline-block; padding: 14px 46px; border-radius: 60px; background: linear-gradient(90deg, #F5C96A, #E2A94B); color: #2a1a05; font-size: 50px; font-weight: 900; letter-spacing: 2px; }}
+  #c-txt {{ position: absolute; top: 1270px; left: 0; right: 0; text-align: center; font-size: 46px; font-weight: 800; line-height: 1.5; }}
+  #c-txt b {{ color: {PINK}; }}
   .sig {{ position: absolute; left: 0; right: 0; top: 1590px; text-align: center; color: #999; font-size: 30px; font-weight: 600; }}
 </style>
 </head>
@@ -102,6 +121,12 @@ def build(n):
   <div class="t">{txt}</div>
   <div class="art">{svg}</div>
   <div id="ask">{ask}<br>留言告诉我 👇</div>
+  <div class="sig">青春逆龄～龄姐姐</div>
+</div>
+<div id="card" class="clip" data-start="{CARD_T - .1:.2f}" data-duration="{TOTAL - CARD_T + .1:.2f}" data-track-index="2">
+  <div class="ph"><img src="assets/photo.jpg"></div><div class="fade"></div>
+  <div id="c-tag"><span>{title}</span></div>
+  <div id="c-txt">龄姐姐的保养好物 🤍<br><b>留言「{n}号」</b>，我教你怎么用 👇</div>
   <div class="sig">青春逆龄～龄姐姐</div>
 </div>
 <audio id="bed" src="assets/music.mp3" data-start="0" data-duration="{TOTAL}" data-media-start="0" data-track-index="11" data-automation='{json.dumps(bed)}'></audio>

@@ -20,12 +20,20 @@
   .art { position: absolute; left: 0; top: 860px; }
   #ask { position: absolute; left: 140px; right: 140px; top: 835px; padding: 22px 0; border-radius: 60px; text-align: center;
     background: linear-gradient(90deg, #FF8FB1, #FFB8CC); color: #2a0f18; font-size: 44px; font-weight: 900; line-height: 1.35; box-shadow: 0 14px 40px rgba(0,0,0,.6); }
+  #card { position: absolute; inset: 0; background: #0d0d0d; }
+  #card .ph { position: absolute; left: 0; top: 0; width: 1080px; height: 1420px; overflow: hidden; }
+  #card img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+  #card .fade { position: absolute; left: 0; right: 0; top: 900px; height: 520px; background: linear-gradient(180deg, rgba(13,13,13,0), #0d0d0d 92%); }
+  #c-tag { position: absolute; top: 1150px; left: 0; right: 0; text-align: center; }
+  #c-tag span { display: inline-block; padding: 14px 46px; border-radius: 60px; background: linear-gradient(90deg, #F5C96A, #E2A94B); color: #2a1a05; font-size: 50px; font-weight: 900; letter-spacing: 2px; }
+  #c-txt { position: absolute; top: 1270px; left: 0; right: 0; text-align: center; font-size: 46px; font-weight: 800; line-height: 1.5; }
+  #c-txt b { color: #FF8FB1; }
   .sig { position: absolute; left: 0; right: 0; top: 1590px; text-align: center; color: #999; font-size: 30px; font-weight: 600; }
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="12.0" data-fps="30">
-<div id="all" class="clip" data-start="0" data-duration="12.0" data-track-index="1">
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="14.5" data-fps="30">
+<div id="all" class="clip" data-start="0" data-duration="14.5" data-track-index="1">
   <div id="tag"><span>12 号 · 焕采青春露</span></div>
   <div class="t"><div class="ln" id="l0">别只沾指尖，<b id="h0">量要够</b></div><div class="ln" id="l1">倒在手心<b id="h1">推一推</b></div><div class="ln" id="l2">嘴唇干裂<b id="h2">也能擦</b></div><div class="ln" id="l3">后面的保养<b id="h3">吸收更快</b></div></div>
   <div class="art"><svg viewBox="0 0 1080 700" width="1080" height="700" overflow="visible">
@@ -43,7 +51,13 @@
   <div id="ask">你是只沾指尖，还是倒满手心？<br>留言告诉我 👇</div>
   <div class="sig">青春逆龄～龄姐姐</div>
 </div>
-<audio id="bed" src="assets/music.mp3" data-start="0" data-duration="12.0" data-media-start="0" data-track-index="11" data-automation='{"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0, "v": 0}, {"t": 0.4, "v": 0.55}, {"t": 10.8, "v": 0.55}, {"t": 12.0, "v": 0}]}]}'></audio>
+<div id="card" class="clip" data-start="11.60" data-duration="2.90" data-track-index="2">
+  <div class="ph"><img src="assets/photo.jpg"></div><div class="fade"></div>
+  <div id="c-tag"><span>12 号 · 焕采青春露</span></div>
+  <div id="c-txt">龄姐姐的保养好物 🤍<br><b>留言「12号」</b>，我教你怎么用 👇</div>
+  <div class="sig">青春逆龄～龄姐姐</div>
+</div>
+<audio id="bed" src="assets/music.mp3" data-start="0" data-duration="14.5" data-media-start="0" data-track-index="11" data-automation='{"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0, "v": 0}, {"t": 0.4, "v": 0.55}, {"t": 13.3, "v": 0.55}, {"t": 14.5, "v": 0}]}]}'></audio>
 <audio id="sfx0" src="assets/sfx/pop-1.wav" data-start="0.40" data-duration="0.219" data-track-index="14" data-volume="0.14"></audio>
 <audio id="sfx1" src="assets/sfx/pop-1.wav" data-start="1.20" data-duration="0.219" data-track-index="15" data-volume="0.16"></audio>
 <audio id="sfx2" src="assets/sfx/pop-1.wav" data-start="2.90" data-duration="0.219" data-track-index="16" data-volume="0.16"></audio>
@@ -52,6 +66,8 @@
 <audio id="sfx5" src="assets/sfx/whoosh-1.wav" data-start="1.45" data-duration="0.9" data-track-index="16" data-volume="0.1"></audio>
 <audio id="sfx6" src="assets/sfx/whoosh-1.wav" data-start="4.85" data-duration="0.9" data-track-index="14" data-volume="0.1"></audio>
 <audio id="sfx7" src="assets/sfx/ding-1.wav" data-start="8.00" data-duration="0.885" data-track-index="15" data-volume="0.18"></audio>
+<audio id="sfx8" src="assets/sfx/whoosh-1.wav" data-start="11.60" data-duration="0.9" data-track-index="16" data-volume="0.12"></audio>
+<audio id="sfx9" src="assets/sfx/ding-1.wav" data-start="12.50" data-duration="0.885" data-track-index="14" data-volume="0.14"></audio>
 </div>
 <script>
   window.__timelines = window.__timelines || {};
@@ -80,6 +96,10 @@
   gsap.set("#ask", {"opacity": 0, "scale": 0.6, "transformOrigin": "50% 50%"}); tl.fromTo("#ask", {"opacity": 0, "scale": 0.6, "transformOrigin": "50% 50%"}, {"opacity": 1, "scale": 1, "duration": 0.55, "ease": "back.out(2)", "immediateRender": false}, 8.0);
   tl.to("#ask", {"scale": 1.05, "duration": 0.6, "ease": "sine.inOut", "yoyo": true, "repeat": 4, "immediateRender": false}, 8.7);
   tl.to("#all", {"opacity": 0, "duration": 0.5, "ease": "power1.in", "immediateRender": false}, 11.5);
+  gsap.set("#card", {"opacity": 0}); tl.fromTo("#card", {"opacity": 0}, {"opacity": 1, "duration": 0.6, "ease": "power1.out", "immediateRender": false}, 11.7);
+  gsap.set("#card img", {"scale": 1.1, "transformOrigin": "50% 30%"}); tl.fromTo("#card img", {"scale": 1.1, "transformOrigin": "50% 30%"}, {"scale": 1, "duration": 2.8000000000000007, "ease": "none", "immediateRender": false}, 11.7);
+  gsap.set("#c-tag", {"opacity": 0, "y": 30}); tl.fromTo("#c-tag", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0, "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 12.2);
+  gsap.set("#c-txt", {"opacity": 0, "y": 30}); tl.fromTo("#c-txt", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0, "duration": 0.5, "ease": "power3.out", "immediateRender": false}, 12.5);
   window.__timelines["main"] = tl;
 </script>
 </body>
