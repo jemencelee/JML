@@ -19,12 +19,16 @@ META = {
 PHOTO = {"2": ("近照-双手衣领.jpg", "50% 20%"), "5": ("白西装.jpg", "50% 10%"),
          "9": ("近照-手托颈.jpg", "50% 20%"), "12": ("手放胸口.jpg", "50% 12%")}
 CARD_T = 11.7          # 结尾照片出现
-TOTAL = 14.5
+STILL = {"2"}          # 照片之后再接回卡通图的产品
+STILL_T = 14.4         # 卡通图出现
+END = {False: 14.5, True: 17.0}
 LINE_T = [1.0, 2.7, 4.4, 6.1]
 ASK_T = 8.0
 
 def build(n):
     title, ask, name = META[n]
+    still = n in STILL
+    TOTAL = END[still]
     lines = [s for s in SETS if s[2].startswith(name)][0][0]
     C, Lp, Rp = PARTS[n]
     d = HERE / f"n{n}"; (d / "assets").mkdir(parents=True, exist_ok=True); (d / "finals").mkdir(exist_ok=True)
@@ -35,6 +39,7 @@ def build(n):
     shutil.copy(HERE.parent / "6b-full/assets/music.mp3", d / "assets/music.mp3")
     pf, ppos = PHOTO[n]
     shutil.copy(CART.parent / "照片" / pf, d / "assets/photo.jpg")
+    if still: shutil.copy(CART / f"{name}.jpg", d / "assets/still.jpg")
 
     txt = "".join(f'<div class="ln" id="l{i}">{a}<b id="h{i}">{b}</b></div>' for i, (a, b) in enumerate(lines))
     svg = f'''<svg viewBox="0 0 1080 700" width="1080" height="700" overflow="visible">
@@ -73,10 +78,14 @@ def build(n):
     T("#card img", {"scale": 1.1, "transformOrigin": "50% 30%"}, {"scale": 1, "duration": TOTAL - CARD_T, "ease": "none"}, CARD_T)
     T("#c-tag", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0, "duration": .5, "ease": "power3.out"}, CARD_T + .5)
     T("#c-txt", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0, "duration": .5, "ease": "power3.out"}, CARD_T + .8)
+    if still:
+        T("#still", {"opacity": 0}, {"opacity": 1, "duration": .5, "ease": "power1.out"}, STILL_T)
+        T("#still img", {"scale": .94, "transformOrigin": "50% 50%"}, {"scale": 1, "duration": .6, "ease": "back.out(1.6)"}, STILL_T)
 
     sfx = [("pop-1.wav", .4, .219, .14)] + [("pop-1.wav", t + .2, .219, .16) for t in LINE_T] + \
           [("whoosh-1.wav", LINE_T[0] + .45, .9, .10), ("whoosh-1.wav", LINE_T[2] + .45, .9, .10), ("ding-1.wav", ASK_T, .885, .18),
-           ("whoosh-1.wav", CARD_T - .1, .9, .12), ("ding-1.wav", CARD_T + .8, .885, .14)]
+           ("whoosh-1.wav", CARD_T - .1, .9, .12), ("ding-1.wav", CARD_T + .8, .885, .14)] + \
+          ([("pop-1.wav", STILL_T, .219, .16)] if still else [])
     aud = "".join(f'<audio id="sfx{i}" src="assets/sfx/{f}" data-start="{s:.2f}" data-duration="{du}" data-track-index="{14 + i % 3}" data-volume="{v}"></audio>\n'
                   for i, (f, s, du, v) in enumerate(sfx))
     bed = {"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0, "v": 0}, {"t": .4, "v": .55}, {"t": TOTAL - 1.2, "v": .55}, {"t": TOTAL, "v": 0}]}]}
@@ -111,6 +120,8 @@ def build(n):
   #c-tag span {{ display: inline-block; padding: 14px 46px; border-radius: 60px; background: linear-gradient(90deg, #F5C96A, #E2A94B); color: #2a1a05; font-size: 50px; font-weight: 900; letter-spacing: 2px; }}
   #c-txt {{ position: absolute; top: 1270px; left: 0; right: 0; text-align: center; font-size: 46px; font-weight: 800; line-height: 1.5; }}
   #c-txt b {{ color: {PINK}; }}
+  #still {{ position: absolute; inset: 0; background: #0d0d0d; }}
+  #still img {{ position: absolute; left: 0; top: 285px; width: 1080px; height: 1350px; }}
   .sig {{ position: absolute; left: 0; right: 0; top: 1590px; text-align: center; color: #999; font-size: 30px; font-weight: 600; }}
 </style>
 </head>
@@ -129,6 +140,7 @@ def build(n):
   <div id="c-txt">龄姐姐的保养好物 🤍<br><b>留言「{n}号」</b>，我教你怎么用 👇</div>
   <div class="sig">青春逆龄～龄姐姐</div>
 </div>
+{f'<div id="still" class="clip" data-start="{STILL_T - .1:.2f}" data-duration="{TOTAL - STILL_T + .1:.2f}" data-track-index="3"><img src="assets/still.jpg"></div>' if still else ""}
 <audio id="bed" src="assets/music.mp3" data-start="0" data-duration="{TOTAL}" data-media-start="0" data-track-index="11" data-automation='{json.dumps(bed)}'></audio>
 {aud}</div>
 <script>
