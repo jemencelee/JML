@@ -52,23 +52,23 @@ R9 = f'''<g>{label(870, 420, "哪里干", 54, "#fff")}{label(870, 490, "就擦�
 <path d="M800 520 q70 30 140 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></g>'''
 art9 = C9 + L9 + R9
 
-# ---- 12 号：量要够，倒在手心推开，嘴唇也能擦
+# ---- 12 号：量要够，直接倒在脸上推开，嘴唇也能擦
 C12 = body() + f'''
-<path d="M480 440 Q430 470 470 500" {L} fill="none"/><path d="M600 440 Q640 470 610 500" {L} fill="none"/>
-<path d="M470 500 Q540 540 610 500 Q600 470 540 478 Q480 470 470 500 Z" {W} {S}/>
-<ellipse cx="540" cy="500" rx="46" ry="12" fill="{GOLD}" opacity=".9"/>
+<path d="M480 440 Q440 480 470 520" {L} fill="none"/><path d="M600 440 Q710 430 724 262" {L} fill="none"/>
 {head(540, 320)}
-<g transform="rotate(-140 690 300)">{bottle(650, 240, "12", w=80, h=170)}</g>
-<path d="M626 392 q-40 40 -66 100" stroke="{GOLD}" stroke-width="10" stroke-linecap="round" fill="none"/>'''
+<ellipse cx="588" cy="352" rx="22" ry="14" fill="{GOLD}" opacity=".95"/>
+<g transform="translate(14 -62) rotate(-140 690 300)">{bottle(650, 240, "12", w=80, h=170)}</g>
+<circle cx="724" cy="256" r="17" {W} {S}/>
+<path d="M642 318 q-30 8 -46 26" stroke="{GOLD}" stroke-width="10" stroke-linecap="round" fill="none"/>'''
 L12 = f'''<g>{label(190, 360, "只沾指尖", 46, "#fff")}<path d="M140 400 l100 100 M240 400 l-100 100" stroke="{PINK}" stroke-width="14" stroke-linecap="round"/>{label(190, 580, "量不够 ✗", 40)}</g>'''
-R12 = f'''<g>{label(890, 360, "倒满手心", 46, "#fff")}<path d="M840 450 l34 34 l70 -80" stroke="{GOLD}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/>{label(890, 580, "推一推 ✓", 40)}</g>'''
+R12 = f'''<g>{label(890, 360, "倒在脸上", 46, "#fff")}<path d="M840 450 l34 34 l70 -80" stroke="{GOLD}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/>{label(890, 580, "推一推 ✓", 40)}</g>'''
 art12 = C12 + L12 + R12
 
 SETS = [
  ([("化妆棉倒上", "2 号"), ("顺着纹理", "擦一擦"), ("晒完太阳，", "冰一冰湿敷"), ("肌肤回到", "平衡清爽")], art2, "2号-平衡柔肤露.jpg"),
  ([("一开始只要", "两颗珍珠"), ("点点点，", "往上勾"), ("不用推干净，", "像敷面膜"), ("让它", "自然渗透")], art5, "5号-均衡调理霜.jpg"),
  ([("眼皮、脸颊、", "嘴唇"), ("哪里干", "就擦哪里"), ("清爽得像", "擦精华液"), ("一支", "万用保湿霜")], art9, "9号-万用霜.jpg"),
- ([("别只沾指尖，", "量要够"), ("倒在手心", "推一推"), ("嘴唇干裂", "也能擦"), ("后面的保养", "吸收更快")], art12, "12号-焕采青春露.jpg"),
+ ([("别只沾指尖，", "量要够"), ("直接倒在脸上", "推一推"), ("嘴唇干裂", "也能擦"), ("后面的保养", "吸收更快")], art12, "12号-焕采青春露.jpg"),
 ]
 PARTS = {"2": (C2, L2, R2), "5": (C5, L5, R5), "9": (C9, L9, R9), "12": (C12, L12, R12)}
 if __name__ == "__main__":
