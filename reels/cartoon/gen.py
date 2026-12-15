@@ -1,8 +1,8 @@
-"""2、5、9、12 号卡通短视频（1080x1920，12 秒）。
+"""2、5、9、12 号卡通短视频（1080x1920，带卡通配音，长度跟着配音走）。
 用法：python3 gen.py 2   → 写出 n2/index.html；再到 n2/ 里渲染：
   node ~/.claude/skills/hyperframes/scripts/plugin-cli.mjs render --quality delivery --skill=hyperframes -o finals/<名>.mp4
 卡通画来自 文案/卡通梗图/make_set2.py 的 PARTS（中间人物、左道具、右道具）。"""
-import sys, json, shutil, pathlib
+import sys, json, shutil, pathlib, subprocess, os, hashlib
 HERE = pathlib.Path(__file__).resolve().parent
 CART = HERE.parent.parent / "文案/卡通梗图"
 sys.path.insert(0, str(CART))
@@ -18,17 +18,25 @@ META = {
 # 结尾照片（文案/照片/里的文件名, object-position）
 PHOTO = {"2": ("近照-双手衣领.jpg", "50% 20%"), "5": ("白西装.jpg", "50% 10%"),
          "9": ("近照-手托颈.jpg", "50% 20%"), "12": ("手放胸口.jpg", "50% 12%")}
-CARD_T = 11.7          # 结尾照片出现
 STILL = {"2"}          # 照片之后再接回卡通图的产品
-STILL_T = 14.4         # 卡通图出现
-END = {False: 14.5, True: 17.0}
-LINE_T = [1.0, 2.7, 4.4, 6.1]
-ASK_T = 8.0
+VOICE = "zh-CN-XiaoyiNeural"   # 卡通配音（微软 Edge 语音，卡通、活泼的女声）
+RATE = "+8%"
+
+def tts(text, out):
+    """用 edge-tts 生成配音（同样的文字不重做），回传秒数。"""
+    out = pathlib.Path(out); tag = out.with_suffix(".txt")
+    key = f"{VOICE}|{RATE}|{text}"
+    if not (out.exists() and tag.exists() and tag.read_text(encoding="utf-8") == key):
+        env = dict(os.environ, SSL_CERT_FILE=os.environ.get("SSL_CERT_FILE", "/root/.ccr/ca-bundle.crt"))
+        cmd = ["edge-tts", "--voice", VOICE, f"--rate={RATE}", "--text", text, "--write-media", str(out)]
+        if os.environ.get("HTTPS_PROXY"): cmd[1:1] = ["--proxy", os.environ["HTTPS_PROXY"]]
+        subprocess.run(cmd, check=True, env=env, capture_output=True)
+        tag.write_text(key, encoding="utf-8")
+    return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(out)]))
 
 def build(n):
     title, ask, name = META[n]
     still = n in STILL
-    TOTAL = END[still]
     lines = [s for s in SETS if s[2].startswith(name)][0][0]
     C, Lp, Rp = PARTS[n]
     d = HERE / f"n{n}"; (d / "assets").mkdir(parents=True, exist_ok=True); (d / "finals").mkdir(exist_ok=True)
@@ -40,6 +48,23 @@ def build(n):
     pf, ppos = PHOTO[n]
     shutil.copy(CART.parent / "照片" / pf, d / "assets/photo.jpg")
     if still: shutil.copy(CART / f"{name}.jpg", d / "assets/still.jpg")
+
+    # ---- 配音：每行一段，再加提问和结尾；画面跟着声音走
+    vd = d / "assets/voice"; vd.mkdir(exist_ok=True)
+    # 配音里的「龄」写成同音的「玲」，语音才不会念错（画面上还是「龄」）
+    say = [(a + b).replace(" ", "") for a, b in lines] + [ask + "留言告诉我！", f"玲姐姐的保养好物，留言{n}号，我教你怎么用！"]
+    vdur = [tts(t, vd / f"v{i}.mp3") for i, t in enumerate(say)]
+    LINE_T, t = [], 1.0
+    for du in vdur[:4]:
+        LINE_T.append(round(t, 2)); t += max(du, 1.2) + .25
+    ASK_T = round(t + .2, 2)
+    CARD_T = round(ASK_T + vdur[4] + .7, 2)
+    CARD_V = round(CARD_T + .7, 2)
+    STILL_T = round(CARD_V + vdur[5] + .8, 2)
+    TOTAL = round(STILL_T + 2.4 if still else CARD_V + vdur[5] + 1.4, 2)
+    vstart = LINE_T + [ASK_T + .1, CARD_V]
+    voice = "".join(f'<audio id="vo{i}" src="assets/voice/v{i}.mp3" data-start="{st:.2f}" data-duration="{du:.3f}" data-track-index="{20 + i % 2}" data-volume="1"></audio>\n'
+                    for i, (st, du) in enumerate(zip(vstart, vdur)))
 
     txt = "".join(f'<div class="ln" id="l{i}">{a}<b id="h{i}">{b}</b></div>' for i, (a, b) in enumerate(lines))
     svg = f'''<svg viewBox="0 0 1080 700" width="1080" height="700" overflow="visible">
@@ -68,11 +93,11 @@ def build(n):
     T("#pL", {"opacity": 0, "x": -260}, {"opacity": 1, "x": 0, "duration": .6, "ease": "back.out(1.4)"}, LINE_T[0] + .5)
     T("#pR", {"opacity": 0, "x": 260}, {"opacity": 1, "x": 0, "duration": .6, "ease": "back.out(1.4)"}, LINE_T[2] + .5)
     # 道具轻轻浮动
-    A("#pL", {"y": -12, "duration": 1.2, "ease": "sine.inOut", "yoyo": True, "repeat": 6}, LINE_T[0] + 1.1)
-    A("#pR", {"y": -12, "duration": 1.2, "ease": "sine.inOut", "yoyo": True, "repeat": 4}, LINE_T[2] + 1.1)
-    A("#glow", {"scale": 1.08, "transformOrigin": "50% 50%", "duration": 1.5, "ease": "sine.inOut", "yoyo": True, "repeat": 5}, 1.2)
+    A("#pL", {"y": -12, "duration": 1.2, "ease": "sine.inOut", "yoyo": True, "repeat": 14}, LINE_T[0] + 1.1)
+    A("#pR", {"y": -12, "duration": 1.2, "ease": "sine.inOut", "yoyo": True, "repeat": 10}, LINE_T[2] + 1.1)
+    A("#glow", {"scale": 1.08, "transformOrigin": "50% 50%", "duration": 1.5, "ease": "sine.inOut", "yoyo": True, "repeat": 12}, 1.2)
     T("#ask", {"opacity": 0, "scale": .6, "transformOrigin": "50% 50%"}, {"opacity": 1, "scale": 1, "duration": .55, "ease": "back.out(2)"}, ASK_T)
-    A("#ask", {"scale": 1.05, "duration": .6, "ease": "sine.inOut", "yoyo": True, "repeat": 4}, ASK_T + .7)
+    A("#ask", {"scale": 1.05, "duration": .6, "ease": "sine.inOut", "yoyo": True, "repeat": 3}, ASK_T + .7)
     A("#all", {"opacity": 0, "duration": .5, "ease": "power1.in"}, CARD_T - .2)
     T("#card", {"opacity": 0}, {"opacity": 1, "duration": .6, "ease": "power1.out"}, CARD_T)
     T("#card img", {"scale": 1.1, "transformOrigin": "50% 30%"}, {"scale": 1, "duration": TOTAL - CARD_T, "ease": "none"}, CARD_T)
@@ -88,7 +113,7 @@ def build(n):
           ([("pop-1.wav", STILL_T, .219, .16)] if still else [])
     aud = "".join(f'<audio id="sfx{i}" src="assets/sfx/{f}" data-start="{s:.2f}" data-duration="{du}" data-track-index="{14 + i % 3}" data-volume="{v}"></audio>\n'
                   for i, (f, s, du, v) in enumerate(sfx))
-    bed = {"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0, "v": 0}, {"t": .4, "v": .55}, {"t": TOTAL - 1.2, "v": .55}, {"t": TOTAL, "v": 0}]}]}
+    bed = {"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0, "v": 0}, {"t": .4, "v": .22}, {"t": TOTAL - 1.2, "v": .22}, {"t": TOTAL, "v": 0}]}]}
 
     html = f'''<!doctype html>
 <html lang="zh">
@@ -142,7 +167,7 @@ def build(n):
 </div>
 {f'<div id="still" class="clip" data-start="{STILL_T - .1:.2f}" data-duration="{TOTAL - STILL_T + .1:.2f}" data-track-index="3"><img src="assets/still.jpg"></div>' if still else ""}
 <audio id="bed" src="assets/music.mp3" data-start="0" data-duration="{TOTAL}" data-media-start="0" data-track-index="11" data-automation='{json.dumps(bed)}'></audio>
-{aud}</div>
+{aud}{voice}</div>
 <script>
   window.__timelines = window.__timelines || {{}};
   const tl = gsap.timeline({{ paused: true }});
