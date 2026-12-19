@@ -1,5 +1,5 @@
 """免费体验券（深蓝金色，跟名片同一风格，不放产品）。
-输出（单面，2480x1170，可印 210x99mm）：体验券.jpg（照片小、朦）、体验券-清晰照片.jpg（照片大、清楚）。BACK 是旧的背面版本，现在不输出。
+输出（单面，2480x1170，可印 210x99mm）：体验券.jpg（照片小、朦）、体验券-清晰照片.jpg（照片大、清楚）、体验券-对比照.jpg（使用前后对比）。BACK 是旧的背面版本，现在不输出。
 用法：python3 make_voucher_navy.py
 """
 import pathlib
@@ -33,13 +33,36 @@ body{{width:{W}px;height:{H}px;overflow:hidden;background:#120B4E}}
 .gar{{font-family:Gara,'Noto Serif CJK SC',serif}}
 """
 
-def front(PHOTO_CSS, MID_L, MID_W):
+PORTRAIT = f"""<div class="photo"><img src="{A}/photo_navy.jpg"></div>
+<svg class="arc" viewBox="0 0 520 585"><path d="M-20 360 C120 470 260 560 430 600" fill="none" stroke="#E8C58A" stroke-width="1.6" opacity=".8"/></svg>"""
+
+# before / after pair (real customer photos, laid out as given; no retouching)
+BA_CSS = """.photo{display:none}
+.ba{position:absolute;left:36px;top:72px;display:flex;gap:12px}
+.ba figure{position:relative;width:240px;height:310px;border-radius:14px;overflow:hidden;border:1.5px solid rgba(232,197,138,.75);
+  box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.ba img{width:100%;height:100%;object-fit:cover;display:block}
+.ba figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 0 9px;text-align:center;
+  background:linear-gradient(0deg,rgba(14,9,64,.92),rgba(14,9,64,0));color:#E8C58A;font-family:Gara;font-size:15px;letter-spacing:4px}
+.ba figcaption b{display:block;font-family:'Noto Serif CJK SC',serif;font-size:21px;letter-spacing:4px;color:#FBE7BE;font-weight:700}
+.bahead{position:absolute;left:36px;top:400px;width:492px;text-align:center;font-family:'Noto Serif CJK SC',serif;font-size:20px;
+  letter-spacing:5px;color:#E8C58A}
+.note{position:absolute;left:36px;top:434px;width:492px;text-align:center;font-size:13px;letter-spacing:2px;color:rgba(207,200,242,.7)}"""
+BA = f"""<div class="ba"><figure><img src="{A}/ba_before.jpg"><figcaption><b>使用前</b>BEFORE</figcaption></figure>
+<figure><img src="{A}/ba_after.jpg"><figcaption><b>使用后</b>AFTER</figcaption></figure></div>
+<div class="bahead">— 淡斑 · 淡细纹 —</div>
+<div class="note">* 效果因人而异</div>"""
+
+
+def front(PHOTO_CSS, MID_L, MID_W, LEFT=None, TITLE_PX=82):
+    if LEFT is None:
+        LEFT = PORTRAIT
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}
 {PHOTO_CSS}
 .arc{{position:absolute;left:0;top:0;width:520px;height:585px}}
 .mid{{position:absolute;left:{MID_L}px;width:{MID_W}px;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}}
 .en{{font-family:Gara;font-size:19px;letter-spacing:7px;color:#E8C58A}}
-.title{{font-family:'Noto Serif CJK SC',serif;font-weight:900;font-size:82px;letter-spacing:8px;line-height:1.15;margin-top:6px;
+.title{{font-family:'Noto Serif CJK SC',serif;font-weight:900;font-size:{TITLE_PX}px;letter-spacing:8px;line-height:1.15;margin-top:6px;
   background:linear-gradient(180deg,#FBE7BE 0%,#E8C58A 50%,#C79A55 100%);-webkit-background-clip:text;color:transparent}}
 .sub{{font-size:25px;letter-spacing:6px;margin-top:8px;color:#F3EEFF}}
 .sub b{{color:#E8C58A;font-weight:400}}
@@ -66,8 +89,7 @@ def front(PHOTO_CSS, MID_L, MID_W):
 .no{{position:absolute;right:20px;top:16px;font-family:Gara;font-size:14px;letter-spacing:2px;color:rgba(232,197,138,.8)}}
 </style></head><body><div class="card">
 {WAVES}
-<div class="photo"><img src="{A}/photo_navy.jpg"></div>
-<svg class="arc" viewBox="0 0 520 585"><path d="M-20 360 C120 470 260 560 430 600" fill="none" stroke="#E8C58A" stroke-width="1.6" opacity=".8"/></svg>
+{LEFT}
 <div class="who">Jemence Lee<b>龄姐姐</b><small>肌肤管理顾问</small></div>
 <div class="mid">
   <div class="en">FREE TRIAL VOUCHER</div>
@@ -157,5 +179,6 @@ if __name__ == "__main__":
         pg = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=2)
         shot(pg, front(PHOTO_SOFT, 390, 600), HERE / "体验券.jpg")            # 照片小、朦
         shot(pg, front(PHOTO_CLEAR, 470, 520), HERE / "体验券-清晰照片.jpg")  # 照片大、清楚
+        shot(pg, front(BA_CSS, 548, 440, BA, 70), HERE / "体验券-对比照.jpg")  # 使用前后对比
         b.close()
     print("ok")

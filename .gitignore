@@ -2,3 +2,7 @@ __pycache__/
 
 # cover frames (from video)
 reels/6b-full/cover/*.jpg
+
+# customer before/after photos: keep out of this public repo
+文案/voucher/assets/ba_*.jpg
+文案/voucher/体验券-对比照.jpg
