@@ -76,7 +76,6 @@ FRONT = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}
   <div class="sub">产品体验 <b>＋</b> 肌肤测试</div>
   <div class="div"><i></i>{LOTUS}<i class="r"></i></div>
   <div class="pills"><div class="pill">淡斑体验</div><div class="pill">淡细纹体验</div></div>
-  <div class="free">免费产品体验 · 免费肌肤测试</div>
 </div>
 <div class="perf"></div><div class="notch t"></div><div class="notch b"></div>
 <div class="no">No. ________</div>
