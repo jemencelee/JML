@@ -8,6 +8,10 @@ from playwright.sync_api import sync_playwright
 HERE = pathlib.Path(__file__).resolve().parent
 A = (HERE / "assets").as_uri()
 PHONE = "+6013-968 3413"
+LOCATION = "Juru Sentral"
+VALID = "30/6/2027"
+PIN = """<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#E8C58A" stroke-width="1.8"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>"""
+CALI = """<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#E8C58A" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>"""
 W, H = 1240, 585
 
 LOTUS = """<svg viewBox="0 0 40 24" width="34" height="20" fill="none" stroke="#E8C58A" stroke-width="1.4" stroke-linejoin="round">
@@ -73,6 +77,9 @@ def front(PHOTO_CSS, MID_L, MID_W, LEFT=None, TITLE_PX=82):
 .pill{{border:1.5px solid #E8C58A;border-radius:40px;padding:10px 26px;font-family:'Noto Serif CJK SC',serif;font-weight:700;
   font-size:30px;letter-spacing:4px;color:#FBE7BE;background:rgba(232,197,138,.07)}}
 .free{{margin-top:16px;font-size:19px;letter-spacing:3px;color:#CFC8F2}}
+.info{{margin-top:22px;display:flex;align-items:center;gap:8px;font-size:18px;letter-spacing:2px;color:#E6E1FA;white-space:nowrap}}
+.info b{{font-family:Gara;font-weight:400;font-size:21px;letter-spacing:1px;color:#F3EEFF}}
+.info i{{font-style:normal;color:rgba(232,197,138,.7);margin:0 10px}}
 .who{{position:absolute;left:30px;bottom:22px;font-family:Gara;font-size:20px;letter-spacing:1px;color:#F3EEFF;z-index:3}}
 .who b{{font-family:'Noto Serif CJK SC',serif;color:#E8C58A;font-weight:700;margin-left:6px}}
 .who small{{display:block;font-family:'Noto Sans CJK SC';font-size:14px;letter-spacing:3px;color:#CFC8F2;margin-top:2px}}
@@ -97,6 +104,7 @@ def front(PHOTO_CSS, MID_L, MID_W, LEFT=None, TITLE_PX=82):
   <div class="sub">产品体验 <b>＋</b> 肌肤测试</div>
   <div class="div"><i></i>{LOTUS}<i class="r"></i></div>
   <div class="pills"><div class="pill">淡斑体验</div><div class="pill">淡细纹体验</div></div>
+  <div class="info">{PIN}地点：<b>{LOCATION}</b><i>|</i>{CALI}有效期至：<b>{VALID}</b></div>
 </div>
 <div class="perf"></div><div class="notch t"></div><div class="notch b"></div>
 <div class="no">No. ________</div>

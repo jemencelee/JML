@@ -3,7 +3,7 @@
 """
 import pathlib
 from playwright.sync_api import sync_playwright
-from make_voucher_navy import A, PHONE, LOTUS, WA
+from make_voucher_navy import A, PHONE, LOTUS, WA, LOCATION, VALID, PIN, CALI
 
 HERE = pathlib.Path(__file__).resolve().parent
 W, H = 1080, 1350
@@ -55,6 +55,10 @@ body{{width:{W}px;height:{H}px;overflow:hidden;font-family:'Noto Sans CJK SC',sa
 .qr{{background:#fff;padding:12px;border-radius:14px;width:250px;height:250px}}
 .qr img{{width:100%;height:100%;display:block}}
 .wa{{font-family:Gara;font-size:20px;letter-spacing:6px;color:#E8C58A}}
+.info{{margin-top:8px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;font-size:27px;letter-spacing:3px;color:#E6E1FA}}
+.info div{{display:flex;align-items:center;gap:12px}}
+.info svg{{width:30px;height:30px}}
+.info b{{font-family:Gara;font-weight:400;font-size:33px;letter-spacing:1px;color:#F3EEFF}}
 </style></head><body>
 {WAVES}
 <div class="photo"><img src="{A}/photo_navy.jpg"></div>
@@ -67,6 +71,7 @@ body{{width:{W}px;height:{H}px;overflow:hidden;font-family:'Noto Sans CJK SC',sa
   <div class="div"><i></i>{LOTUS.replace('width="34" height="20"','width="46" height="27"')}<i class="r"></i></div>
   <div class="pill">淡斑体验</div>
   <div class="pill">淡细纹体验</div>
+  <div class="info"><div>{PIN}地点：<b>{LOCATION}</b></div><div>{CALI}有效期至：<b>{VALID}</b></div></div>
 </div>
 <div class="notch l"></div><div class="notch r"></div><div class="perf"></div>
 <div class="stub">
