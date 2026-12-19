@@ -42,7 +42,7 @@ R4 = f'''<g><circle cx="880" cy="420" r="62" fill="{GOLD}" opacity=".9"/>
 {label(880, 438, "亮", 56, INK)}{label(880, 620, "气色亮亮的", 42)}</g>'''
 art4 = C4 + L4 + R4
 
-# ---- 8 号：复活精华霜，哪里想要饱满一点就擦哪里
+# ---- 8 号：赋活菁华霜，哪里想要饱满一点就擦哪里
 def jar(x, y, num, w=150, h=100):
     return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="22" fill="#8a5a3c" stroke="{INK}" stroke-width="6"/>'
             f'<rect x="{x-8}" y="{y-40}" width="{w+16}" height="44" rx="12" fill="#2a2a2a" stroke="{INK}" stroke-width="6"/>'
@@ -54,7 +54,7 @@ C8 = body() + f'''
 <path d="M620 300 q14 -10 28 0 M626 286 q10 -8 20 0" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>'''
 L8 = f'''{jar(122, 400, "8")}
 <path d="M150 330 l10 -24 M197 320 v-28 M244 330 l-10 -24" stroke="{GOLD}" stroke-width="6" stroke-linecap="round"/>
-{label(197, 600, "复活精华霜", 42)}'''
+{label(197, 600, "赋活菁华霜", 42)}'''
 R8 = f'''<g><ellipse cx="830" cy="430" rx="44" ry="20" fill="#777" stroke="#aaa" stroke-width="5"/>
 <path d="M890 430 h40 m-16 -16 l16 16 l-16 16" stroke="{GOLD}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="980" cy="430" r="48" fill="{PINK}" stroke="#fff" stroke-width="5"/><path d="M962 412 q10 -10 22 -6" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
@@ -63,7 +63,7 @@ art8 = C8 + L8 + R8
 
 SETS = [
  ([("想要脸上", "亮一点"), ("擦完 12 号，", "再擦 4 号"), ("里面有", "熊果素"), ("气色看起来", "亮亮的")], art4, "4号-焕白精华.jpg"),
- ([("8 号叫做", "复活精华霜"), ("哪里想要", "饱满一点"), ("就在那里", "擦上 8 号"), ("里面有", "海茴香")], art8, "8号-复活精华霜.jpg"),
+ ([("8 号叫做", "赋活菁华霜"), ("哪里想要", "饱满一点"), ("就在那里", "擦上 8 号"), ("里面有", "海茴香")], art8, "8号-赋活菁华霜.jpg"),
  ([("我们都叫 3 号", "小熨斗"), ("细纹、法令纹", "熨一熨"), ("不只眼周，", "全脸都能擦"), ("朋友都说我", "越来越年轻")], art3, "3号-全效紧致眼霜.jpg"),
 ]
 PARTS = {"3": (C3, L3, R3), "4": (C4, L4, R4), "8": (C8, L8, R8)}
