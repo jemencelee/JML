@@ -3,7 +3,8 @@
 """
 import pathlib
 from playwright.sync_api import sync_playwright
-from make_voucher_navy import A, PHONE, LOTUS, WA, LOCATION, VALID, PIN, CALI
+from make_voucher_navy import A, LOTUS, WA, LOCATION, VALID, PIN, CALI
+PHONE = "+6017-853 8513"  # WhatsApp Business（逆龄姐姐），跟二维码同一个号码
 
 HERE = pathlib.Path(__file__).resolve().parent
 W, H = 1080, 1350
