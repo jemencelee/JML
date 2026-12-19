@@ -1,5 +1,5 @@
 """免费体验券（深蓝金色，跟名片同一风格，不放产品）。
-输出：体验券.jpg（单面，2480x1170，可印 210x99mm）。BACK 是旧的背面版本，现在不输出。
+输出（单面，2480x1170，可印 210x99mm）：体验券.jpg（照片小、朦）、体验券-清晰照片.jpg（照片大、清楚）。BACK 是旧的背面版本，现在不输出。
 用法：python3 make_voucher_navy.py
 """
 import pathlib
@@ -33,12 +33,11 @@ body{{width:{W}px;height:{H}px;overflow:hidden;background:#120B4E}}
 .gar{{font-family:Gara,'Noto Serif CJK SC',serif}}
 """
 
-FRONT = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}
-.photo{{position:absolute;left:0;bottom:0;width:400px;height:540px;overflow:hidden;opacity:.55;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 50%,rgba(0,0,0,0) 95%),linear-gradient(0deg,#000 70%,rgba(0,0,0,0) 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 0%,#000 50%,rgba(0,0,0,0) 95%),linear-gradient(0deg,#000 70%,rgba(0,0,0,0) 100%);mask-composite:intersect}}
-.photo img{{position:absolute;left:-6px;bottom:-30px;width:420px;filter:blur(1.2px) saturate(.85)}}
-.photo:after{{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,11,78,.5) 0%,rgba(18,11,78,0) 30%)}}
+def front(PHOTO_CSS, MID_L, MID_W):
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}
+{PHOTO_CSS}
 .arc{{position:absolute;left:0;top:0;width:520px;height:585px}}
-.mid{{position:absolute;left:390px;width:600px;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}}
+.mid{{position:absolute;left:{MID_L}px;width:{MID_W}px;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}}
 .en{{font-family:Gara;font-size:19px;letter-spacing:7px;color:#E8C58A}}
 .title{{font-family:'Noto Serif CJK SC',serif;font-weight:900;font-size:82px;letter-spacing:8px;line-height:1.15;margin-top:6px;
   background:linear-gradient(180deg,#FBE7BE 0%,#E8C58A 50%,#C79A55 100%);-webkit-background-clip:text;color:transparent}}
@@ -134,6 +133,16 @@ ol li span{{flex:none;width:28px;height:28px;border-radius:50%;border:1.3px soli
 </div></body></html>"""
 
 
+PHOTO_SOFT = """.photo{position:absolute;left:0;bottom:0;width:400px;height:540px;overflow:hidden;opacity:.55;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 50%,rgba(0,0,0,0) 95%),linear-gradient(0deg,#000 70%,rgba(0,0,0,0) 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 0%,#000 50%,rgba(0,0,0,0) 95%),linear-gradient(0deg,#000 70%,rgba(0,0,0,0) 100%);mask-composite:intersect}
+.photo img{position:absolute;left:-6px;bottom:-30px;width:420px;filter:blur(1.2px) saturate(.85)}
+.photo:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,11,78,.5) 0%,rgba(18,11,78,0) 30%)}
+"""
+PHOTO_CLEAR = """.photo{position:absolute;left:0;top:0;bottom:0;width:520px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 62%,rgba(0,0,0,0) 96%);mask-image:linear-gradient(90deg,#000 0%,#000 62%,rgba(0,0,0,0) 96%)}
+.photo img{position:absolute;left:-40px;top:-60px;width:560px}
+.photo:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,11,78,.55) 0%,rgba(18,11,78,0) 30%)}
+"""
+
+
 def shot(pg, html, out):
     f = HERE / "_tmp.html"
     f.write_text(html, encoding="utf-8")
@@ -146,6 +155,7 @@ if __name__ == "__main__":
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=2)
-        shot(pg, FRONT, HERE / "体验券.jpg")
+        shot(pg, front(PHOTO_SOFT, 390, 600), HERE / "体验券.jpg")            # 照片小、朦
+        shot(pg, front(PHOTO_CLEAR, 470, 520), HERE / "体验券-清晰照片.jpg")  # 照片大、清楚
         b.close()
     print("ok")
