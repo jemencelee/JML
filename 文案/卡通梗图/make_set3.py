@@ -22,7 +22,7 @@ R3 = f'''<g><path d="M800 360 q20 -24 40 0 t40 0 t40 0 t40 0" stroke="#fff" stro
 {label(880, 600, "看起来更平顺", 40)}</g>'''
 art3 = C3 + L3 + R3
 
-# ---- 4 号：焕白精华，擦完 12 号再擦 4 号，气色亮亮的
+# ---- 4 号：焕白晶华霜，擦完 12 号再擦 4 号，气色亮亮的
 def dropper(x, y, num, w=80, h=170, rot=0):
     return (f'<g transform="rotate({rot} {x+w/2} {y+h/2})"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="18" fill="#8a5a3c" stroke="{INK}" stroke-width="6"/>'
             f'<rect x="{x+w/2-16}" y="{y-34}" width="32" height="38" rx="6" fill="#c9a27a" stroke="{INK}" stroke-width="5"/>'
@@ -33,7 +33,7 @@ def spark(x, y, r=22, c=GOLD):
 C4 = body() + f'''
 <path d="M480 440 Q440 480 470 520" {L} fill="none"/><path d="M600 440 Q690 430 690 360" {L} fill="none"/>
 {head(540, 320)}
-{dropper(652, 200, "4", w=72, h=150, rot=10)}<circle cx="690" cy="362" r="17" {W} {S}/>
+{tube(655, 205, "4", w=64, h=150, rot=12)}<circle cx="690" cy="362" r="17" {W} {S}/>
 {spark(440, 230)}{spark(640, 180, 16)}{spark(420, 380, 14, "#fff")}{spark(660, 430, 12, "#fff")}'''
 L4 = f'''<g>{label(200, 330, "12 号", 52, "#fff")}<path d="M200 360 v60 m-22 -22 l22 22 l22 -22" stroke="{GOLD}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 {label(200, 490, "4 号", 52, "#fff")}{label(200, 600, "先后顺序", 42)}</g>'''
@@ -62,7 +62,7 @@ R8 = f'''<g><ellipse cx="830" cy="430" rx="44" ry="20" fill="#777" stroke="#aaa"
 art8 = C8 + L8 + R8
 
 SETS = [
- ([("想要脸上", "亮一点"), ("擦完 12 号，", "再擦 4 号"), ("里面有", "熊果素"), ("气色看起来", "亮亮的")], art4, "4号-焕白精华.jpg"),
+ ([("想要脸上", "亮一点"), ("擦完 12 号，", "再擦 4 号"), ("传明酸加上", "熊果素"), ("气色看起来", "亮亮的")], art4, "4号-焕白晶华霜.jpg"),
  ([("8 号叫做", "赋活菁华霜"), ("哪里想要", "饱满一点"), ("就在那里", "擦上 8 号"), ("里面有", "海茴香")], art8, "8号-赋活菁华霜.jpg"),
  ([("我们都叫 3 号", "小熨斗"), ("细纹、法令纹", "熨一熨"), ("不只眼周，", "全脸都能擦"), ("朋友都说我", "越来越年轻")], art3, "3号-全效紧致眼霜.jpg"),
 ]
