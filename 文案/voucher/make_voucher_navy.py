@@ -24,8 +24,8 @@ CSS = f"""
 @font-face{{font-family:Gara;src:url('{A}/EBGaramond-400.woff2');font-weight:400}}
 @font-face{{font-family:Gara;src:url('{A}/EBGaramond-700.woff2');font-weight:700}}
 *{{margin:0;padding:0;box-sizing:border-box}}
-body{{width:{W}px;height:{H}px;overflow:hidden;background:#fff}}
-.card{{position:absolute;inset:0;border-radius:22px;overflow:hidden;color:#F3EEFF;font-family:'Noto Sans CJK SC',sans-serif;
+body{{width:{W}px;height:{H}px;overflow:hidden;background:#120B4E}}
+.card{{position:absolute;inset:0;overflow:hidden;color:#F3EEFF;font-family:'Noto Sans CJK SC',sans-serif;
   background:radial-gradient(ellipse at 70% 20%,#2A2178 0%,#1A1262 45%,#120B4E 100%)}}
 .waves{{position:absolute;inset:0;width:100%;height:100%}}
 .gold{{color:#E8C58A}}
@@ -56,7 +56,7 @@ FRONT = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}
 .who small{{display:block;font-family:'Noto Sans CJK SC';font-size:14px;letter-spacing:3px;color:#CFC8F2;margin-top:2px}}
 .stub{{position:absolute;left:1000px;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}}
 .perf{{position:absolute;left:996px;top:30px;bottom:30px;border-left:2px dashed rgba(232,197,138,.7)}}
-.notch{{position:absolute;left:984px;width:26px;height:26px;border-radius:50%;background:#fff}}
+.notch{{position:absolute;left:984px;width:26px;height:26px;border-radius:50%;background:#0B0733;box-shadow:inset 0 0 0 1.5px rgba(232,197,138,.55)}}
 .notch.t{{top:-13px}} .notch.b{{bottom:-13px}}
 .need{{font-family:'Noto Serif CJK SC',serif;font-weight:900;font-size:40px;letter-spacing:6px;color:#E8C58A}}
 .lim{{font-size:16px;letter-spacing:4px;color:#CFC8F2;margin-top:-6px}}
@@ -150,9 +150,9 @@ if __name__ == "__main__":
         shot(pg, FRONT, HERE / "体验券-正面.jpg")
         shot(pg, BACK, HERE / "体验券-背面.jpg")
         # preview: both sides stacked on white, like the business card mock-up
-        prev = f"""<!doctype html><html><head><meta charset="utf-8"><style>*{{margin:0}}body{{width:1340px;height:1310px;background:#fff;
+        prev = f"""<!doctype html><html><head><meta charset="utf-8"><style>*{{margin:0}}body{{width:1340px;height:1310px;background:radial-gradient(ellipse at 50% 40%,#1E1670 0%,#0E0940 70%,#0A0630 100%);
           display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px}}
-          img{{width:1240px;height:585px;border-radius:22px;box-shadow:0 10px 30px rgba(20,13,87,.25)}}</style></head><body>
+          img{{width:1240px;height:585px;border-radius:18px;box-shadow:0 12px 36px rgba(0,0,0,.45);outline:1px solid rgba(232,197,138,.35)}}</style></head><body>
           <img src="{(HERE/'体验券-正面.jpg').as_uri()}"><img src="{(HERE/'体验券-背面.jpg').as_uri()}"></body></html>"""
         pg2 = b.new_page(viewport={"width": 1340, "height": 1310}, device_scale_factor=1)
         shot(pg2, prev, HERE / "体验券-预览.jpg")
