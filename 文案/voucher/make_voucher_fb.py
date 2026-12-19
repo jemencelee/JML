@@ -80,7 +80,7 @@ body{{width:{W}px;height:{H}px;overflow:hidden;font-family:'Noto Sans CJK SC',sa
     <div class="s">名额有限 · 先约先得</div>
     <div class="ph">{WA}{PHONE}</div>
   </div>
-  <div class="qrw"><div class="qr"><img src="{A}/qr_whatsapp.png"></div><div class="wa">SCAN · WHATSAPP</div></div>
+  <div class="qrw"><div class="qr"><img src="{A}/qr_wa_business.png"></div><div class="wa">SCAN · WHATSAPP</div></div>
 </div>
 </body></html>"""
 
