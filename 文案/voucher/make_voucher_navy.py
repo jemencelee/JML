@@ -1,5 +1,5 @@
 """免费体验券（深蓝金色，跟名片同一风格，不放产品）。
-输出：体验券-正面.jpg / 体验券-背面.jpg（2480x1170，可印 210x99mm），体验券-预览.jpg（正反面一起，方便发给人看）
+输出：体验券.jpg（单面，2480x1170，可印 210x99mm）。BACK 是旧的背面版本，现在不输出。
 用法：python3 make_voucher_navy.py
 """
 import pathlib
@@ -34,11 +34,11 @@ body{{width:{W}px;height:{H}px;overflow:hidden;background:#120B4E}}
 """
 
 FRONT = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}
-.photo{{position:absolute;left:0;top:0;bottom:0;width:520px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 62%,rgba(0,0,0,0) 96%);mask-image:linear-gradient(90deg,#000 0%,#000 62%,rgba(0,0,0,0) 96%)}}
-.photo img{{position:absolute;left:-40px;top:-60px;width:560px}}
-.photo:after{{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,11,78,.55) 0%,rgba(18,11,78,0) 30%)}}
+.photo{{position:absolute;left:0;bottom:0;width:400px;height:540px;overflow:hidden;opacity:.55;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 50%,rgba(0,0,0,0) 95%),linear-gradient(0deg,#000 70%,rgba(0,0,0,0) 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 0%,#000 50%,rgba(0,0,0,0) 95%),linear-gradient(0deg,#000 70%,rgba(0,0,0,0) 100%);mask-composite:intersect}}
+.photo img{{position:absolute;left:-6px;bottom:-30px;width:420px;filter:blur(1.2px) saturate(.85)}}
+.photo:after{{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,11,78,.5) 0%,rgba(18,11,78,0) 30%)}}
 .arc{{position:absolute;left:0;top:0;width:520px;height:585px}}
-.mid{{position:absolute;left:470px;width:520px;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}}
+.mid{{position:absolute;left:390px;width:600px;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}}
 .en{{font-family:Gara;font-size:19px;letter-spacing:7px;color:#E8C58A}}
 .title{{font-family:'Noto Serif CJK SC',serif;font-weight:900;font-size:82px;letter-spacing:8px;line-height:1.15;margin-top:6px;
   background:linear-gradient(180deg,#FBE7BE 0%,#E8C58A 50%,#C79A55 100%);-webkit-background-clip:text;color:transparent}}
@@ -146,14 +146,6 @@ if __name__ == "__main__":
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=2)
-        shot(pg, FRONT, HERE / "体验券-正面.jpg")
-        shot(pg, BACK, HERE / "体验券-背面.jpg")
-        # preview: both sides stacked on white, like the business card mock-up
-        prev = f"""<!doctype html><html><head><meta charset="utf-8"><style>*{{margin:0}}body{{width:1340px;height:1310px;background:radial-gradient(ellipse at 50% 40%,#1E1670 0%,#0E0940 70%,#0A0630 100%);
-          display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px}}
-          img{{width:1240px;height:585px;border-radius:18px;box-shadow:0 12px 36px rgba(0,0,0,.45);outline:1px solid rgba(232,197,138,.35)}}</style></head><body>
-          <img src="{(HERE/'体验券-正面.jpg').as_uri()}"><img src="{(HERE/'体验券-背面.jpg').as_uri()}"></body></html>"""
-        pg2 = b.new_page(viewport={"width": 1340, "height": 1310}, device_scale_factor=1)
-        shot(pg2, prev, HERE / "体验券-预览.jpg")
+        shot(pg, FRONT, HERE / "体验券.jpg")
         b.close()
     print("ok")
