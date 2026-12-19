@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 600">
+  <defs>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBDCC4"/><stop offset="1" stop-color="#F2C6A6"/></linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A3044"/><stop offset="1" stop-color="#1E1826"/></linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2633"/><stop offset="1" stop-color="#16141C"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE7BE"/><stop offset="1" stop-color="#C79A55"/></linearGradient>
+  </defs>
+  <!-- low bun peeking behind -->
+  <ellipse cx="122" cy="318" rx="44" ry="40" fill="url(#hair)"/>
+  <path d="M96 300 q26 -14 52 6" stroke="#4E4260" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- back hair -->
+  <path d="M144 300 C122 180 190 108 260 108 C340 108 392 170 366 296 C356 330 330 350 300 356 L200 356 C170 350 150 330 144 300 Z" fill="url(#hair)"/>
+  <!-- arms (skin) -->
+  <path d="M92 600 C88 540 96 492 128 466 L166 470 C150 520 150 560 156 600 Z" fill="url(#skin)"/>
+  <path d="M408 600 C412 540 404 492 372 466 L334 470 C350 520 350 560 344 600 Z" fill="url(#skin)"/>
+  <!-- neck -->
+  <path d="M220 350 L220 410 Q250 426 280 410 L280 350 Z" fill="#EDBC9C"/>
+  <!-- sleeveless top -->
+  <path d="M128 466 C150 446 196 430 222 414 Q250 426 278 414 C304 430 350 446 372 466
+           C354 510 352 560 358 600 L142 600 C148 560 146 510 128 466 Z" fill="url(#top)"/>
+  <!-- armhole piping -->
+  <path d="M128 466 C150 500 158 548 150 600" stroke="url(#gold)" stroke-width="5" fill="none"/>
+  <path d="M372 466 C350 500 342 548 350 600" stroke="url(#gold)" stroke-width="5" fill="none"/>
+  <!-- qipao diagonal front opening + frog buttons -->
+  <path d="M250 424 C274 446 300 452 322 470" stroke="url(#gold)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <g fill="none" stroke="url(#gold)" stroke-width="3" stroke-linecap="round">
+    <path d="M278 448 q8 -8 16 0 q-8 8 -16 0 M294 448 h10"/>
+    <circle cx="306" cy="448" r="3" fill="#E8C58A"/>
+  </g>
+  <!-- subtle fabric pattern -->
+  <g stroke="#3A3546" stroke-width="2" fill="none" opacity=".8">
+    <path d="M190 520 q14 -18 28 0 q14 18 28 0"/><path d="M262 556 q14 -18 28 0 q14 18 28 0"/><path d="M176 580 q14 -18 28 0"/>
+  </g>
+  <!-- mandarin collar -->
+  <path d="M212 386 Q250 400 288 386 L292 418 Q250 436 208 418 Z" fill="#221E2A"/>
+  <path d="M208 418 Q250 436 292 418" stroke="url(#gold)" stroke-width="4" fill="none"/>
+  <path d="M212 388 Q250 402 288 388" stroke="url(#gold)" stroke-width="2.5" fill="none"/>
+  <!-- hand touching the collar (viewer's right) -->
+  <path d="M356 600 C350 560 342 530 330 500 L356 486 C372 520 384 560 388 600 Z" fill="url(#skin)"/>
+  <path d="M330 506 C312 496 298 478 290 458 C284 446 280 436 284 430 C288 424 296 426 300 432
+           C298 424 300 418 306 418 C312 418 316 424 318 432 C318 424 322 420 328 422 C334 424 336 432 336 442
+           C342 440 348 444 350 452 L356 486 C350 500 340 508 330 506 Z" fill="url(#skin)"/>
+  <g stroke="#DFA382" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M300 434 C304 446 310 456 318 462"/><path d="M318 434 C320 446 324 456 330 462"/><path d="M336 444 C336 452 338 458 342 464"/>
+  </g>
+  <g fill="#F7B9AC"><ellipse cx="287" cy="431" rx="4" ry="3"/><ellipse cx="305" cy="421" rx="4" ry="3"/><ellipse cx="327" cy="424" rx="4" ry="3"/></g>
+  <!-- face -->
+  <path d="M152 262 C152 178 200 150 250 150 C300 150 348 178 348 262 C348 330 304 384 250 384 C196 384 152 330 152 262 Z" fill="url(#skin)"/>
+  <!-- ears + earrings -->
+  <ellipse cx="152" cy="282" rx="14" ry="20" fill="#F2C6A6"/>
+  <ellipse cx="348" cy="282" rx="14" ry="20" fill="#F2C6A6"/>
+  <circle cx="150" cy="310" r="11" fill="#2B3140" stroke="url(#gold)" stroke-width="3"/>
+  <circle cx="350" cy="310" r="11" fill="#2B3140" stroke="url(#gold)" stroke-width="3"/>
+  <circle cx="146" cy="306" r="3" fill="#9FB0D0"/><circle cx="346" cy="306" r="3" fill="#9FB0D0"/>
+  <!-- swept side-part fringe -->
+  <path d="M146 270 C138 190 186 120 262 118 C330 116 368 168 356 250
+           C346 214 326 190 300 176 C268 210 210 228 160 232 C152 244 148 256 146 270 Z" fill="url(#hair)"/>
+  <path d="M300 176 C270 206 214 222 166 228" stroke="#54476A" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M232 132 C270 126 318 140 340 178" stroke="#5A4D72" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
+  <!-- brows -->
+  <path d="M190 248 q22 -12 44 -2" stroke="#3A2E36" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M266 246 q22 -10 44 2" stroke="#3A2E36" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- eyes -->
+  <g>
+    <path d="M192 282 q21 -24 44 -4 q-22 16 -44 4 Z" fill="#fff"/>
+    <ellipse cx="214" cy="280" rx="11.5" ry="13" fill="#2A1E22"/>
+    <circle cx="218" cy="275" r="4.2" fill="#fff"/><circle cx="210" cy="285" r="2" fill="#fff"/>
+    <path d="M190 283 q22 -28 48 -6" stroke="#1E1418" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+    <path d="M236 277 l7 -5" stroke="#1E1418" stroke-width="4" stroke-linecap="round"/>
+    <path d="M264 278 q23 -20 44 4 q-22 12 -44 -4 Z" fill="#fff"/>
+    <ellipse cx="286" cy="280" rx="11.5" ry="13" fill="#2A1E22"/>
+    <circle cx="290" cy="275" r="4.2" fill="#fff"/><circle cx="282" cy="285" r="2" fill="#fff"/>
+    <path d="M262 277 q26 -22 48 6" stroke="#1E1418" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+    <path d="M307 280 l8 -3" stroke="#1E1418" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- blush -->
+  <ellipse cx="192" cy="318" rx="22" ry="12" fill="#F49A96" opacity=".45"/>
+  <ellipse cx="308" cy="318" rx="22" ry="12" fill="#F49A96" opacity=".45"/>
+  <!-- nose -->
+  <path d="M248 300 q-6 14 4 18" stroke="#DCA17F" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- smile -->
+  <path d="M222 334 Q236 330 250 334 Q264 330 278 334 Q264 362 250 362 Q236 362 222 334 Z" fill="#D9675E"/>
+  <path d="M228 337 Q250 344 272 337 Q262 346 250 346 Q238 346 228 337 Z" fill="#fff"/>
+  <path d="M240 356 Q250 359 260 356" stroke="#F2A49A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- sparkle on cheek (glowing skin) -->
+  <path d="M330 222 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 Z" fill="#FFF3D6"/>
+</svg>
