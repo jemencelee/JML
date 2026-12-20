@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>龄姐姐官网</title>
+<meta name="claude:search" content="青春逆龄～龄姐姐的护肤官网：深蓝底配金色的一页式网站，介绍肌肤管理顾问龄姐姐、1号到12号护肤产品、4·5·9 三瓶组合和免费肌肤测试体验券。访客可以按产品上的按钮，用 WhatsApp 询问价格、订购或预约。类似品牌官网、产品目录或网店首页。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#140d57;--bg2:#1c1468;--bg3:#241a7c;--ink:#f4ecdd;--mut:#c9c0e6;--gold:#e8c58a;--gold2:#c79a55;--rose:#f3b9a6;--line:rgba(232,197,138,.35)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Noto Serif SC",serif;line-height:1.15;margin:0}
+h2{font-size:clamp(30px,4.2vw,44px);font-weight:900;color:var(--gold)}
+h3{font-size:21px;font-weight:600}
+p{margin:0}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+.lead{color:var(--mut);max-width:60ch;margin-top:12px}
+.en{font-family:"EB Garamond",serif;font-style:italic;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 24px;border-radius:999px;font-weight:500;text-decoration:none;border:1.5px solid var(--gold);transition:background .2s}
+.btn.solid{background:linear-gradient(180deg,#fbe7be,#d9ad68);color:#1a1240;border:0}
+.btn:hover{background:rgba(232,197,138,.15)}.btn.solid:hover{filter:brightness(1.06)}
+.btn:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(20,13,87,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand img{width:44px}
+.brand b{font-family:"Noto Serif SC",serif;font-size:20px;color:var(--gold)}
+.links{display:flex;gap:22px;font-size:15px}
+.links a{text-decoration:none;color:var(--mut)}.links a:hover{color:var(--gold)}
+nav .btn{min-height:44px;padding:8px 18px;font-size:15px}
+@media(max-width:860px){.links{display:none}}
+
+/* hero */
+.hero{background:radial-gradient(ellipse 80% 90% at 72% 40%,#3a2fa8 0%,#1c1468 55%,#140d57 100%);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:end}
+.hero .txt{padding-bottom:clamp(44px,6vw,88px);align-self:center}
+.who{color:var(--gold);font-size:15px;letter-spacing:.1em}
+.hero h1{font-size:clamp(40px,6.2vw,72px);font-weight:900;margin:14px 0 6px;background:linear-gradient(180deg,#fbe7be,#e8c58a 55%,#c79a55);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .en{font-size:clamp(22px,2.6vw,30px)}
+.hero .lead{font-size:17px;margin-top:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:28px}
+.facts span{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:5px 14px;color:var(--mut)}
+.photo{position:relative;align-self:end}
+.photo img{width:100%;max-height:640px;object-fit:cover;object-position:top;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent);border-radius:240px 240px 0 0}
+.photo::before{content:"";position:absolute;inset:-14px -14px 0;border:1.5px solid var(--line);border-bottom:0;border-radius:260px 260px 0 0}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.photo{max-width:280px;margin-inline:auto;order:-1;margin-top:8px}.hero .txt{padding-bottom:56px}}
+
+/* voucher */
+.voucher{background:var(--bg2)}
+.ticket{display:grid;grid-template-columns:minmax(0,1fr) auto;border:1.5px solid var(--gold);border-radius:22px;background:linear-gradient(135deg,#2a1f86,#1a1262);overflow:hidden;position:relative}
+.ticket .l{padding:clamp(24px,4vw,44px)}
+.ticket .r{padding:clamp(24px,4vw,44px);border-left:2px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;min-width:240px}
+.ticket h2{margin-top:6px}
+.items{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
+.items b{font-family:"Noto Serif SC",serif;font-size:22px;color:var(--gold);border:1.5px solid var(--gold);border-radius:999px;padding:8px 24px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 28px;color:var(--mut)}
+.meta strong{color:var(--ink);font-weight:500}
+.need{font-family:"Noto Serif SC",serif;font-weight:900;font-size:40px;color:var(--gold);line-height:1}
+.qr{background:#fff;padding:10px;border-radius:14px;width:150px}
+.small{font-size:14px;color:var(--mut)}
+@media(max-width:700px){.ticket{grid-template-columns:1fr}.ticket .r{border-left:0;border-top:2px dashed var(--line)}}
+
+/* set 459 */
+.set .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:center}
+.trio{display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,2vw,24px);padding:30px 0 10px;background:radial-gradient(circle at 50% 60%,#3a2fa8,transparent 65%)}
+.trio svg{width:clamp(80px,11vw,120px);filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
+.steps{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.steps i{font-style:normal;font-family:"EB Garamond",serif;font-size:34px;color:#1a1240;background:linear-gradient(180deg,#fbe7be,#d9ad68);width:56px;height:56px;border-radius:50%;display:grid;place-items:center}
+.steps b{display:block;font-size:18px}
+.steps span{color:var(--mut);font-size:15px}
+.how{margin-top:20px;color:var(--gold)}
+@media(max-width:820px){.set .wrap{grid-template-columns:1fr}}
+
+/* products */
+.products{background:var(--bg2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:32px}
+.card{background:linear-gradient(180deg,#2a1f86,#1f166e);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card .pic{height:150px;display:grid;place-items:center;background:radial-gradient(circle at 50% 65%,rgba(232,197,138,.18),transparent 62%)}
+.card .pic svg{height:140px;width:auto;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))}
+.card .kind{font-size:13px;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:2px 10px;align-self:flex-start}
+.card p{color:var(--mut);font-size:15px;flex:1}
+.card .btn{margin-top:6px;min-height:44px;font-size:15px}
+
+/* routine */
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px}
+.flow div{background:var(--bg3);border:1px solid var(--line);border-radius:14px;padding:12px 16px;text-align:center}
+.flow div b{display:block;font-family:"Noto Serif SC",serif;color:var(--gold);font-size:22px}
+.flow div span{font-size:14px;color:var(--mut)}
+.flow em{color:var(--gold);font-style:normal;font-size:22px}
+
+/* about */
+.about{background:var(--bg2)}
+.about .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center}
+.about img{width:clamp(140px,18vw,220px)}
+.about p{margin-top:14px;color:var(--mut);max-width:62ch}
+.about p strong{color:var(--ink);font-weight:500}
+@media(max-width:640px){.about .wrap{grid-template-columns:1fr}}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.rows{display:grid;gap:12px;margin-top:22px;font-size:17px}
+.rows div{display:flex;gap:12px;align-items:center}
+.rows svg{width:22px;height:22px;flex:none;color:var(--gold)}
+.contact .qr{width:200px}
+@media(max-width:640px){.contact .wrap{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:22px max(5vw,16px);text-align:center;font-size:13px;color:var(--mut)}
+.fab{position:fixed;right:16px;bottom:16px;z-index:6;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.fab svg{width:30px;height:30px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="img/logo.png" alt="JL 标志"><b>龄姐姐</b></a>
+  <div class="links"><a href="#set">4·5·9</a><a href="#products">产品</a><a href="#routine">保养顺序</a><a href="#voucher">免费体验</a><a href="#about">关于我</a><a href="#contact">联系</a></div>
+  <a class="btn solid wa" data-msg="你好龄姐姐，我在官网看到你的产品，想了解一下。" href="#contact">WhatsApp</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div class="txt">
+    <div class="who">青春逆龄～龄姐姐 · 肌肤管理顾问</div>
+    <h1>白皙透亮的好肌肤</h1>
+    <div class="en">秘密就在这 3 瓶 · Keep Rising</div>
+    <p class="lead">我是 Jemence Lee 龄姐姐。陪你找到适合自己的保养方法：淡斑、淡细纹、保湿修护，一步一步把肌肤养回来。</p>
+    <div class="cta">
+      <a class="btn solid wa" data-msg="你好龄姐姐，我想预约免费肌肤测试（淡斑 / 淡细纹）。" href="#contact">预约免费肌肤测试</a>
+      <a class="btn" href="#products">看全部产品</a>
+    </div>
+    <div class="facts"><span>肌肤管理</span><span>逆龄保养</span><span>自信魅力</span><span>优雅生活</span></div>
+  </div>
+  <div class="photo"><img src="img/me.jpg" alt="龄姐姐 Jemence Lee"></div>
+</div></header>
+
+<section class="band set" id="set"><div class="wrap">
+  <div class="trio" id="trio" aria-label="4号、5号、9号三支软管"></div>
+  <div>
+    <h2>4·5·9 三瓶组合</h2>
+    <p class="lead">一次照顾三个问题：先代谢老角质，再淡化暗沉斑点，最后保湿修护，把肌肤养稳。</p>
+    <ol class="steps">
+      <li><i>5</i><div><b>5号 角质代谢</b><span>像「扫地机器人」，把老角质推走，让皮肤更平滑</span></div></li>
+      <li><i>4</i><div><b>4号 淡斑美白</b><span>淡化暗沉和斑点，气色更透亮</span></div></li>
+      <li><i>9</i><div><b>9号 保湿修护</b><span>清爽不黏，锁住水分，干扁的皮肤变饱满</span></div></li>
+    </ol>
+    <p class="how">用法：各取一颗珍珠量，3 瓶轻轻调和，轻轻一抹。</p>
+    <div class="cta"><a class="btn solid wa" data-msg="你好龄姐姐，我想了解 4·5·9 三瓶组合的价格。" href="#contact">WhatsApp 询问 4·5·9 价格</a></div>
+  </div>
+</div></section>
+
+<section class="band products" id="products"><div class="wrap">
+  <h2>全部产品</h2>
+  <p class="lead">每一样我都自己天天在用。价格和优惠请 WhatsApp 问我，我会按你的肤质推荐。</p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band" id="routine"><div class="wrap">
+  <h2>每天的保养顺序</h2>
+  <p class="lead">这是基本顺序。每个人肤质不同，详细用法和用量，WhatsApp 我帮你配。</p>
+  <div class="flow" id="flow"></div>
+</div></section>
+
+<section class="band voucher" id="voucher"><div class="wrap">
+  <div class="ticket">
+    <div class="l">
+      <div class="en">Free trial voucher</div>
+      <h2>免费体验券</h2>
+      <p class="lead">产品体验 ＋ 肌肤测试，先试过再决定。</p>
+      <div class="items"><b>淡斑体验</b><b>淡细纹体验</b></div>
+      <div class="meta"><span>地点：<strong>Juru Sentral</strong></span><span>有效期至：<strong>30/6/2027</strong></span></div>
+    </div>
+    <div class="r">
+      <div class="need">需预约</div>
+      <div class="small">名额有限 · 先约先得</div>
+      <a class="btn solid wa" data-msg="你好龄姐姐，我想预约免费产品体验（淡斑 / 淡细纹）。" href="#contact">马上预约</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band about" id="about"><div class="wrap">
+  <img src="img/logo.png" alt="JL 标志">
+  <div>
+    <h2>关于龄姐姐</h2>
+    <p><strong>Jemence Lee 龄姐姐，肌肤管理顾问。</strong>到了这个年纪才知道，以前很多保养都做错了。用对方法、好好坚持，气色亮了，笑容也变多了。</p>
+    <p>我相信<strong>人生第二曲线</strong>：不是变年轻，是终于学会好好照顾自己。除了护肤，我也带姐妹们一起做「优雅 7 天挑战」，从每天一件小事开始，养出自信和从容。</p>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>联系我</h2>
+    <p class="lead">问价格、订购、预约免费肌肤测试，都可以直接 WhatsApp 我。</p>
+    <div class="rows">
+      <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4Z"/></svg><a href="https://wa.me/message/U7Q4NVSQHMF3G1">+6017-853 8513</a></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Juru Sentral, Penang</div>
+      <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.1 15.7 2 14.6 2 12.2 2 10.6 3.4 10.6 6.1V8H8v3.3h2.6V22H14V11.3h2.7L17 8h-3Z"/></svg><a href="https://www.facebook.com/1117245411475681">Facebook：青春逆龄～龄姐姐</a></div>
+    </div>
+    <div class="cta"><a class="btn solid wa" data-msg="你好龄姐姐，我在官网看到你的产品，想了解一下。" href="#contact">打开 WhatsApp</a></div>
+  </div>
+  <div style="text-align:center"><img class="qr" src="img/qr.png" alt="WhatsApp 二维码"><p class="small" style="margin-top:8px">扫码 WhatsApp 我</p></div>
+</div></section>
+
+<footer>© 青春逆龄～龄姐姐 · 个人使用经验，效果因人而异</footer>
+
+<a class="fab wa" data-msg="你好龄姐姐，我在官网看到你的产品，想了解一下。" href="#contact" aria-label="WhatsApp 龄姐姐"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4Z"/></svg></a>
+
+<script>
+{
+const PHONE = "60178538513";
+const products = [
+  {n:"1", name:"双效洁颜露", kind:"洗面乳", shape:"pump", d:"天然氨基酸洁面，加海藻糖，温和到洗脸时眼睛都敢张开。挤三下，搓出满满泡泡，按摩 1 分钟。"},
+  {n:"2", name:"平衡柔肤露", kind:"化妆水", shape:"bottle", d:"洗脸后的二次清洁，带走水里的氯和矿物质。含维他命 B5、沟鹿角菜，淡淡蔷薇花香；冰过拿来湿敷很舒服。"},
+  {n:"12", name:"焕采青春露", kind:"明星产品", shape:"bottle", d:"不分年龄都能用。含大麦、小麦、诺丽果、茶树萃取，调理油水，清爽不油腻，后面的保养吸收更快。"},
+  {n:"4", name:"淡斑美白", kind:"4·5·9", shape:"tube", d:"淡化暗沉和斑点，让气色更透亮。可以跟 5 号、9 号一起调和使用。"},
+  {n:"5", name:"均衡调理霜", kind:"4·5·9", shape:"tube", d:"大家叫它「扫地机器人」，帮你推走老角质，皮肤更平滑。第一次用，两颗珍珠量就好。"},
+  {n:"9", name:"保湿修护霜", kind:"4·5·9", shape:"tube", d:"含神经酰胺、玻尿酸、红藻和绿藻萃取，清爽像精华液。眼皮、脸颊、嘴唇，哪里干就擦哪里。"},
+  {n:"6A", name:"防晒", kind:"白天必擦", shape:"tube", d:"防晒做足，暗沉才好得了。跟 4 号、5 号一起擦更有感，顺序 WhatsApp 问我。"},
+  {n:"6B", name:"厚敷保养", kind:"厚敷", shape:"jar", d:"像敷脸一样厚厚涂一层，等 2 小时慢慢吸收，再轻轻推开，皮肤细致透亮。"}
+];
+const routine = [["1","洗脸"],["2","化妆水"],["12","青春露"],["4·5·9","调和一抹"],["6A","白天防晒"]];
+
+const waLink = msg => "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg);
+
+const art = (n, shape, id = n) => {
+  const g = `<defs><linearGradient id="b${id}" x1="0" x2="1"><stop offset="0" stop-color="#c9a56b"/><stop offset=".45" stop-color="#f6e2b8"/><stop offset="1" stop-color="#b8925a"/></linearGradient><linearGradient id="c${id}" x1="0" x2="1"><stop offset="0" stop-color="#c98f86"/><stop offset=".5" stop-color="#f2c4b8"/><stop offset="1" stop-color="#b57a72"/></linearGradient></defs>`;
+  const fs = n.length > 1 ? 30 : 40;
+  if (shape === "tube") return `<svg viewBox="0 0 80 200">${g}<path d="M10 8h60l-4 150H14Z" fill="url(#b${id})"/><rect x="8" y="4" width="64" height="8" rx="2" fill="#a98454"/><rect x="18" y="158" width="44" height="38" rx="6" fill="url(#c${id})"/><text x="40" y="82" text-anchor="middle" font-family="EB Garamond,serif" font-size="${fs}" fill="#1a1240">${n}</text><path d="M24 96h32" stroke="#1a1240" stroke-width="1.2" opacity=".6"/></svg>`;
+  if (shape === "jar") return `<svg viewBox="0 0 120 140">${g}<rect x="14" y="16" width="92" height="30" rx="8" fill="url(#c${id})"/><rect x="8" y="46" width="104" height="86" rx="14" fill="url(#b${id})"/><text x="60" y="102" text-anchor="middle" font-family="EB Garamond,serif" font-size="${fs}" fill="#1a1240">${n}</text></svg>`;
+  if (shape === "pump") return `<svg viewBox="0 0 80 200">${g}<path d="M30 6h26v10H44v14h-14Z" fill="url(#c${id})"/><rect x="26" y="30" width="28" height="18" rx="3" fill="url(#c${id})"/><rect x="10" y="48" width="60" height="148" rx="12" fill="url(#b${id})"/><text x="40" y="122" text-anchor="middle" font-family="EB Garamond,serif" font-size="${fs}" fill="#1a1240">${n}</text></svg>`;
+  return `<svg viewBox="0 0 80 200">${g}<rect x="24" y="8" width="32" height="40" rx="5" fill="url(#c${id})"/><rect x="30" y="46" width="20" height="10" fill="#a98454"/><rect x="10" y="56" width="60" height="140" rx="14" fill="url(#b${id})"/><text x="40" y="128" text-anchor="middle" font-family="EB Garamond,serif" font-size="${fs}" fill="#1a1240">${n}</text></svg>`;
+};
+
+document.getElementById("grid").innerHTML = products.map(p => `
+  <article class="card">
+    <div class="pic">${art(p.n, p.shape)}</div>
+    <span class="kind">${p.kind}</span>
+    <h3>${p.n}${/^\d+$/.test(p.n) ? "号" : ""} ${p.name}</h3>
+    <p>${p.d}</p>
+    <a class="btn wa" data-msg="你好龄姐姐，我想了解 ${p.n}${/^\d+$/.test(p.n) ? "号" : ""} ${p.name} 的价格。" href="#contact">WhatsApp 询问价格</a>
+  </article>`).join("");
+
+document.getElementById("trio").innerHTML = ["4","5","9"].map(n => art(n, "tube", "t" + n)).join("");
+
+document.getElementById("flow").innerHTML = routine.map((r, i) =>
+  (i ? "<em>›</em>" : "") + `<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join("");
+
+for (const a of document.querySelectorAll("a.wa")) {
+  a.href = waLink(a.dataset.msg);
+  a.target = "_blank";
+  a.rel = "noopener";
+}
+}
+</script>
+</body>
+</html>
