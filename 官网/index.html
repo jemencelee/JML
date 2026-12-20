@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>龄姐姐官网</title>
-<meta name="claude:search" content="青春逆龄～龄姐姐的护肤官网：深蓝底配金色的一页式网站，介绍肌肤管理顾问龄姐姐、1号到12号护肤产品、4·5·9 三瓶组合和免费肌肤测试体验券。访客可以按产品上的按钮，用 WhatsApp 询问价格、订购或预约。类似品牌官网、产品目录或网店首页。">
+<meta name="claude:search" content="青春逆龄～龄姐姐的护肤官网：深蓝底配金色的一页式网站，介绍肌肤管理顾问龄姐姐、JOLI 五个系列的护肤产品、4·5·9 三瓶组合和免费肌肤测试体验券。访客可以按产品上的按钮，用 WhatsApp 询问价格、订购或预约。类似品牌官网、产品目录或网店首页。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
@@ -75,7 +75,7 @@ nav .btn{min-height:44px;padding:8px 18px;font-size:15px}
 /* set 459 */
 .set .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:center}
 .trio{display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,2vw,24px);padding:30px 0 10px;background:radial-gradient(circle at 50% 60%,#3a2fa8,transparent 65%)}
-.trio svg{width:clamp(80px,11vw,120px);filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
+.trio img{height:clamp(220px,30vw,340px);width:auto;filter:drop-shadow(0 16px 20px rgba(0,0,0,.4))}
 .steps{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px}
 .steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
 .steps i{font-style:normal;font-family:"EB Garamond",serif;font-size:34px;color:#1a1240;background:linear-gradient(180deg,#fbe7be,#d9ad68);width:56px;height:56px;border-radius:50%;display:grid;place-items:center}
@@ -86,13 +86,23 @@ nav .btn{min-height:44px;padding:8px 18px;font-size:15px}
 
 /* products */
 .products{background:var(--bg2)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:32px}
-.card{background:linear-gradient(180deg,#2a1f86,#1f166e);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.card .pic{height:150px;display:grid;place-items:center;background:radial-gradient(circle at 50% 65%,rgba(232,197,138,.18),transparent 62%)}
-.card .pic svg{height:140px;width:auto;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))}
-.card .kind{font-size:13px;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:2px 10px;align-self:flex-start}
-.card p{color:var(--mut);font-size:15px;flex:1}
-.card .btn{margin-top:6px;min-height:44px;font-size:15px}
+.series{margin-top:clamp(36px,5vw,56px)}
+.series header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.series h3{font-size:clamp(24px,3vw,30px);font-weight:900;color:var(--gold)}
+.series header span{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-top:20px}
+.card{background:linear-gradient(180deg,#2a1f86,#1f166e);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card .pic{height:230px;display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,rgba(232,197,138,.2),transparent 62%)}
+.card .pic img,.card .pic svg{max-height:220px;width:auto;filter:drop-shadow(0 12px 14px rgba(0,0,0,.4))}
+.card h4{font-family:"Noto Serif SC",serif;font-size:21px;margin:0;display:flex;align-items:baseline;gap:10px}
+.card h4 i{font-style:normal;font-family:"EB Garamond",serif;font-size:30px;color:var(--gold);line-height:1}
+.card .fx{color:var(--ink);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;color:var(--mut);background:rgba(255,255,255,.06);border-radius:8px;padding:2px 8px}
+.card .tip{color:var(--mut);font-size:14px;border-left:2px solid var(--gold);padding-left:10px}
+.card .tip:empty{display:none}
+.card .sp{flex:1}
+.card .btn{min-height:44px;font-size:15px;margin-top:auto}
 
 /* routine */
 .flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px}
@@ -145,14 +155,14 @@ footer{border-top:1px solid var(--line);padding:22px max(5vw,16px);text-align:ce
 </div></header>
 
 <section class="band set" id="set"><div class="wrap">
-  <div class="trio" id="trio" aria-label="4号、5号、9号三支软管"></div>
+  <div class="trio" id="trio" aria-label="4号、5号、9号"></div>
   <div>
     <h2>4·5·9 三瓶组合</h2>
     <p class="lead">一次照顾三个问题：先代谢老角质，再淡化暗沉斑点，最后保湿修护，把肌肤养稳。</p>
     <ol class="steps">
-      <li><i>5</i><div><b>5号 角质代谢</b><span>像「扫地机器人」，把老角质推走，让皮肤更平滑</span></div></li>
-      <li><i>4</i><div><b>4号 淡斑美白</b><span>淡化暗沉和斑点，气色更透亮</span></div></li>
-      <li><i>9</i><div><b>9号 保湿修护</b><span>清爽不黏，锁住水分，干扁的皮肤变饱满</span></div></li>
+      <li><i>5</i><div><b>5号 均衡调理霜</b><span>像「扫地机器人」，把老角质推走，让皮肤更平滑</span></div></li>
+      <li><i>4</i><div><b>4号 焕白晶华霜</b><span>美白，抑制黑色素，防止色素斑形成</span></div></li>
+      <li><i>9</i><div><b>9号 保湿修护霜</b><span>深层保湿、舒缓修复，清爽不黏</span></div></li>
     </ol>
     <p class="how">用法：各取一颗珍珠量，3 瓶轻轻调和，轻轻一抹。</p>
     <div class="cta"><a class="btn solid wa" data-msg="你好龄姐姐，我想了解 4·5·9 三瓶组合的价格。" href="#contact">WhatsApp 询问 4·5·9 价格</a></div>
@@ -161,13 +171,13 @@ footer{border-top:1px solid var(--line);padding:22px max(5vw,16px);text-align:ce
 
 <section class="band products" id="products"><div class="wrap">
   <h2>全部产品</h2>
-  <p class="lead">每一样我都自己天天在用。价格和优惠请 WhatsApp 问我，我会按你的肤质推荐。</p>
-  <div class="grid" id="grid"></div>
+  <p class="lead">我天天在用的是 tenlead JOLI 护肤系列，分成五个系列。价格和优惠请 WhatsApp 问我，我会按你的肤质推荐。</p>
+  <div id="series"></div>
 </div></section>
 
 <section class="band" id="routine"><div class="wrap">
   <h2>每天的保养顺序</h2>
-  <p class="lead">这是基本顺序。每个人肤质不同，详细用法和用量，WhatsApp 我帮你配。</p>
+  <p class="lead">这是基本顺序，化妆的日子先用 A1 卸妆。每个人肤质不同，详细用法和用量，WhatsApp 我帮你配。</p>
   <div class="flow" id="flow"></div>
 </div></section>
 
@@ -218,39 +228,49 @@ footer{border-top:1px solid var(--line);padding:22px max(5vw,16px);text-align:ce
 <script>
 {
 const PHONE = "60178538513";
-const products = [
-  {n:"1", name:"双效洁颜露", kind:"洗面乳", shape:"pump", d:"天然氨基酸洁面，加海藻糖，温和到洗脸时眼睛都敢张开。挤三下，搓出满满泡泡，按摩 1 分钟。"},
-  {n:"2", name:"平衡柔肤露", kind:"化妆水", shape:"bottle", d:"洗脸后的二次清洁，带走水里的氯和矿物质。含维他命 B5、沟鹿角菜，淡淡蔷薇花香；冰过拿来湿敷很舒服。"},
-  {n:"12", name:"焕采青春露", kind:"明星产品", shape:"bottle", d:"不分年龄都能用。含大麦、小麦、诺丽果、茶树萃取，调理油水，清爽不油腻，后面的保养吸收更快。"},
-  {n:"4", name:"淡斑美白", kind:"4·5·9", shape:"tube", d:"淡化暗沉和斑点，让气色更透亮。可以跟 5 号、9 号一起调和使用。"},
-  {n:"5", name:"均衡调理霜", kind:"4·5·9", shape:"tube", d:"大家叫它「扫地机器人」，帮你推走老角质，皮肤更平滑。第一次用，两颗珍珠量就好。"},
-  {n:"9", name:"保湿修护霜", kind:"4·5·9", shape:"tube", d:"含神经酰胺、玻尿酸、红藻和绿藻萃取，清爽像精华液。眼皮、脸颊、嘴唇，哪里干就擦哪里。"},
-  {n:"6A", name:"防晒", kind:"白天必擦", shape:"tube", d:"防晒做足，暗沉才好得了。跟 4 号、5 号一起擦更有感，顺序 WhatsApp 问我。"},
-  {n:"6B", name:"厚敷保养", kind:"厚敷", shape:"jar", d:"像敷脸一样厚厚涂一层，等 2 小时慢慢吸收，再轻轻推开，皮肤细致透亮。"}
+const series = [
+  {name:"清洁系列", tag:"洁净无负担 · 打造健康基底", items:[
+    {n:"A1", name:"深层洁肤油", fx:"深入肌肤，彻底清洁污垢和彩妆", ing:["澳洲坚果籽油（胡桃油）","氢化大豆油","癸酸甘油三酯","植物性角鲨烷","迷迭香"]},
+    {n:"1", name:"双效洁颜露", fx:"清除毛细孔污垢，卸妆洗脸双效合一", ing:["胺基酸界面活化剂","甜菜碱","矢车菊","海藻糖"], tip:"挤三下，加水搓出满满泡泡，在脸上按摩约 1 分钟再冲掉，脖子也顺便洗。"},
+    {n:"2", name:"平衡柔肤露", fx:"温和不刺激，柔软角质，让保养品更好吸收", ing:["皱波角叉菜提取物（红藻）","突厥蔷薇花精油","维他命 B5 前驱物","海藻糖","玻尿酸"], tip:"化妆棉薄薄一片，倒上 2 号顺着纹理轻擦；放冰箱冰过拿来湿敷，很舒服。"}]},
+  {name:"矫正肤色系列", tag:"亮白透亮 · 展现嫩白肌肤", items:[
+    {n:"4", name:"焕白晶华霜", fx:"美白肌肤，抑制黑色素形成，防止色素斑形成", ing:["阿魏酸","传明酸","熊果素","视黄醇","维他命 C 衍生物","油溶性麴花酸","玻尿酸","红没药醇"], tip:"4·5·9 组合之一，可以跟 5 号、9 号调和使用。"},
+    {n:"10", name:"瞬效亮丽精纯 C 液", fx:"提升保水度，嫩白，紧致抗皱", ing:["左旋维他命 C","天然保湿因子","软毛松藻提取物（绿藻）","皱波角叉菜提取物（红藻）","维他命 B5 前驱物","水溶性植物神经醯胺"]},
+    {n:"C", name:"嫩白 C 粉", fx:"让肌肤粉嫩柔皙、透亮，减少暗沉，淡化黑色素", ing:["维他命 C 磷酸镁盐","玻尿酸","维他命 B6"]}]},
+  {name:"更新代谢系列", tag:"温和调理 · 焕发肌肤光采", items:[
+    {n:"5", name:"均衡调理霜", fx:"软化角质，预防面疱", ing:["甘草酸","油溶性麴花酸","视黄醇","水杨酸","果酸","黏多糖体"], tip:"大家叫它「扫地机器人」。一开始两颗珍珠量，先点在发际线、鼻子，往上勾滑开，让它自然渗透。"},
+    {n:"12", name:"焕采青春露", fx:"紧致、活化、去角质、润肤", ing:["杜鹃花酸精华（大麦、小麦、黑麦萃取液）","巴戟天萃取液","水杨酸"], tip:"量要够，直接倒在脸上推开；嘴唇干裂时也能擦一点。"}]},
+  {name:"保湿修护系列", tag:"深层滋润 · 保持肌肤健康", items:[
+    {n:"3", name:"全效紧致眼霜", fx:"抚平细纹，淡化眼周暗沉", ing:["海茴香萃取液","沟鹿角菜提取物（棕藻）","甘草酸","牛奶蛋白","皱波角叉菜提取物（红藻）","生物糖胶-1","海甘蓝叶提取物"]},
+    {n:"8", name:"赋活菁华霜", fx:"丰富维生素群，保湿、紧实、抚平皱纹", ing:["沟鹿角菜提取物（棕藻）","皱波角叉菜提取物（红藻）","海茴香","交替单胞菌发酵产物萃取液（抚纹糖）","墨角藻萃取物"]},
+    {n:"9", name:"保湿修护霜", fx:"深层保湿、舒缓安抚，修复肌肤，防止老化", ing:["神经醯胺","玻尿酸","皱波角叉菜提取物（红藻）","软毛松藻提取物（绿藻）","视黄醇","尿囊素","磷脂体"], tip:"清爽像精华液，眼皮、脸颊、嘴唇，哪里干就擦哪里。第一次用先在耳后试一点。"},
+    {n:"BIO", name:"雪肌面膜", fx:"嫩白、保湿、舒缓修复、安抚肌肤", ing:["蔷薇萃取液","小黄瓜萃取液","熊果素","玻尿酸"], noimg:true}]},
+  {name:"防晒防护系列", tag:"全面防护 · 抵御外界侵害", items:[
+    {n:"6A", name:"亮白防护霜", fx:"SPF20★★：美白、防晒、抗氧化、保湿、隔离、抗老化", ing:[], tip:"白天必擦。跟 4 号、5 号一起擦更有感，顺序 WhatsApp 问我。"},
+    {n:"6B", name:"润白防护霜", fx:"SPF20★★，增加润色，全天候守护肌肤", ing:["传明酸","红没药醇","牛油果树果脂油"], tip:"我的用法：像敷脸一样厚厚涂一层，等 2 小时再轻轻推开，皮肤细致透亮。"}]}
 ];
-const routine = [["1","洗脸"],["2","化妆水"],["12","青春露"],["4·5·9","调和一抹"],["6A","白天防晒"]];
+const routine = [["A1","卸妆"],["1","洗脸"],["2","化妆水"],["12","青春露"],["4·5·9","调和一抹"],["6A / 6B","白天防护"]];
 
 const waLink = msg => "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg);
+const label = n => /^\d+$/.test(n) ? n + "号" : n;
+const mask = `<svg viewBox="0 0 160 200" width="160" height="200"><rect x="8" y="6" width="144" height="188" rx="10" fill="#f6f2ee"/><path d="M8 150 C60 110 100 180 152 120" stroke="#d9a35f" stroke-width="2" fill="none" stroke-dasharray="2 4"/><text x="80" y="62" text-anchor="middle" font-family="EB Garamond,serif" font-size="18" fill="#b9874a">JOLI</text><text x="80" y="112" text-anchor="middle" font-family="EB Garamond,serif" font-size="30" fill="#b9874a">MASK</text></svg>`;
 
-const art = (n, shape, id = n) => {
-  const g = `<defs><linearGradient id="b${id}" x1="0" x2="1"><stop offset="0" stop-color="#c9a56b"/><stop offset=".45" stop-color="#f6e2b8"/><stop offset="1" stop-color="#b8925a"/></linearGradient><linearGradient id="c${id}" x1="0" x2="1"><stop offset="0" stop-color="#c98f86"/><stop offset=".5" stop-color="#f2c4b8"/><stop offset="1" stop-color="#b57a72"/></linearGradient></defs>`;
-  const fs = n.length > 1 ? 30 : 40;
-  if (shape === "tube") return `<svg viewBox="0 0 80 200">${g}<path d="M10 8h60l-4 150H14Z" fill="url(#b${id})"/><rect x="8" y="4" width="64" height="8" rx="2" fill="#a98454"/><rect x="18" y="158" width="44" height="38" rx="6" fill="url(#c${id})"/><text x="40" y="82" text-anchor="middle" font-family="EB Garamond,serif" font-size="${fs}" fill="#1a1240">${n}</text><path d="M24 96h32" stroke="#1a1240" stroke-width="1.2" opacity=".6"/></svg>`;
-  if (shape === "jar") return `<svg viewBox="0 0 120 140">${g}<rect x="14" y="16" width="92" height="30" rx="8" fill="url(#c${id})"/><rect x="8" y="46" width="104" height="86" rx="14" fill="url(#b${id})"/><text x="60" y="102" text-anchor="middle" font-family="EB Garamond,serif" font-size="${fs}" fill="#1a1240">${n}</text></svg>`;
-  if (shape === "pump") return `<svg viewBox="0 0 80 200">${g}<path d="M30 6h26v10H44v14h-14Z" fill="url(#c${id})"/><rect x="26" y="30" width="28" height="18" rx="3" fill="url(#c${id})"/><rect x="10" y="48" width="60" height="148" rx="12" fill="url(#b${id})"/><text x="40" y="122" text-anchor="middle" font-family="EB Garamond,serif" font-size="${fs}" fill="#1a1240">${n}</text></svg>`;
-  return `<svg viewBox="0 0 80 200">${g}<rect x="24" y="8" width="32" height="40" rx="5" fill="url(#c${id})"/><rect x="30" y="46" width="20" height="10" fill="#a98454"/><rect x="10" y="56" width="60" height="140" rx="14" fill="url(#b${id})"/><text x="40" y="128" text-anchor="middle" font-family="EB Garamond,serif" font-size="${fs}" fill="#1a1240">${n}</text></svg>`;
-};
+document.getElementById("series").innerHTML = series.map(g => `
+  <div class="series">
+    <header><h3>${g.name}</h3><span>${g.tag}</span></header>
+    <div class="grid">${g.items.map(p => `
+      <article class="card">
+        <div class="pic">${p.noimg ? mask : `<img src="img/p/${p.n}.webp" alt="${label(p.n)} ${p.name}" loading="lazy">`}</div>
+        <h4><i>${p.n}</i>${p.name}</h4>
+        <p class="fx">${p.fx}</p>
+        ${p.ing.length ? `<div class="chips">${p.ing.map(x => `<span>${x}</span>`).join("")}</div>` : ""}
+        <p class="tip">${p.tip || ""}</p>
+        ${p.tip ? "" : '<div class="sp"></div>'}
+        <a class="btn wa" data-msg="你好龄姐姐，我想了解 ${label(p.n)} ${p.name} 的价格。" href="#contact">WhatsApp 询问价格</a>
+      </article>`).join("")}</div>
+  </div>`).join("");
 
-document.getElementById("grid").innerHTML = products.map(p => `
-  <article class="card">
-    <div class="pic">${art(p.n, p.shape)}</div>
-    <span class="kind">${p.kind}</span>
-    <h3>${p.n}${/^\d+$/.test(p.n) ? "号" : ""} ${p.name}</h3>
-    <p>${p.d}</p>
-    <a class="btn wa" data-msg="你好龄姐姐，我想了解 ${p.n}${/^\d+$/.test(p.n) ? "号" : ""} ${p.name} 的价格。" href="#contact">WhatsApp 询问价格</a>
-  </article>`).join("");
-
-document.getElementById("trio").innerHTML = ["4","5","9"].map(n => art(n, "tube", "t" + n)).join("");
+document.getElementById("trio").innerHTML = ["4","5","9"].map(n => `<img src="img/p/${n}.webp" alt="${n}号">`).join("");
 
 document.getElementById("flow").innerHTML = routine.map((r, i) =>
   (i ? "<em>›</em>" : "") + `<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join("");
