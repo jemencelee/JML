@@ -23,7 +23,7 @@ rows = [
     ("纸张 Paper", "300–350 gsm 哑面卡纸 Matte art card<br>（可选：哑膜 optional matte lamination）"),
     ("撕线 Perforation", "垂直撕线，距左边 <b>84.8 mm</b>（见说明图黄线 / 裁切线文件上的虚线标记）<br>Vertical perforation <b>84.8 mm from the left edge</b> (yellow line on guide, dashed tick on crop-mark file)"),
     ("裁切 Cutting", "直角 Square corners"),
-    ("数量 Quantity", "__________ 张 pcs"),
+    ("数量 Quantity", "<b>500 张 pcs</b>"),
     ("打样 Proof", "<b>大量印刷前请先打样确认颜色</b><br>Please send a printed proof for colour approval before the full run"),
     ("联络 Contact", "Jemence Lee（龄姐姐）· +6013-968 3413"),
 ]
