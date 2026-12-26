@@ -44,7 +44,7 @@ body{{width:{W}px;height:{H}px}}
 <svg class="waves" viewBox="0 0 {W} {H}" preserveAspectRatio="none"><g fill="none" stroke="#8E86E0" stroke-width="1">
 <path d="M300 {H} C420 330 540 360 {W} 260" opacity=".16"/><path d="M330 {H} C450 345 560 380 {W} 290" opacity=".11"/></g></svg>
 <div class="photo"><img src="{A}/photo_navy.jpg"></div>
-<svg style="position:absolute;left:0;top:0" width="300" height="{H}"><path d="M-10 250 C70 320 150 380 250 420" fill="none" stroke="#E8C58A" stroke-width="1.3" opacity=".8"/></svg>
+<svg style="position:absolute;left:0;top:0" width="380" height="{H}"><path d="M-10 215 C80 250 210 300 345 420" fill="none" stroke="#E8C58A" stroke-width="1.3" opacity=".8"/></svg>
 <div class="who">Jemence Lee<b>龄姐姐</b><small>肌肤管理顾问</small></div>
 <div class="mid">
  <div class="en">FREE TRIAL VOUCHER</div>
