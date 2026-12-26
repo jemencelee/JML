@@ -12,7 +12,7 @@ body{{width:{W}px;height:{H}px}}
 .waves{{position:absolute;inset:0}}
 .photo{{position:absolute;left:0;bottom:0;width:205px;height:{H}px;overflow:hidden;opacity:.5;
  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 55%,rgba(0,0,0,0) 98%);mask-image:linear-gradient(90deg,#000 0%,#000 55%,rgba(0,0,0,0) 98%)}}
-.photo img{{position:absolute;left:-6px;bottom:-12px;width:225px;filter:blur(1px) saturate(.85)}}
+.photo img{{position:absolute;left:-4px;top:38px;width:225px;filter:blur(1px) saturate(.85);-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 14%,#000 62%,rgba(0,0,0,0) 97%);mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 14%,#000 62%,rgba(0,0,0,0) 97%)}}
 .photo:after{{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,11,78,.6) 0%,rgba(18,11,78,0) 35%)}}
 .who{{position:absolute;left:22px;bottom:22px;font-family:Gara;font-size:14px;color:#F3EEFF;z-index:3}}
 .who b{{font-family:'Noto Serif CJK SC',serif;color:#E8C58A;font-weight:700;margin-left:4px}}
