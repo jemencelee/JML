@@ -117,7 +117,7 @@ window.seek = function(t){
   // end card character mouth closed
 };
 function setMouth(o){
-  o = Math.min(1, Math.max(0, o)); const w = 26 - 3*o, top = 334 - 1.5*o, bot = 342 + 26*o;
+  o = Math.sqrt(Math.min(1, Math.max(0, o))); const w = 26 - 4*o, top = 334 - 2*o, bot = 341 + 40*o;
   document.getElementById('m_out').setAttribute('d', `M${250-w} 336 Q250 ${top-4} ${250+w} 336 Q250 ${bot} ${250-w} 336Z`);
   document.getElementById('m_in').setAttribute('d', o<0.15 ? '' : `M${250-w+7} ${339+2*o} Q250 ${336} ${250+w-7} ${339+2*o} Q250 ${bot-4} ${250-w+7} ${339+2*o}Z`);
   document.getElementById('m_teeth').setAttribute('d', `M${250-w+5} 337 Q250 ${340} ${250+w-5} 337 Q250 ${341+4*o} ${250-w+5} 337Z`);
@@ -170,13 +170,13 @@ def build(name):
             pops.append(tm["timing"][k]["start"] - 0.1 + j * 0.14)
         prev = ln["show"]
     inputs = ["-i", str(d / "voice.wav"), "-stream_loop", "-1", "-i", str(MUSIC)]
-    filt = [f"[1:a]atrim=0:{total},volume=0.10,afade=t=in:d=0.6,afade=t=out:st={total-1.2}:d=1.2[m]"]
+    filt = [f"[2:a]atrim=0:{total},volume=0.10,afade=t=in:d=0.6,afade=t=out:st={total-1.2}:d=1.2[m]"]
     mix = ["[0:a]apad[v]", "[m]"]
     for i, t in enumerate(pops):
         inputs += ["-i", str(POP)]
-        filt.append(f"[{i+2}:a]volume=0.35,adelay={int(max(t,0)*1000)}|{int(max(t,0)*1000)}[p{i}]"); mix.append(f"[p{i}]")
-    filt.insert(0, "[0:a]aformat=sample_rates=44100:channel_layouts=stereo,apad[v]"); mix[0] = "[v]"
-    filt.append("".join(mix) + f"amix=inputs={len(mix)}:normalize=0:duration=first,atrim=0:{total}[a]")
+        filt.append(f"[{i+3}:a]volume=0.35,adelay={int(max(t,0)*1000)}|{int(max(t,0)*1000)}[p{i}]"); mix.append(f"[p{i}]")
+    filt.insert(0, "[1:a]aformat=sample_rates=44100:channel_layouts=stereo,apad[v]"); mix[0] = "[v]"
+    filt.append("".join(mix) + f"amix=inputs={len(mix)}:normalize=0:duration=first,atrim=0:{total},loudnorm=I=-16:TP=-1.5:LRA=11,aresample=44100[a]")
     FINAL.mkdir(exist_ok=True)
     out = FINAL / f"卡通-{name}.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", str(fr / "%05d.jpg"), *inputs,
