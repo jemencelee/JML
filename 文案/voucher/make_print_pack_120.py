@@ -4,9 +4,9 @@ from playwright.sync_api import sync_playwright
 from make_voucher_navy import HERE
 SRC = HERE / "印刷-120x69"; OUT = SRC / "给印刷店"; OUT.mkdir(exist_ok=True)
 FILES = {
-    "1-印刷主文件-CMYK-PrintFile.pdf": "体验券120x69-出血3mm-CMYK.pdf",
-    "2-裁切线-CMYK-CropMarks.pdf": "体验券120x69-裁切线-CMYK.pdf",
-    "3-RGB备用-RGB-Backup.pdf": "体验券120x69-出血3mm.pdf",
+    "1-印刷主文件-CMYK-PrintFile.pdf": "体验券120x69-矢量-出血3mm-CMYK.pdf",
+    "2-裁切线-CMYK-CropMarks.pdf": "体验券120x69-矢量-裁切线-CMYK.pdf",
+    "3-RGB备用-RGB-Backup.pdf": "体验券120x69-矢量-出血3mm.pdf",
     "4-裁切说明图-Guide-DoNotPrint.jpg": "体验券120x69-说明图.jpg",
 }
 for dst, src in FILES.items():
@@ -18,7 +18,7 @@ rows = [
     ("成品尺寸 Finished size", "<b>120 × 69 mm</b>"),
     ("出血 Bleed", "四边各 3 mm（文件尺寸 126 × 75 mm）<br>3 mm each side (file size 126 × 75 mm)"),
     ("颜色 Colour", "CMYK（4 色）· 文件 1 为印刷主文件<br>CMYK · use file 1 for printing"),
-    ("分辨率 Resolution", "300 dpi"),
+    ("文件 File", "矢量 PDF：文字已转外框，背景图 600 dpi<br>Vector PDF, text outlined, background image 600 dpi"),
     ("印刷面 Sides", "单面 Single-sided (4/0)"),
     ("纸张 Paper", "300–350 gsm 哑面卡纸 Matte art card<br>（可选：哑膜 optional matte lamination）"),
     ("撕线 Perforation", "垂直撕线，距左边 <b>84.8 mm</b>（见说明图黄线 / 裁切线文件上的虚线标记）<br>Vertical perforation <b>84.8 mm from the left edge</b> (yellow line on guide, dashed tick on crop-mark file)"),
