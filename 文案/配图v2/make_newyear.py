@@ -21,7 +21,7 @@ stars = "".join(
     f'font-size:{random.choice([16,20,26,34])}px;opacity:{random.choice([.45,.6,.8])}">{random.choice("✦✧✦✧✨")}</i>'
     for x, y in (spot() for _ in range(22)))
 cards = "".join(f'<div class="card">{icon(ic, 72)}<p>{t}</p></div>' for ic, t in [
-    ("sun", "愿你身体<br>健康平安"), ("heart", "愿你被爱<br>温柔包围"), ("star", "愿你梦想<br>一一实现")])
+    ("sun", "开开心心<br>每一天"), ("blossom", "越来越<br>美丽"), ("heart", "越来越<br>健康")])
 EXTRA = """
 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,40,28,.35),rgba(18,40,28,0) 40%)}
 .snow i{position:absolute;color:#F2D39A;font-style:normal;text-shadow:0 0 10px rgba(242,211,154,.6)}
@@ -37,9 +37,9 @@ HTML = f"""<!doctype html><html><head><meta charset=utf-8><style>{CSS}{EXTRA}</s
 <div class="shade"></div><div class="snow">{stars}</div><div class="frame"></div>
 <div class="tag">龄姐姐 · 新年祝福<i></i></div>
 <div class="txt"><div class="en">HAPPY NEW YEAR 2027</div><div class="hero s">新年快乐</div>
-<div class="kicker" style="font-size:40px;margin-top:6px">2027，愿你活出自己的光 ✨</div>
+<div class="kicker" style="font-size:40px;margin-top:6px">新的一年，新的开始 ✨</div>
 <div class="cards">{cards}</div>
-<div class="cta">留言写下你 2027 最想完成的一件事 🎆</div>
+<div class="cta">祝福所有朋友，2027 一起越来越好 🎆</div>
 <div class="foot"><span>#新年快乐 #青春逆龄</span><span class="sig">青春逆龄～龄姐姐</span></div></div>
 </body></html>"""
 
